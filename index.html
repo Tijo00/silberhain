@@ -38,7 +38,7 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 </style>
 <nav class="top"><div class="scroll">
 <a class="brand" href="#start">Silberhain</a>
-<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#neumond">Neumond-Nacht</a><a href="#akademie">Akademie-Ränge</a><a href="#nscs">Verbündete &amp; Feinde</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
+<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#neumond">Neumond-Nacht</a><a href="#akademie">Akademie-Ränge</a><a href="#charaktere">Alle Charaktere</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
 </div></nav>
 
 <style>
@@ -308,16 +308,30 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 </div></section>
 
 <style>
+.csearch input{font:inherit;font-size:16px;width:min(100%,420px);min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);margin:4px 0 10px}
+.csearch input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:10px}
+.ch{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--rc);border-radius:12px;padding:12px 16px}
+.ch .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ch b{font-size:17px}.ch .rk2{color:var(--gold);font-family:Cinzel,serif;font-weight:700;white-space:nowrap}
+.ch .meta2{font-size:14px;color:var(--mute);margin:2px 0 6px}
+.ch .rel{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--rc) 22%,transparent);color:var(--rc);margin-right:6px}
+.ch p{margin:6px 0 0;font-size:15px}
+.ch .st2{font-size:13px;color:var(--silver);margin-top:6px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
 .list{display:grid;gap:8px}
 .npc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .npc b{display:block}.npc span{font-size:15px;color:var(--mute)}
 .two h3 .tag{margin-left:8px;vertical-align:4px}
 </style>
-<section class="band" id="nscs"><div class="wrap">
-<h2>Verbündete &amp; Feinde</h2>
-<p class="lede">Die wichtigsten Gesichter. Die vollständige Liste der Verbündeten ist inzwischen länger als die Rangliste mancher Türme.</p>
-<div class="two"><div><h3>Verbündete</h3><div class="list" id="allies"></div></div><div><h3>Feinde</h3><div class="list" id="foes"></div></div></div>
+<section class="band" id="charaktere"><div class="wrap">
+<h2>Alle Charaktere</h2>
+<p class="lede">Jede Figur, der die Gang bisher begegnet ist: von der Rektorin bis zum Wettbüro-Halbling. Filtere nach Gruppe oder such nach einem Namen.</p>
+<div class="filters" id="cGroup"></div>
+<div class="csearch"><input id="cSearch" type="search" placeholder="Name, Volk oder Turm suchen …" aria-label="Charakter suchen"></div>
+<div class="fcount" id="cCount"></div>
+<div class="cgrid" id="cList"></div>
+<p class="formula">Nur was eure Charaktere selbst erlebt oder erfahren haben. Stand: Session 6 läuft (Neumond-Nacht).</p>
 </div></section>
 
 <style>
@@ -817,10 +831,79 @@ document.getElementById('places').innerHTML=places.map(p=>`<div class="place" st
 const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Kestra','Zwei Kurzschwerter, sehr schnell',3],['Timo','Die Gang',2,1],['Louis','Die Gang',2,1],['Maxi','Die Gang',2,1],['Marc','Die Gang',2,1]];
 document.getElementById('ranks').innerHTML=ranks.map(([n,d,s,us])=>`<div class="rk"><div><div class="nm">${esc(n)}</div><div class="ds">${esc(d)}</div></div><div class="b"><i class="${us?'us':''}" style="width:${s/7*100}%"></i></div><div class="st">${'★'+s}</div></div>`).join('');
 
-const allies=[['Rektorin Ithriel Mondwacht','Hochelfe, über 1200 Jahre, sieht alles'],['Brenna','Speertraining für Maxi, Leibwache für Marc'],['Halvard Sternweber','Maxis Adoptivvater, Raummagie'],['Nayra','Alte Lunari-Mondsängerin, Lioras Lehrerin, sehr schwach'],['Sylwen','Führt die Expedition zur Tür'],['Solvarys','Gefesselter Messingdrache auf dem Seegrund'],['Ssera & Thessi Grünhort','Retterin mit Bogen und Kartenzeichnerin'],['Kael Varnhold','Einst Feind, jetzt Marcs Verbündeter (nicht Freund)'],['Hrodna, Ulvar, Fip, Pell, Mirelle','Die Freunde aus der Aufnahmeprüfung']];
-const foes=[['Magister Corvin','Riecht nach Lavendel, enttarnt, an der Tür'],['Lord Varnhold','Will Marc lebend an der Ruine'],['Dorn','Kaels früherer Schläger, von Louis besiegt'],['Brann & Garrow','Varnholds Leute'],['Der Namenlose','Von sieben Ketten gehalten']];
-const npc=a=>a.map(([n,d])=>`<div class="npc"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
-document.getElementById('allies').innerHTML=npc(allies);document.getElementById('foes').innerHTML=npc(foes);
+// Alle Charaktere: [Name, Gruppe, Volk/Rolle, Turm, Rang, Verhältnis, Status, Beschreibung, erste Session]
+const REL={Gang:C.gold,Verbündet:C.wurzel,Feind:'#ff7a7a',Neutral:C.npc,Unklar:C.schleier,Tot:'#6b7895'};
+const CHARS=[
+ ['Marc Eggerhard','Die Gang','Hochelf, Hexenmeister · 80 Jahre','Glut','★2','Gang','Neumond-Nacht: im brennenden Arbeitszimmer, 4 TP, erschöpft','Nachfahre von Aldric Eggerhard, hört dessen Stimme. Varnhold will ihn lebend, weil sein Blut Aldrics Kette öffnet.',1],
+ ['Maxi Sternweber','Die Gang','Lunari, Magier (Raum) · 17','Strömung','★2','Gang','Neumond-Nacht: im Labyrinth mit Sylwen & Aurelian, 3 TP','Adoptivsohn von Halvard, Sohn der Mondsängerin Liora. Aurelians „Frosch“.',1],
+ ['Timo Joel Bergenlowe','Die Gang','Tiefling, Magier (Schatten) · 17','Schleier','★2','Gang','Neumond-Nacht: hat Corvin das Fläschchen gezeigt, soll zur Nordbucht','Dorfkind aus Bergenlowe, will reich werden. Leitet mit Lomm das Sigma-Turnier.',1],
+ ['Louis','Die Gang','Drachenblütiger (grün), Druide · 18','Wurzel','★2','Gang','Trägt das Infiniti-Mal','Aus der Fn-Zone, sucht ein Heilmittel für seinen Bruder Tobias. Hat einen Haken aus Solvarys’ Kette gerissen.',5],
+ ['Oliwier','Die Gang','Drachenblütiger (Messing), Klingenmagier · 19','Glut','–','Gang','Seit Session 5 NSC, trägt die Glutzunge','Brennas Schüler, die Glutzunge hat bei ihm geleuchtet. „Die Wacht steht.“',2],
+ ['Ithriel Mondwacht','Lehrer & Akademie','Hochelfe, Rektorin · über 1200 Jahre','','','Verbündet','Neumond-Nacht: an der Ruine','Eine der Sieben aus dem Krieg der Stille, Aldrics Freundin. Vertraut der Gang.',1],
+ ['Halvard Sternweber','Lehrer & Akademie','Magister der Raummagie','Strömung','','Verbündet','','Maxis Adoptivvater. Hat Maxi die Rufrune, Versetzen und die Nebelschritt-Schriftrolle beigebracht.',1],
+ ['Brenna Eisenarm','Lehrer & Akademie','Halborkin, Kampflehrerin','Glut','','Verbündet','','Schiedsrichterin der Grube, Eisenarm aus dem Labyrinth. Trainiert Oliwier und Maxi, droht Timo, falls er verrät.',2],
+ ['Fennick','Lehrer & Akademie','Blinde Gnomin, Illusionsmagierin','Schleier','','Verbündet','Leitet jetzt den Schleier','Hielt Corvin schon 20 Jahre für einen Dämon. Timo war ihr Spion. Ihre Krähe heißt Asche.',2],
+ ['Ondine','Lehrer & Akademie','Heilerin, Krankenstation','Strömung','','Verbündet','','Hat Maxi Wunden heilen beigebracht und Louis’ Schulter geflickt. Verteilte den Küchendienst nach der Mensa-Prügelei.',2],
+ ['Orvin Nachtschatt','Lehrer & Akademie','Giftmeister, schwarze Finger','Wurzel','','Neutral','Verweigert Maxi das Trankrezept','Lehrt Maxi den Giftspritzer (4/5, Prüfung abgebrochen). Forscht mit Louis am Infiniti-Kristall.',4],
+ ['Pelk','Lehrer & Akademie','Gnom, Magister','','','Verbündet','','Besitzer der unsichtbaren Katze Nebel, die nur Maxi anfassen darf.',2],
+ ['Thessal','Lehrer & Akademie','Magister','','','Neutral','','Hat etwas im See verloren und sucht einen Taucher.',2],
+ ['Magistra Eichel','Lehrer & Akademie','Druidin','Wurzel','','Neutral','','Lehrerin im Turm der Wurzel.',5],
+ ['Hilde Ambossfaust','Lehrer & Akademie','Zwergin, Schmiedemeisterin','Glut','','Verbündet','','Hat Maxis Speer geschärft und ihm die Silberspitze verpasst.',2],
+ ['Bragi Eisenfaust','Lehrer & Akademie','Zwerg, Hausmeister','','','Verbündet','','Kennt jeden Geheimgang. Schenkte Maxi den Speer und warnte vor dem Keller unter dem Schleierturm.',1],
+ ['Ruta','Lehrer & Akademie','Köchin','','','Neutral','','Backt die besten Honigkuchen der Insel und zapft Louis das Bier, aber höchstens drei.',5],
+ ['Aurelian Dusk','Schüler','Raummagier · 22','Strömung','★7','Verbündet','Neumond-Nacht: im Labyrinth, am Ende seiner Kräfte','Platz 1 der Rangliste. Gibt Maxi Aufgaben und Lektionen, Kommentator beim Sigma-Turnier, besiegte Varrok.',2],
+ ['Sylwen Vael','Schüler','Hochelfe, beste Bewerberin','Strömung','','Verbündet','Neumond-Nacht: Bein gebrochen','Sucht ihren Bruder Caelan. Führt die Expedition zur Tür.',1],
+ ['Varrok Glutschuppe','Schüler','Drachenblütiger (rot), „Der Drache“','Glut','★5','Unklar','','Verlor gegen Aurelian. Für das Sigma-Turnier angemeldet, Sonderkampf gegen Maxi & Marc.',4],
+ ['Seris','Schüler','Lunari, Händlerin','Schleier','★5','Neutral','','Kauft Fundstücke ohne Fragen, verkauft Klangkristalle, Silberstaub und Dämonenglöckchen.',1],
+ ['Kestra','Schüler','Zwei Kurzschwerter, sehr schnell','','★3','Neutral','','Hat Marc in der Grube besiegt. „Komm wieder, wenn du ★3 bist.“',5],
+ ['Kael Varnhold','Schüler','Mensch, Adelssohn · 17','Glut','★3','Unklar','Sein Name wurde aus Corvins Buch gestrichen','Einst Anführer der Mobbing-Clique, jetzt Marcs Verbündeter, aber kein Freund. Meldete sich als „Der Pfand“ zum Turnier.',1],
+ ['Mirelle Tauwind','Schüler','Halbelfe, schüchterne Heilerin','Strömung','★1','Verbündet','Name gestrichen, frei','Sieht in Träumen Dinge aus der Tiefe. Maxi hat ihr den Schutz der Gang versprochen.',1],
+ ['Hrodna','Schüler','Zwergin mit Bart, lauteste Stimme der Insel','Glut','','Verbündet','','Kommentatorin beim Sigma-Turnier. „GANG! GANG! GANG!“',1],
+ ['Ulvar','Schüler','Halbork, Frostmagier','Wurzel','','Verbündet','','Hrodnas Partner. Trug den toten Tomas aus dem Labyrinth.',1],
+ ['Fip Ackerlee','Schüler','Halbling','','','Verbündet','','Von Kaels Clique ausgeraubt, schuldet Maxi 3 Gold.',1],
+ ['Pell Grauweiler','Schüler','Mensch, Dienstbote · 15','','','Verbündet','','Von Timo aus dem See gezogen. Organisiert Catering und Banner fürs Turnier.',1],
+ ['Lomm','Schüler','Halbling, Wettbüro','','','Verbündet','','Timos Partner. Führt das Wettbüro und das Sigma-Turnier.',2],
+ ['Kip','Schüler','Erstklässler','Wurzel','','Verbündet','','Brennt die Turnier-Poster, will Nachhilfe von Maxi.',4],
+ ['Fenrel','Schüler','Elf, Dornenpeitsche','Wurzel','★2','Verbündet','Bei Fennicks Uferwache','Maxis Rivale und inzwischen Freund. Maxi hat einmal gegen ihn verloren und zweimal gewonnen, einmal davon im Duo.',2],
+ ['Mossa','Schüler','Pilzmagierin','Wurzel','★2','Neutral','','Gegen Marc und im Duo gegen Maxi & Timo verloren. Ihr Beutel war von ihrer Oma.',2],
+ ['Jaro','Schüler','Blitzfaust, redet ununterbrochen','','★2','Neutral','','Im Duo gegen Maxi & Timo verloren. „Ich hasse Raummagie.“',2],
+ ['Brisa','Schüler','Feuermagierin, Zwilling','Glut','★2','Neutral','','Verlor gegen Oliwier, Marc & Timo und Maxi & Timo. Mittlerweile freundlich.',2],
+ ['Ysolde','Schüler','Feuermagierin','Glut','★2','Unklar','','Von Kael im Stich gelassen, warnte Marc vor der Feldübung.',1],
+ ['Ssera Grünhort','Schüler','Drachenblütige (grün), Bogenschützin','','','Verbündet','','Hat Louis am Nordufer vor der Harpune gerettet.',5],
+ ['Thessi Grünhort','Schüler','Drachenblütige (grün), Kartenzeichnerin','','','Verbündet','','Sah als Erste das Leuchten im See.',5],
+ ['Lina Ruhm','Schüler','Mensch','Strömung','','Verbündet','','Oskars Schwester. Ihr Brief verriet, dass Corvins Ring ihn tarnt.',2],
+ ['Oskar Ruhm','Schüler','Mensch, ehemals Corvins Assistent','','','Verbündet','Befreit','Von Timo aus einer Kiste im Keller befreit.',2],
+ ['Saphine Vey','Schüler','Verschwundene Schülerin','','','Neutral','Befreit','Kehrte in der Nacht der gestrichenen Namen zurück.',4],
+ ['Rena Holm','Schüler','Mensch','','','Neutral','Durchgefallen, nach Hause','Brachte den toten Tomas heim.',1],
+ ['Dario','Schüler','Glut-Schüler','Glut','','Unklar','Neumond-Nacht: von Marc ausgeknockt','War im brennenden Arbeitszimmer der Rektorin.',6],
+ ['Dorn','Feinde','Kraftmagier, Steinhaut','Glut','★2','Feind','','Brach Pell die Finger. Besiegt von Maxi & Timo und Louis, Unentschieden gegen Marc.',1],
+ ['Brann','Feinde','Feuermagier, Zwilling','Glut','★2','Feind','','Von Kael bezahlt. Zweimal gegen Marc verloren.',2],
+ ['Garrow','Feinde','Halbelf, Feuerpeitsche','Glut','★2','Feind','','Nannte Marc einen Feigling und lag danach im Höllenfeuer.',2],
+ ['Corvin Aschental','Feinde','Dämon, ehemals Magister','Schleier','','Feind','Geflohen zur Tür','Sammelte Namen in einem Buch. Will Marcs warmes Blut.',1],
+ ['Lord Varnhold','Feinde','Kaels Vater, Adelshaus','','','Feind','An der Ruine mit 20 Mann','Gab Timo eine Urkunde über Bergenlowe, die nur gilt, solange Corvin es will.',4],
+ ['Liora','Verschwunden & Tote','Lunari, Mondsängerin','','','Verbündet','An die 1. Kette gebunden','Maxis Mutter. Ihr Liederbuch und ihr Amulett sind bei Maxi.',2],
+ ['Caelan Vael','Verschwunden & Tote','Hochelf','','★4','Neutral','An die 3. Kette gebunden','Sylwens Bruder, vor 7 Jahren verschwunden.',2],
+ ['Nayra','Verschwunden & Tote','Alte Lunari-Mondsängerin','','','Verbündet','Schläft zwei Tage','Lioras Lehrerin, 17 Jahre in Corvins Kiste. Bringt Maxi das Fessellied bei.',5],
+ ['Elin Haverbrook','Verschwunden & Tote','Bewerberin aus Mühlheim','','★1','Tot','Von Timo erlöst','Von Varnhold-Schülern in eine Grube gestoßen und zum Monster gemacht.',1],
+ ['Tomas Brink','Verschwunden & Tote','Mensch · 16','','','Tot','','Von Kaels Clique im Labyrinth getötet.',1],
+ ['Joran Feld','Verschwunden & Tote','Schüler','','','Tot','','Vor vier Jahren verschwunden, bei der Namensverlesung als tot verlesen.',2],
+ ['Aldric Eggerhard','Mächte & Außenwelt','Einer der Sieben, „der Verräter“','','','Unklar','Stimme in Marcs Kopf','Öffnete die Tür, opferte sich aber für Ithriel. Verspricht Marc den Raben Mortis.',1],
+ ['Solvarys','Mächte & Außenwelt','Messingdrache','','','Verbündet','In Ketten auf dem Seegrund','Kämpfte mit den Sieben. „Noch sechs Ketten.“',5],
+ ['Kharas Messingherz','Mächte & Außenwelt','Drachenblütiger, einer der Sieben','','','Tot','','Erster Träger der Glutzunge.',2],
+ ['Der Namenlose','Mächte & Außenwelt','Versiegelter Anführer der Dämonen','','','Feind','Von sieben Ketten gehalten','Spricht mit den Stimmen der Menschen, die man vermisst.',1],
+ ['Tobias','Mächte & Außenwelt','Louis’ Bruder','','','Verbündet','Krank durch Infiniti-Strahlung','Der Grund, warum Louis an der Akademie ist.',5]
+].map(([n,g,v,t,r,rel,st,d,s])=>({n,g,v,t,r,rel,st,d,s}));
+const GROUPS=['Alle','Die Gang','Lehrer & Akademie','Schüler','Feinde','Verschwunden & Tote','Mächte & Außenwelt'];
+{
+ let cg='Alle';const CG=document.getElementById('cGroup'),CS=document.getElementById('cSearch');
+ CG.innerHTML=GROUPS.map(g=>`<button data-v="${g}" aria-pressed="${g===cg}">${g} <span class="hint">${g==='Alle'?CHARS.length:CHARS.filter(c=>c.g===g).length}</span></button>`).join('');
+ const rc=()=>{for(const b of CG.children)b.setAttribute('aria-pressed',b.dataset.v===cg);const q=CS.value.trim().toLowerCase();
+  const l=CHARS.filter(c=>(cg==='Alle'||c.g===cg)&&(!q||[c.n,c.v,c.t,c.d,c.st].join(' ').toLowerCase().includes(q)));
+  document.getElementById('cCount').textContent=l.length?`${l.length} ${l.length===1?'Charakter':'Charaktere'}`:'Niemand gefunden.';
+  document.getElementById('cList').innerHTML=l.map(c=>`<article class="ch" style="--rc:${REL[c.rel]}"><div class="top"><b>${esc(c.n)}</b>${c.r?`<span class="rk2">${esc(c.r)}</span>`:''}</div><div class="meta2">${esc(c.v)}${c.t?' · Turm '+esc(c.t==='Glut'?'der Glut':c.t==='Strömung'?'der Strömung':c.t==='Wurzel'?'der Wurzel':'des Schleiers'):''}</div><span class="rel">${esc(c.rel==='Gang'?'Die Gang':c.rel)}</span><span class="tag">ab Session ${c.s}</span><p>${esc(c.d)}</p>${c.st?`<div class="st2">Status: ${esc(c.st)}</div>`:''}</article>`).join('');};
+ CG.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cg=b.dataset.v;rc()});
+ CS.addEventListener('input',rc);rc();
+}
 
 const moments=[
  {b:'20',c:C.wurzel,t:'Louis reißt mit einer natürlichen 20 einen Haken aus der Kette von Solvarys. „Noch sechs Ketten.“'},
