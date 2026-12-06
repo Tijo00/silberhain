@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silberhain Chronik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* VOICE: düstere Akademie-Chronik, wie ein Aushang in der Großen Halle bei Nacht
+   IDEA: die Rangliste der Großen Halle + das Kampagnenbuch der Gang
+   PICTURE: die Insel im Silbersee, vier Türme mit farbigem Licht, Neumond, Ketten im Wasser
+   COLOUR and TYPE: Nachtsee-Blau, Mondsilber, Glut-Akzent; Turmfarben für Charaktere. Cinzel + Alegreya Sans
+   LAYOUT: Bühne oben, dann Bestenliste, Gang, Story, Neumond, NSCs, Welt */
+:root{color-scheme:dark;--bg:#0c111c;--bg2:#131a28;--bg3:#1a2334;--ink:#e8ecf3;--mute:#9aa6ba;--line:#26314a;--silver:#cfd8e6;--glut:#ff6a3d;--strom:#4fb3ff;--wurzel:#5fd08a;--schleier:#b48cff;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em;font-weight:700}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:64ch;margin:0 0 28px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:rgba(12,17,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav.top a{flex:none;color:var(--silver);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--bg3);outline:none}
+nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-right:8px}
+@media(min-width:900px){}
+</style>
+<nav class="top"><div class="scroll">
+<a class="brand" href="#start">Silberhain</a>
+<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#neumond">Neumond-Nacht</a><a href="#akademie">Akademie-Ränge</a><a href="#nscs">Verbündete &amp; Feinde</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
+</div></nav>
+
+<style>
+.hero{position:relative;background:linear-gradient(180deg,#070a12 0%,#0c1424 55%,#0c111c 100%);padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.hero h1{font-size:clamp(38px,6.4vw,72px);margin:0}
+.hero .sub{color:var(--silver);font-size:clamp(17px,2vw,20px);max-width:58ch;margin:6px 0 0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.scene{width:100%;height:auto;display:block;margin-top:10px}
+.glow{animation:flick 4s ease-in-out infinite}
+@keyframes flick{50%{opacity:.55}}
+</style>
+<header class="hero" id="start"><div class="wrap">
+<h1>Die Akademie von Silberhain</h1>
+<p class="sub">Die Chronik der Gang: Storyline, Charaktere, Werte und die Frage, wer von euch wirklich der Beste ist.</p>
+<div class="meta"><span class="tag">Stand: nach Session 5</span><span class="tag">Alle Spieler auf Stufe 2 · ★2</span><span class="tag">Morgen: Neumond</span><span class="tag">Spielleiter: Claude</span></div>
+<svg class="scene" viewBox="0 0 1200 380" role="img" aria-label="Die Insel von Silberhain mit vier leuchtenden Türmen im Silbersee bei Neumond">
+<defs>
+<radialGradient id="mn" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#0a0e18"/><stop offset=".86" stop-color="#cfd8e6" stop-opacity=".55"/><stop offset="1" stop-color="#cfd8e6" stop-opacity="0"/></radialGradient>
+<linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16233a"/><stop offset="1" stop-color="#0c111c"/></linearGradient>
+<linearGradient id="isl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3550"/><stop offset="1" stop-color="#151c2c"/></linearGradient>
+<g id="tw"><rect x="-14" y="0" width="28" height="150" fill="#1f2a40"/><rect x="-14" y="0" width="8" height="150" fill="#2c3a57"/><polygon points="-20,0 20,0 0,-46" fill="#18213a"/><polygon points="-20,0 0,-46 -6,0" fill="#2c3a57"/></g>
+</defs>
+<g fill="#cfd8e6" opacity=".7"><circle cx="80" cy="40" r="1.4"/><circle cx="210" cy="90" r="1"/><circle cx="330" cy="30" r="1.6"/><circle cx="470" cy="70" r="1"/><circle cx="760" cy="40" r="1.2"/><circle cx="880" cy="95" r="1"/><circle cx="1010" cy="30" r="1.5"/><circle cx="1130" cy="80" r="1"/><circle cx="600" cy="22" r="1"/><circle cx="1180" cy="20" r="1.2"/></g>
+<circle cx="960" cy="78" r="52" fill="url(#mn)"/>
+<path d="M0 250 L120 200 L230 236 L340 190 L470 240 L0 260Z" fill="#141c2d"/>
+<path d="M720 245 L830 196 L940 228 L1060 186 L1200 230 L1200 260 L720 260Z" fill="#141c2d"/>
+<rect x="0" y="250" width="1200" height="130" fill="url(#lake)"/>
+<ellipse cx="600" cy="262" rx="250" ry="26" fill="url(#isl)"/>
+<path d="M380 262 Q600 214 820 262Z" fill="#202a40"/>
+<use href="#tw" transform="translate(500 112)"/><use href="#tw" transform="translate(570 92)"/><use href="#tw" transform="translate(640 98)"/><use href="#tw" transform="translate(705 118)"/>
+<rect class="glow" x="494" y="140" width="12" height="16" fill="#ff6a3d"/><rect class="glow" x="564" y="120" width="12" height="16" fill="#4fb3ff" style="animation-delay:1s"/><rect class="glow" x="634" y="126" width="12" height="16" fill="#5fd08a" style="animation-delay:2s"/><rect class="glow" x="699" y="146" width="12" height="16" fill="#b48cff" style="animation-delay:3s"/>
+<g opacity=".45"><rect x="497" y="272" width="6" height="40" fill="#ff6a3d"/><rect x="567" y="272" width="6" height="52" fill="#4fb3ff"/><rect x="637" y="272" width="6" height="48" fill="#5fd08a"/><rect x="702" y="272" width="6" height="36" fill="#b48cff"/></g>
+<g stroke="#6b7895" stroke-width="3" fill="none" opacity=".55"><path d="M180 380 Q220 330 260 300" stroke-dasharray="10 6"/><path d="M1020 380 Q980 330 950 296" stroke-dasharray="10 6"/><path d="M880 380 Q870 340 860 310" stroke-dasharray="10 6"/></g>
+<g fill="#c44" opacity=".8"><circle cx="262" cy="298" r="4"/><circle cx="948" cy="294" r="4"/></g>
+<text x="16" y="370" fill="#9aa6ba" font-size="13" font-family="Alegreya Sans">Nordufer · Ruine</text>
+</svg>
+</div></header>
+
+<style>
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--silver);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--silver);color:#0c111c;border-color:var(--silver);font-weight:700}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;min-height:300px}
+.pod{text-align:center}
+.pod .who{font-family:Cinzel,serif;font-weight:700;font-size:clamp(16px,2vw,20px)}
+.pod .pts{color:var(--mute);font-size:15px;margin-bottom:6px}
+.pod .blk{border-radius:10px 10px 0 0;display:grid;place-items:start center;padding-top:10px;font-family:Cinzel,serif;font-size:34px;font-weight:700;color:#0c111c}
+.verdict{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:18px}
+.verdict b{color:var(--gold)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td:has(>.dot){white-space:nowrap}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.formula{font-size:14px;color:var(--mute);margin-top:14px}
+</style>
+<section class="band" id="bestenliste" style="background:var(--bg2)"><div class="wrap">
+<h2>Bestenliste: Timo führt die Gang an</h2>
+<p class="lede">Ausgewertet aus allen Sessions: 14 Kämpfe, Rangpunkte, kritische Würfe und Gold. Wähle eine Kategorie.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="filters" id="bArena" style="margin-bottom:18px"><button data-v="0" aria-pressed="true">Kämpfe: alle</button><button data-v="1" aria-pressed="false">Kämpfe: nur Arena</button></div>
+<div class="board">
+<div><div class="podium" id="podium"></div><div class="verdict" id="verdict"></div></div>
+<div class="scroll"><table class="stack" id="lb"><thead><tr><th>#</th><th>Spieler</th><th id="lbcol">Wertung</th><th>Begründung</th></tr></thead><tbody></tbody></table>
+<p class="formula" id="formula"></p></div>
+</div>
+</div></section>
+
+<style>
+.chart{position:relative;height:360px;background:var(--bg2);border:1px solid var(--line);border-radius:16px}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 22px;font-size:15px}
+.mv{font-size:13px;white-space:nowrap}.up{color:var(--wurzel)}.dn{color:#ff7a7a}.eq{color:var(--mute)}
+td.first{font-weight:700}
+</style>
+<section class="band" id="verlauf"><div class="wrap">
+<h2>So hat sich die Bestenliste verändert</h2>
+<p class="lede">Marc führte von Session 2 bis 4. In Session 5 haben Timo und Maxi mit ihren Duo-Siegen überholt. Die Punkte zählen jeweils alles bis zum Ende der Session.</p>
+<div class="chart"><svg id="lineChart" role="img" aria-label="Punkteverlauf der Spieler über die Sessions"></svg></div>
+<div class="legend" id="legend"></div>
+<div class="scroll"><table id="placeTbl"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.filters button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--silver);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--silver);color:#0c111c;font-weight:700}
+.filters button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fights{display:grid;gap:12px;margin-top:16px}
+.sess{font-family:Cinzel,serif;font-size:20px;margin:18px 0 2px;color:var(--silver)}
+.fight{background:var(--bg2);border:1px solid var(--line);border-left:5px solid var(--rc);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+.fight h3{font-size:18px;margin:0;font-family:"Alegreya Sans",sans-serif}
+.fight .who{color:var(--mute);font-size:15px}
+.fight p{grid-column:1/-1;margin:6px 0 0}
+.res{align-self:start;font-weight:700;font-size:14px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--rc) 22%,transparent);color:var(--rc);white-space:nowrap}
+.fight .key{grid-column:1/-1;font-size:14px;color:var(--gold)}
+.fcount{color:var(--mute);font-size:14px}
+</style>
+<section class="band" id="kaempfe" style="background:var(--bg2)"><div class="wrap">
+<h2>Kampfarchiv</h2>
+<p class="lede">Jeder dokumentierte Kampf der Gang, von der Aufnahmeprüfung bis zur Grube in Session 5. Filtere nach Spieler oder Ergebnis.</p>
+<div class="filters" id="fPlayer"></div>
+<div class="filters" id="fResult"></div>
+<div class="filters" id="fOrt"></div>
+<div class="fcount" id="fCount"></div>
+<div id="fightList"></div>
+</div></section>
+
+<style>
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px}
+.statbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.statbox h3{margin-bottom:10px}
+.statbox .note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.hbar{display:grid;grid-template-columns:80px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.hbar .t{height:14px;border-radius:4px;background:var(--bg3)}.hbar .t i{display:block;height:100%;border-radius:4px}
+.hbar b{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section class="band" id="stats"><div class="wrap">
+<h2>Noch mehr Bestenlisten</h2>
+<p class="lede">Bilanzen, die härtesten Treffer, Würfelglück, Wetten und die Gegner, die euch am häufigsten begegnet sind.</p>
+<div class="statgrid">
+<div class="statbox"><h3>Kampfbilanz</h3><div class="scroll"><table class="stack" id="tRecord"><thead><tr><th>Spieler</th><th class="n">Kämpfe</th><th class="n">Siege</th><th class="n">Niederl.</th><th class="n">Unent.</th><th class="n">Siegquote</th></tr></thead><tbody></tbody></table></div><p class="note">Teamkämpfe zählen für jeden Beteiligten.</p></div>
+<div class="statbox"><h3>Die härtesten Treffer</h3><div class="scroll"><table class="stack" id="tHits"><thead><tr><th>#</th><th>Spieler</th><th>Angriff</th><th>Gegen</th><th class="n">Schaden</th></tr></thead><tbody></tbody></table></div></div>
+
+<div class="statbox"><h3>Reichste der Gang</h3><div id="goldBars"></div><h3 style="margin-top:22px">Wettbüro</h3><div class="scroll"><table class="stack" id="tBets"><thead><tr><th>Session</th><th>Wer</th><th>Wette</th><th class="n">Gewinn</th></tr></thead><tbody></tbody></table></div><p class="note">Gewinne so, wie sie im Spiel ausgezahlt wurden. Timo verdient zusätzlich an Lomms Wettbüro mit.</p></div>
+<div class="statbox"><h3>Rang-Fortschritt pro Session</h3><div class="scroll"><table id="tRank"><thead></thead><tbody></tbody></table></div><p class="note">Rangpunkte am Ende jeder Session. Bei 5 gibt es den nächsten Stern. Louis kam schon als ★2 an. Wann genau Oliwier seinen zweiten Punkt bekam, steht nicht im Log.</p></div>
+<div class="statbox"><h3>Lieblingsgegner</h3><div class="scroll"><table class="stack" id="tFoes"><thead><tr><th>Gegner</th><th class="n">Begegnungen</th><th>Bilanz der Gang</th><th>Wer ihn besiegt hat</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+</div></section>
+
+<style>
+.dsum td b{font-size:18px}
+.n20{color:var(--gold);font-weight:700}.n1{color:#ff7a7a;font-weight:700}
+.ok{color:var(--wurzel)}.no{color:#ff7a7a}
+.dist{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;align-items:end;height:120px;margin:8px 0 4px}
+.dist div{background:var(--silver);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.dist div.hi{background:var(--gold)}.dist div.lo{background:#ff7a7a}
+.distx{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;font-size:12px;color:var(--mute);text-align:center}
+</style>
+<section class="band" id="wuerfel" style="background:var(--bg2)"><div class="wrap">
+<h2>Würfelprotokoll</h2>
+<p class="lede">Alle W20-Würfe, die ich in den Sessions gefunden habe. Gezählt wird die Zahl auf dem Würfel; daneben steht das Ergebnis mit Bonus. Würfe des Spielleiters und Schadenswürfel sind nicht dabei.</p>
+<div class="scroll"><table class="dsum stack" id="tDiceSum"><thead><tr><th>Spieler</th><th class="n">Würfe</th><th class="n">Ø Wurf</th><th class="n">Nat-20</th><th class="n">Nat-1</th><th class="n">Geschafft</th><th>Bester Wurf</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:26px">Welche Zahlen wie oft fielen</h3>
+<div class="dist" id="dist"></div><div class="distx"></div>
+<h3 style="margin-top:26px">Alle Würfe</h3>
+<div class="filters" id="dPlayer"></div>
+<div class="filters" id="dKind"></div>
+<div class="fcount" id="dCount"></div>
+<div class="scroll"><table class="stack" id="tDice"><thead><tr><th>Session</th><th>Spieler</th><th class="n">Würfel</th><th class="n">Mit Bonus</th><th>Wofür</th><th>Ergebnis</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:26px}
+.award{background:var(--bg3);border-radius:14px;padding:16px;border-top:4px solid var(--c)}
+.award .ti{font-family:Cinzel,serif;font-weight:700;font-size:18px}
+.award .wn{font-size:22px;font-weight:700;color:var(--c);margin:4px 0 2px}
+.award p{margin:0;color:var(--mute);font-size:15px}
+.who-list{display:grid;gap:12px}
+.wl{display:grid;grid-template-columns:80px minmax(0,1fr) 40px;gap:10px;align-items:start}
+.wl .t{height:14px;border-radius:4px;background:var(--bg3);margin-top:5px}.wl .t i{display:block;height:100%;border-radius:4px}
+.wl b{text-align:right;font-variant-numeric:tabular-nums}
+.wl .names{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:5px;font-size:13px}
+.wl .names span{background:var(--bg3);border-radius:6px;padding:2px 7px}
+.netgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}.netgrid h4{margin:0 0 6px;font-size:15px;color:var(--silver)}.netgrid ul{margin:0;padding-left:18px}.netgrid li{margin:3px 0}
+details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-height:32px}
+</style>
+<section class="band" id="storystats" style="background:var(--bg2)"><div class="wrap">
+<h2>Story-Statistiken: Maxi redet mit allen, Timo zieht die Fäden</h2>
+<p class="lede">Wer spricht mit wem, wer bringt die Geschichte voran, wer trainiert am meisten und wer landet am häufigsten im Dreck.</p>
+<div class="awards" id="awards"></div>
+<div class="statgrid">
+<div class="statbox"><h3>Wer redet am meisten?</h3><p class="note" style="margin:0 0 12px">Verschiedene NSCs, mit denen jemand selbst ein Gespräch geführt hat.</p><div class="who-list" id="talkList"></div></div>
+<div class="statbox"><h3>Wer treibt die Story voran?</h3><p class="note" style="margin:0 0 12px">Momente, die die Handlung verändert haben.</p><div class="who-list" id="deedList"></div></div>
+<div class="statbox" style="grid-column:1/-1"><h3>Netzwerk: gerettet, ausgefragt, ausgefragt worden</h3>
+<div class="filters" id="netTabs"></div>
+<div class="netgrid" id="netBody"></div>
+<div class="scroll" style="margin-top:14px"><table class="stack" id="tNet"><thead><tr><th>Spieler</th><th class="n">Gerettet / befreit</th><th class="n">Infos geholt von</th><th class="n">Wollten Infos von ihm</th></tr></thead><tbody></tbody></table></div></div>
+<div class="statbox"><h3>Streber-Liste: Lehrer & Training</h3><div class="scroll"><table class="stack" id="tTrain"><thead><tr><th>Spieler</th><th>Was</th><th>Bei wem</th><th>Stand</th></tr></thead><tbody></tbody></table></div></div>
+<div class="statbox"><h3>Knappe Momente & K.O.s</h3><div class="scroll"><table class="stack" id="tClose"><thead><tr><th>Session</th><th>Spieler</th><th>Was passiert ist</th><th class="n">TP</th></tr></thead><tbody></tbody></table></div></div>
+<div class="statbox"><h3>Ärger & Strafen</h3><div class="scroll"><table class="stack" id="tPun"><thead><tr><th>Spieler</th><th>Strafe</th><th>Wofür</th></tr></thead><tbody></tbody></table></div></div>
+<div class="statbox"><h3>Wie euch die anderen nennen</h3><div class="scroll"><table class="stack" id="tNick"><thead><tr><th>Spieler</th><th>Spitznamen</th></tr></thead><tbody></tbody></table></div></div>
+<div class="statbox"><h3>Offene Fäden & Geheimnisse</h3><div id="threadBars"></div><p class="note">Offene Quests und Fäden laut Kampagnenbuch. Wer viele hat, steckt tief in der Geschichte.</p></div>
+<div class="statbox"><h3>Beste Sprüche</h3><div class="scroll"><table class="stack" id="tQuote"><thead><tr><th>Spieler</th><th>Spruch</th><th>Zu wem</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+<p class="formula">Gezählt aus dem Kampagnenbuch und den Szenen der Sessions, die ich wiedergefunden habe. Nicht jede einzelne Nachricht ist erfasst, die Reihenfolge stimmt aber.</p>
+</div></section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .head{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.card .head h3{margin:0;font-size:22px}
+.card .head p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.card .body{padding:16px 20px 20px;display:grid;gap:14px}
+.vitals{display:flex;flex-wrap:wrap;gap:10px}
+.vit{background:var(--bg3);border-radius:10px;padding:8px 12px;min-width:84px}
+.vit b{display:block;font-family:Cinzel,serif;font-size:24px;line-height:1.1}
+.vit span{font-size:13px;color:var(--mute)}
+.attrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px}
+.attr{font-size:14px}.attr .row{display:flex;justify-content:space-between}
+.bar{height:6px;border-radius:4px;background:var(--bg3);margin-top:3px}.bar i{display:block;height:100%;border-radius:4px;background:var(--c)}
+.card h4{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:500;text-transform:none}
+.card ul{margin:0;padding-left:18px}.card li{margin:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:14px;background:var(--bg3);border-radius:8px;padding:3px 9px}
+.npcnote{color:var(--mute);font-size:14px}
+</style>
+<section class="band" id="gang"><div class="wrap">
+<h2>Die Gang</h2>
+<p class="lede">Benannt nach Maxis berühmtem Satz „Ich und meine Gang werden dich beschützen“. Werte aus den Charakterbögen, Neuerungen aus Session 5 sind schon eingerechnet.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.tl{position:relative;display:grid;gap:18px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.ev::before{content:"";position:absolute;left:-26px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--silver);box-shadow:0 0 0 4px var(--bg)}
+.ev.now::before{background:var(--glut)}
+.ev h3{margin:0 0 2px}.ev .when{color:var(--mute);font-size:14px;margin-bottom:8px}
+.ev ul{margin:0;padding-left:18px}.ev li{margin:3px 0}
+</style>
+<section class="band" id="story" style="background:var(--bg2)"><div class="wrap">
+<h2>Die Storyline bis jetzt</h2>
+<p class="lede">Vom Steg der Stimmen bis zur Nacht vor Neumond.</p>
+<div class="tl" id="timeline"></div>
+</div></section>
+
+<style>
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.place{border-radius:14px;padding:18px;background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--c)}
+.place .t{font-size:14px;color:var(--mute)}
+.place ul{margin:8px 0 0;padding-left:18px}
+</style>
+<section class="band" id="neumond"><div class="wrap">
+<h2>Die Neumond-Nacht: Wer ist wo?</h2>
+<p class="lede">Morgen sind die Ketten am schwächsten. So sind die Kräfte verteilt, als die letzte Session endete.</p>
+<div class="places" id="places"></div>
+</div></section>
+
+<style>
+.ranks{display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center}
+.rk .nm{font-weight:700}.rk .ds{font-size:14px;color:var(--mute)}
+.rk .b{height:24px;border-radius:6px;background:var(--bg3);position:relative}
+.rk .b i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,#6b7895,var(--silver))}
+.rk .b i.us{background:linear-gradient(90deg,#b5672f,var(--glut))}
+.rk .st{text-align:right;color:var(--gold);white-space:nowrap;font-family:Cinzel,serif;font-weight:700}
+@media(max-width:600px){.rk{grid-template-columns:minmax(0,1fr) 56px}.rk .b{grid-column:1/-1;order:3}}
+</style>
+<section class="band" id="akademie" style="background:var(--bg2)"><div class="wrap">
+<h2>Akademie-Rangliste: noch ein weiter Weg nach oben</h2>
+<p class="lede">Wer euch bisher begegnet ist, nach Sternenrang. Orange markiert die Gang.</p>
+<div class="ranks" id="ranks"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.list{display:grid;gap:8px}
+.npc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.npc b{display:block}.npc span{font-size:15px;color:var(--mute)}
+.two h3 .tag{margin-left:8px;vertical-align:4px}
+</style>
+<section class="band" id="nscs"><div class="wrap">
+<h2>Verbündete &amp; Feinde</h2>
+<p class="lede">Die wichtigsten Gesichter. Die vollständige Liste der Verbündeten ist inzwischen länger als die Rangliste mancher Türme.</p>
+<div class="two"><div><h3>Verbündete</h3><div class="list" id="allies"></div></div><div><h3>Feinde</h3><div class="list" id="foes"></div></div></div>
+</div></section>
+
+<style>
+.moments{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.mo{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mo .big{font-family:Cinzel,serif;font-size:36px;font-weight:700;line-height:1;color:var(--c,var(--gold))}
+.mo p{margin:8px 0 0}
+</style>
+<section class="band" id="momente" style="background:var(--bg2)"><div class="wrap">
+<h2>Legendäre Momente</h2>
+<p class="lede">Kritische Würfe, Strafen und Sätze, die man nicht vergisst.</p>
+<div class="moments" id="moments"></div>
+</div></section>
+
+<style>
+.towers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:20px}
+.tower{border-radius:14px;padding:16px;background:var(--bg2);border-left:5px solid var(--c)}
+.tower b{font-family:Cinzel,serif;font-size:18px}.tower p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.tower .m{color:var(--ink);font-size:15px;margin-top:8px}
+.prose{max-width:70ch}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band" id="welt"><div class="wrap">
+<h2>Die Welt: Velmora</h2>
+<div class="prose"><p>Vor rund 1000 Jahren endete der <b>Krieg der Stille</b>. Dämonen, die menschliche Sprache nachahmen, um Mitleid zu erwecken, wurden zurückgedrängt, ihr Anführer, <b>der Namenlose</b>, versiegelt. Auf einer Insel im Silbersee steht seitdem das <b>Arkanum von Silberhain</b>, geleitet von Rektorin <b>Ithriel Mondwacht</b>, einer über 1200 Jahre alten Hochelfe. Jeder Schüler trägt einen Sternenrang von ★1 bis ★7; die Rangliste hängt in der Großen Halle. Sieben Ketten halten den Namenlosen, und an manchen hängen Namen, die die Gang kennt.</p></div>
+<div class="towers" id="towers"></div>
+</div></section>
+
+<footer><div class="wrap">Chronik der Kampagne „Akademie von Silberhain“ · Stand nach Session 5 (06.12.2026) · Nur Wissen, das die Gang selbst erlebt hat, keine Spielleiter-Geheimnisse.</div></footer>
+
+<script>
+{
+const C={glut:'#ff6a3d',strom:'#4fb3ff',wurzel:'#5fd08a',schleier:'#b48cff',npc:'#9aa6ba'};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+const P={
+ marc:{name:'Marc',c:C.glut,gold:21},
+ maxi:{name:'Maxi',c:C.strom,gold:6.1},
+ timo:{name:'Timo',c:C.schleier,gold:68},
+ louis:{name:'Louis',c:C.wurzel,gold:50,from:5},
+ oliwier:{name:'Oliwier',c:C.npc,gold:12,from:2,npcFrom:5}
+};
+const PIDS=['timo','maxi','marc','louis','oliwier'];
+const ACTIVE=['timo','maxi','marc','louis'];
+const SES=[1,2,3,4,5];
+// Rangfortschritt am Ende jeder Session: (Stern-1)*5 + Rangpunkte
+const RF={marc:[0,4,4,5,5],maxi:[0,1,2,3,5],timo:[0,2,2,3,5],louis:[null,null,null,null,6],oliwier:[null,2,2,3,null]};
+const fights=[
+ {s:1,t:'Timo gegen den Schlinger',side:['timo'],opp:['Schlinger'],r:'S',d:'Tief im Labyrinth, nachdem Timo Elin erlöst hat, bringt er auch den Schlinger zu Fall.'},
+ {s:1,t:'Hinterhalt am Ausgang',side:['marc','maxi','timo'],opp:['Kael','Dorn','Ysolde'],r:'S',d:'Kaels Clique lauert am Ausgang. Die Gang greift zusammen mit Hrodnas Team in zwei Gruppen an: Kael wird besiegt, Dorn gestoppt, drei Flaggen erbeutet.',k:'Grün für die Gang, Gelb für Hrodna, Blau zurück an die Zwerge'},
+ {s:2,t:'Duo: Maxi & Timo gegen Dorn & Ysolde',side:['maxi','timo'],opp:['Dorn','Ysolde'],r:'S',d:'Das erste Duo-Duell. Maxis Donnerwelle schickt Ysolde zu Boden, am Ende liegen beide.'},
+ {s:2,t:'Marc gegen Brann',side:['marc'],opp:['Brann'],r:'S',d:'Hexenfluch und Schauriger Strahl für 12 Schaden. Brann trifft zurück, Marc antwortet mit Höllischer Rüge.',k:'Höllische Rüge: 15 Feuerschaden, Brann bricht zusammen'},
+ {s:2,t:'Marc gegen Garrow',side:['marc'],opp:['Garrow'],r:'S',d:'Garrow nennt Marc einen Feigling und bringt ihn mit der Feuerpeitsche auf 4 TP.',k:'Höllische Rüge für 8, Garrow kippt um wie ein gefällter Baum. Brenna: „Feigling, hm? Ich glaube nicht.“'},
+ {s:2,t:'Oliwier gegen Brisa',side:['oliwier'],opp:['Brisa'],r:'S',d:'Brisas Feuer perlt an den Messingschuppen ab. Drachenodem, dann Flammenklinge für 9.',k:'Brisa: „Ich geb auf!“'},
+ {s:2,t:'Duo: Marc & Timo gegen Brann & Brisa',side:['marc','timo'],opp:['Brann','Brisa'],r:'S',d:'Marcs Strahl wirft Brisa für 11 Schaden um. Brann hat noch 1 TP.',k:'Timos Kalte Hand macht genau 1 Schaden, und Brann fällt um wie ein Sack Mehl'},
+ {s:2,t:'Maxi gegen Fenrel',side:['maxi'],opp:['Fenrel'],r:'N',d:'Raumfalte nach oben, Landung mit Donnerwelle für 7. Doch ohne Zauberplätze reicht es nicht, die Dornenpeitsche trifft.',k:'Fenrel: „So hat noch keiner angegriffen.“'},
+ {s:2,t:'Marc gegen Mossa',side:['marc'],opp:['Mossa'],r:'S',d:'Vergiftet von Sporen, zweimal daneben. Timo hat 13 Gold auf Marc gesetzt und brüllt quer durch die Grube.',k:'„Wenn du verlierst, expose ich dich!“ Mossa ist abgelenkt, Marc gewinnt, Timo kassiert 39 Gold'},
+ {s:3,t:'Marc gegen Dorn',side:['marc'],opp:['Dorn'],r:'U',d:'Strahl um Strahl prallt an Dorns Steinhaut ab. Marc hechtet mit einer 19 aus der Schockwelle.',k:'Die Abendglocke läutet: Unentschieden'},
+ {s:3,t:'Maxi gegen Fenrel (Revanche)',side:['maxi'],opp:['Fenrel'],r:'S',d:'Maxi hat Fenrels Stil studiert. In Ranken gefangen, aber Magisches Geschoss braucht keine Beine.',k:'12 Schaden, und Fenrel sagt zum ersten Mal „Maxi“ statt „Frosch“'},
+ {s:5,t:'Duo: Maxi & Timo gegen Fenrel & Mossa',side:['maxi','timo'],opp:['Fenrel','Mossa'],r:'S',d:'Maxi teleportiert sich zwischen beide und sprengt sie mit Donnerwelle, Mossa geht K.O. Timo hält Fenrel mit Schatten fest.',k:'Timos Magisches Geschoss für 12 erledigt Fenrel. „Das Unkraut ist gejätet!“'},
+ {s:5,t:'Louis gegen Dorn',side:['louis'],opp:['Dorn'],r:'S',d:'Louis kämpft als Panther. Der Biss trifft mit 21, Dorns Steinhaut bröckelt.',k:'Siegestanz: „Das war’s.“ Timo gewinnt 30 Gold mit seiner Wette'},
+ {s:5,t:'Marc gegen Kestra (★3)',side:['marc'],opp:['Kestra'],r:'N',d:'Höllische Rüge für 17, doch Kestra weicht zur Hälfte aus. Marc weicht zurück und kassiert einen Gelegenheitsangriff.',k:'Kestra: „Renn nie vor jemandem weg, der schneller ist als du.“'},
+ {s:5,t:'Duo: Maxi & Timo gegen Brisa & Jaro',side:['maxi','timo'],opp:['Brisa','Jaro'],r:'S',d:'Timo brüllt Brisa an, damit sie auf ihn zielt. Zwölf silberne Pfeile werfen sie um, danach fällt auch Jaro.',k:'Fünf Rangpunkte: Maxi und Timo steigen auf ★2'},
+ {s:5,t:'Big Baba Bubu Fight: Aurelian gegen Varrok',side:[],opp:['Varrok'],r:'NSC',d:'Der Hauptkampf des Abends in der Grube. Aurelian (★7) besiegt Varrok (★5).'}
+];
+// Würfelprotokoll: [Session, Spieler, natürlicher Wurf, Ergebnis mit Bonus, SG/RK, Wofür, Erfolg]
+const dice=[
+ [1,'marc',15,15,12,'Weisheits-Rettungswurf gegen die Stimmen im Nebel',1],
+ [1,'maxi',7,8,12,'Weisheits-Rettungswurf im Nebel: folgt der Stimme der Mutter',0],
+ [1,'timo',18,18,12,'Weisheits-Rettungswurf gegen die Stimmen im Nebel',1],
+ [1,'marc',5,5,10,'Pell aus dem See ziehen',0],
+ [1,'timo',19,19,10,'Pell aus dem See ziehen',1],
+ [1,'marc',8,8,null,'Pells Finger schienen',0],
+ [1,'timo',20,20,null,'Schattenschiene für Pells Finger, Pell wird loyal',1],
+ [1,'maxi',6,7,null,'Motiv erkennen bei Halvard',0],
+ [1,'maxi',6,9,13,'Kammer im Labyrinth durchsuchen',0],
+ [1,'marc',5,6,13,'Kammer im Labyrinth durchsuchen',0],
+ [1,'timo',10,13,13,'Kammer durchsuchen: 3 Allianzkronen & Wächterdolch',1],
+ [1,'marc',13,13,14,'Kaels Hinterhalt am Ausgang entdecken',0],
+ [1,'maxi',17,18,14,'Kaels Hinterhalt am Ausgang entdecken',1],
+ [1,'timo',14,14,14,'Kaels Hinterhalt am Ausgang entdecken',1],
+ [2,'marc',15,17,null,'Initiative gegen Brann',1],
+ [2,'oliwier',5,5,null,'Initiative gegen Brisa',0],
+ [2,'oliwier',9,14,12,'Flammenklinge gegen Brisa',1],
+ [2,'maxi',9,20,12,'Giftpilze sammeln (mit Vorteil, 9 und 20): Mondschimmerling gefunden',1,20],
+ [2,'maxi',14,15,13,'Unsichtbare Katze Nebel finden',1],
+ [2,'marc',15,20,12,'Schauriger Strahl auf Brisa',1],
+ [2,'timo',3,8,12,'Strahl der Krankheit auf Brann',0],
+ [2,'marc',11,16,12,'Schauriger Strahl auf Brisa, K.O.',1],
+ [2,'timo',18,23,12,'Kalte Hand auf Brann, K.O. mit 1 Schaden',1],
+ [2,'maxi',6,11,12,'Schockgriff auf Fenrel',0],
+ [2,'maxi',6,11,12,'Schockgriff auf Fenrel',0],
+ [2,'maxi',12,17,12,'Schockgriff auf Fenrel (1 Schaden)',1],
+ [2,'timo',15,15,12,'Kontakte knüpfen auf den Zuschauerbänken: Lomms Wettbüro',1],
+ [2,'oliwier',11,13,14,'Training bei Brenna: Flamme halten',0],
+ [2,'oliwier',3,5,14,'Training bei Brenna: Flamme halten',0],
+ [2,'timo',4,4,13,'In Corvins Buch lesen',0],
+ [2,'marc',3,5,null,'Initiative gegen Mossa',0],
+ [2,'marc',3,8,14,'Schauriger Strahl auf Mossa (vergiftet, 3 und 15)',0],
+ [2,'marc',5,10,14,'Schauriger Strahl auf Mossa',0],
+ [2,'maxi',20,23,13,'Heilstudium: der Tag zählt dreifach',1],
+ [2,'timo',14,14,null,'Publikum anheizen nach Marcs Sieg',1],
+ [2,'timo',16,18,13,'Sekretär bestechen',1],
+ [3,'maxi',20,20,null,'Rufrune: Speer der Rückkehr',1],
+ [3,'marc',5,10,15,'Schauriger Strahl auf Dorn (Steinhaut)',0],
+ [3,'marc',6,11,15,'Schauriger Strahl auf Dorn (Steinhaut)',0],
+ [3,'marc',19,19,null,'Hechtsprung aus Dorns Schockwelle',1],
+ [4,'marc',13,15,14,'Bei der Entführung losreißen (mit Vorteil, 13 und 7)',1],
+ [4,'timo',19,19,13,'Wahrnehmung bei der Namensverlesung',1],
+ [5,'louis',20,20,null,'Haken aus Solvarys’ Kette reißen',1],
+ [5,'louis',17,21,null,'Panther-Biss gegen Dorn, K.O.',1],
+ [5,'maxi',2,4,null,'Initiative gegen Brisa & Jaro',0],
+ [5,'timo',2,4,null,'Initiative gegen Brisa & Jaro',0],
+ [5,'maxi',1,1,null,'Raumriss-Übung: der Raum reißt an der eigenen Hand',0]
+].map(([s,p,n,t,sg,w,ok,shown])=>({s,p,n:shown||n,t,sg,w,ok:w.startsWith('Initiative')?null:!!ok}));
+const crits=dice.filter(d=>d.n===20||d.n===1).map(d=>({s:d.s,p:d.p,v:d.n,w:d.w}));
+const hits=[
+ ['marc','Höllische Rüge','Brann',15,2],['marc','Hexenfluch + Schauriger Strahl','Brann',12,2],['maxi','Magisches Geschoss','Fenrel',12,3],['timo','Magisches Geschoss','Brisa',12,5],['timo','Magisches Geschoss','Fenrel',12,5],['marc','Schauriger Strahl','Brisa',11,2],['oliwier','Flammenklinge','Brisa',9,2],['marc','Höllische Rüge (halbiert)','Kestra',8,5],['maxi','Donnerwelle','Fenrel',7,2],['louis','Panther-Biss','Dorn',6,5]
+];
+const bets=[
+ [2,'timo','13 GM auf Marc gegen Mossa (3:1)',39],[5,'timo','10 GM auf Maxi & Timo gegen Fenrel & Mossa (2:1)',20],[5,'maxi','Wette gegen Fenrel',20],[5,'timo','10 GM auf Louis gegen Dorn (3:1)',30],[5,'timo','Duo gegen Brisa & Jaro: Anteil + Wette',16],[5,'maxi','Duo gegen Brisa & Jaro: Anteil',10]
+];
+const arena=f=>f.s>1;
+const upTo=(p,s,f,ar)=>fights.filter(x=>x.s<=s&&x.side.includes(p)&&(!ar||arena(x))&&f(x)).length;
+function stat(p,s=5,ar=false){const w=upTo(p,s,x=>x.r==='S',ar),l=upTo(p,s,x=>x.r==='N',ar),u=upTo(p,s,x=>x.r==='U',ar),n20=crits.filter(c=>c.p===p&&c.s<=s&&c.v===20).length,n1=crits.filter(c=>c.p===p&&c.s<=s&&c.v===1).length,rf=RF[p][s-1];return{w,l,u,n20,n1,rf}}
+function pts(p,s=5,ar=false){const x=stat(p,s,ar);if(x.rf==null)return null;return x.rf*4+x.w*3-x.l*2+x.n20*2-x.n1}
+const lastPts=p=>{for(let s=5;s>=1;s--){const v=pts(p,s);if(v!=null)return v}return 0};
+function fmtGold(g){return Number.isInteger(g)?g+' GM':Math.floor(g)+' GM '+Math.round((g%1)*10)+' SM'}
+const RANKNAME=rf=>`★${Math.floor(rf/5)+1} · ${rf%5}/5`;
+
+
+// ---------- Story-Statistiken ----------
+const talk={
+ maxi:['Halvard','Aurelian','Nayra','Sylwen','Fenrel','Brenna','Hilde','Bragi','Ondine','Orvin','Corvin','Mirelle','Seris','Fip','Kip','Rena','Pelk','Hrodna','Zwergenteam','Ysolde','Jaro','Brisa','Lomm','Bibliothekar','Timo','Marc'],
+ timo:['Corvin','Fennick','Lomm','Mirelle','Pell','Ithriel','Kael','Ysolde','Seris','Brisa','Jaro','Hrodna','Brenna','Lina Ruhm','Ulvar','Oskar','Varrok','Elin','Kip','Sekretär','Marc','Maxi'],
+ marc:['Ithriel','Aldric (Stimme)','Kael','Kestra','Dorn','Hrodna','Oliwier','Ysolde','Garrow','Brenna','Louis','Bibliothekar','Magister im Lehrerzimmer','Ssera','Thessi','Timo','Maxi'],
+ louis:['Solvarys','Ssera','Thessi','Orvin','Varrok','Ondine','Ruta','Dorn','Marc','Kael-Clique','Ithriel'],
+ oliwier:['Brenna','Ithriel','Ssera','Brisa','Hrodna','Marc']
+};
+const deeds={
+ timo:['Zieht Pell mit einer 19 aus dem See','Schattenschiene mit natürlicher 20','Erlöst Elin im Labyrinth','Rettet Kael mit Verbänden das Leben','Wird Corvins Assistent und Fennicks Spion','Sieht per Schattenbote die drei Tropfen im Tee','Streicht Kaels Namen','Gründet das Sigma-Turnier','Wird Partner in Lomms Wettbüro','Zerreißt den Faden zu Corvin','Verrät Corvins Blut-Deal an Ithriel & Co.'],
+ maxi:['Rettet Timo & Pell mit Federfall','Verspricht Mirelle Schutz: die Gang ist geboren','Findet die Varnhold-Fallen an der Ruine','Löst Aurelians Plattform-Aufgabe','Trägt kurz den Ring','Holt den Klangkristall aus der Gruft der Sieben','Findet Nayra in Corvins Kiste','Bekommt Lioras Liederbuch','Schließt sich Sylwens Expedition zur Tür an'],
+ marc:['Erkennt Corvins Lied von hinter der Tür','Findet heraus: Die Stimme ist Aldric','Holt Ithriel zum Tee mit Corvin','Macht Kael zum Verbündeten','Übersteht die Entführung am Ufer','Gibt Timo drei Tropfen Blut'],
+ louis:['Mensa-Prügelei am ersten Tag','Entdeckt Solvarys auf dem Seegrund','Reißt einen Haken aus der Kette','Bringt den Infiniti-Kristall mit','Forscht mit Orvin an einem Heilmittel'],
+ oliwier:['Wird Brennas Schüler','Die Glutzunge leuchtet bei ihm','Bringt die Grünhort-Schwestern ins Spiel','Trägt die Glutzunge bei Neumond']
+};
+const training=[
+ ['maxi','Raummagie: 3 Lektionen','Aurelian','3 gelernt'],['maxi','Wunden heilen','Ondine','fertig'],['maxi','Giftspritzer','Orvin','4/5'],['maxi','Fessellied','Nayra','2/3'],['maxi','Speertraining','Brenna','2/10'],['maxi','Rufrune & Versetzen','Halvard','fertig'],
+ ['timo','Schattenschritt','Corvin','fertig'],['timo','Probe-Assistent','Corvin','abgebrochen'],
+ ['oliwier','Klingenmagie','Brenna','6/10'],
+ ['marc','Die Stimme aussperren','Ithriel','wöchentlich'],
+ ['louis','Infiniti-Forschung','Orvin','läuft']
+];
+const close_=[
+ [1,'maxi','Folgt im Nebel der Stimme seiner Mutter, 4 psychischer Schaden','3/7'],
+ [2,'maxi','K.O. gegen Fenrel nach der Dornenpeitsche','0/12'],
+ [3,'marc','Unentschieden gegen Dorn, gerade so aus der Schockwelle','4/15'],
+ [5,'marc','K.O. gegen Kestra nach dem Gelegenheitsangriff','0/15'],
+ [5,'maxi','Jaros Blitzfaust im Duo-Kampf','5/12'],
+ [5,'louis','Von einer Harpune getroffen, von Ssera gerettet','Krankenstation']
+];
+const pun=[['marc','1 Monat Feuerschalen putzen','Ärger mit der Akademie'],['louis','3 Tage Küchendienst','Mensa-Prügelei'],['timo','3 Tage Küchendienst','Mensa-Prügelei']];
+const nicks={maxi:['Frosch','Mondjunge','übergroßer Mondzwerg','Lunari'],timo:['Tiefling','Dämonenbalg','Partner','Naturtalent'],marc:['Eggerhard','Verräterkind','Glutjunge'],louis:['Grüner','der Neue aus der Wurzel'],oliwier:['der Drache','Messing']};
+const threadsN={timo:7,maxi:7,marc:6,louis:4,oliwier:3};
+const quotes=[['maxi','„Ich und meine Gang werden dich beschützen.“','Mirelle'],['timo','„Wenn du verlierst, expose ich dich!“','Marc'],['louis','„Das war’s.“','Dorn'],['marc','„Komm wieder, wenn du ★3 bist.“','Kestra'],['timo','„Lom, ich sehe dich und mich ganz oben.“','Lomm'],['maxi','„Nah Girl, ich will den für einen Tausch.“','Seris']];
+
+
+// Netzwerk: wen gerettet/befreit, von wem Infos geholt, wer Infos wollte
+const net={
+ timo:{ret:['Pell (aus dem See gezogen)','Elin (im Labyrinth erlöst)','Kael (mit Verbänden das Leben gerettet, später seinen Namen gestrichen)','Oskar Ruhm (aus der Kiste befreit)','Mirelle (Name gestrichen)','Saphine Vey und die anderen aus den Kisten (Namen gestrichen)'],
+  von:['Hrodna (Labyrinth-Gerüchte, Schätze)','Ulvar','Elin (was „das Ding“ ist)','Fennick (Schattenmagie, Corvin ist ein Dämon)','Corvin (Schattenblick, das Namensbuch)','Lina Ruhm (Oskars Brief: der Ring tarnt Corvin)','Pell (rote Mäntel in der Bucht)','Seris (was Allianzkronen wert sind)','Lomm (Anmeldungen, Wetten)','Ithriel (wie Corvin Blut riecht)'],
+  an:['Lina Ruhm (wo ist mein Bruder?)','Mirelle (welches Zeichen beim Tee?)','Fennick (Spionberichte alle 3 Tage)','Corvin (Unterschrift, später das Blut)','Lomm (Turnierregeln, Kommentatoren)','Ithriel & Brenna (Corvins Blut-Deal)','Pell (Hilfe beim Turnier)']},
+ maxi:{ret:['Timo & Pell (Federfall im Labyrinth)','Zwergenteam (blaue Flagge zurückgegeben)','Rena (nicht allein gelassen)','Mirelle (Schutz versprochen)','Nayra (in der Krankenstation gepflegt)'],
+  von:['Halvard (Brand am Mondsee, Aurelian)','Sylwen (verschwundene Schüler)','Aurelian (drei Lektionen)','Nayra (Lioras Lieder)','Hilde (Silberspitze, Magierrüstung)','Bragi (Speer, Warnung vor dem Keller)','Bibliothekar (Runen der Rückkehr)','Seris (Klangkristall)','Fenrel'],
+  an:['Sylwen (was habt ihr unten gesehen?)','Corvin (Halvards Junge …)','Halvard (warum hast du es so eilig?)','Orvin (was ist der schwarze Streifen?)','Timo (Aurelian als Kommentator?)']},
+ marc:{ret:['Mirelle (Ithriel rechtzeitig zum Tee geholt)','Pell (mit angepackt)'],
+  von:['Ithriel (Aldric, die sieben Ketten)','Aldric (die Stimme)','Bibliothekar (Chronik des Krieges)','Ysolde (Kaels Plan für die Feldübung)','Kael','Lord Varnhold & Corvin (belauscht)','Varnhold-Wachen am Nordufer (belauscht)'],
+  an:['Ithriel (Hörst du ihn?)','Hrodna (deine roten Augen?)','Timo (dein Blut?)']},
+ louis:{ret:['Solvarys (einen Haken herausgerissen)'],
+  von:['Ssera & Thessi (Lichter am Nordufer)','Solvarys (das Gift kommt von unten)','Varrok (Rote gegen Grüne)','Orvin (das Mal, „angesteckt“)'],
+  an:['Ondine (was ist das Mal?)','Ssera (was hast du gemacht?)','Orvin (der Kristall als Probe)']},
+ oliwier:{ret:[],
+  von:['Brenna (Glutzunge, Drachen, Grünhort-Schwestern)','Ithriel (Kharas und die Glutzunge)','Hrodna & Brisa (Dorns Magie)'],
+  an:['Ssera (wollte es nur einem Drachen erzählen)','Ithriel (Glutzunge)']}
+};
+const nm=s=>s.replace(/ \(.*$/,'');
+for(const p in net){const add=[...net[p].ret,...net[p].von,...net[p].an].map(nm).flatMap(n=>n.split(/ & /)).filter(n=>!/^(Saphine Vey und|Varnhold-Wachen|Lord Varnhold|Zwergenteam)/.test(n));for(const n of add)if(!talk[p].includes(n))talk[p].push(n)}
+function rankList(el,obj){
+ const ids=Object.keys(obj).sort((a,b)=>obj[b].length-obj[a].length),mx=obj[ids[0]].length;
+ document.getElementById(el).innerHTML=ids.map(p=>`<div class="wl"><span><span class="dot" style="background:${P[p].c}"></span>${P[p].name}</span><div class="t"><i style="width:${obj[p].length/mx*100}%;background:${P[p].c}"></i></div><b>${obj[p].length}</b><details class="more names"><summary>Zeigen</summary><div class="names">${obj[p].map(n=>`<span>${esc(n)}</span>`).join('')}</div></details></div>`).join('');
+}
+rankList('talkList',talk);
+{
+ let np='timo';const NT=document.getElementById('netTabs');
+ NT.innerHTML=PIDS.map(p=>`<button data-v="${p}" aria-pressed="${p===np}">${P[p].name}</button>`).join('');
+ const rn=()=>{for(const b of NT.children)b.setAttribute('aria-pressed',b.dataset.v===np);const n=net[np];
+  const col=(t,a)=>`<div><h4>${t} (${a.length})</h4>${a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="note" style="margin:0">Noch niemand.</p>'}</div>`;
+  document.getElementById('netBody').innerHTML=col('Gerettet / befreit',n.ret)+col('Infos geholt von',n.von)+col('Wollten Infos von ihm',n.an);};
+ NT.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;np=b.dataset.v;rn()});rn();
+ document.querySelector('#tNet tbody').innerHTML=[...PIDS].sort((a,b)=>{const t=p=>net[p].ret.length+net[p].von.length+net[p].an.length;return t(b)-t(a)}).map(p=>`<tr><td><span class="dot" style="background:${P[p].c}"></span><b>${P[p].name}</b></td><td class="n">${net[p].ret.length}</td><td class="n">${net[p].von.length}</td><td class="n">${net[p].an.length}</td></tr>`).join('');
+}
+rankList('deedList',deeds);
+const trainN=p=>training.filter(t=>t[0]===p).length;
+document.querySelector('#tTrain tbody').innerHTML=[...training].sort((a,b)=>trainN(b[0])-trainN(a[0])).map(([p,w,b,s])=>`<tr><td><span class="dot" style="background:${P[p].c}"></span>${P[p].name}</td><td>${esc(w)}</td><td>${esc(b)}</td><td>${esc(s)}</td></tr>`).join('');
+document.querySelector('#tClose tbody').innerHTML=close_.map(([s,p,w,t])=>`<tr><td>S${s}</td><td><span class="dot" style="background:${P[p].c}"></span>${P[p].name}</td><td>${esc(w)}</td><td class="n">${esc(t)}</td></tr>`).join('');
+document.querySelector('#tPun tbody').innerHTML=pun.map(([p,s,w])=>`<tr><td><span class="dot" style="background:${P[p].c}"></span>${P[p].name}</td><td>${esc(s)}</td><td>${esc(w)}</td></tr>`).join('');
+document.querySelector('#tNick tbody').innerHTML=PIDS.map(p=>`<tr><td><span class="dot" style="background:${P[p].c}"></span>${P[p].name}</td><td>${nicks[p].map(n=>esc(n)).join(' · ')}</td></tr>`).join('');
+const tm=Math.max(...Object.values(threadsN));
+document.getElementById('threadBars').innerHTML=Object.keys(threadsN).sort((a,b)=>threadsN[b]-threadsN[a]).map(p=>`<div class="hbar"><span>${P[p].name}</span><div class="t"><i style="width:${threadsN[p]/tm*100}%;background:${P[p].c}"></i></div><b>${threadsN[p]}</b></div>`).join('');
+document.querySelector('#tQuote tbody').innerHTML=quotes.map(([p,q,z])=>`<tr><td><span class="dot" style="background:${P[p].c}"></span>${P[p].name}</td><td>${esc(q)}</td><td>${esc(z)}</td></tr>`).join('');
+const koN=p=>close_.filter(c=>c[1]===p).length;
+const awards=[
+ (()=>{const r=Object.keys(talk).sort((a,b)=>talk[b].length-talk[a].length);return ['Plappermaul',r[0],`Redet mit ${talk[r[0]].length} verschiedenen Leuten. ${P[r[1]].name} folgt mit ${talk[r[1]].length}.`]})(),
+ ['Story-Motor','timo',`${deeds.timo.length} Momente, die die Handlung gedreht haben.`],
+ ['Retter','timo',`Hat ${net.timo.ret.length} Leute oder Gruppen gerettet oder befreit, von Pell bis Oskar.`],
+ ['Streber','maxi',`${trainN('maxi')} Ausbildungen bei sechs verschiedenen Lehrern.`],
+ ['Geldsack','timo','68 Gold und 105 Gold aus Wetten.'],
+ ['Pechvogel','marc','Das einzige Unentschieden, K.O. gegen Kestra und ein Monat Feuerschalen putzen.'],
+ ['Härtester Neuling','louis','Erste Session: Dorn besiegt, Drache befreit, Prügelei in der Mensa.'],
+ ['Stehaufmännchen','maxi',`${koN('maxi')}× fast oder ganz K.O. und immer wieder aufgestanden.`],
+ ['Treue Klinge','oliwier','Kein Spieler mehr, steht aber trotzdem Wache.']
+];
+document.getElementById('awards').innerHTML=awards.map(([t,p,d])=>`<div class="award" style="--c:${P[p].c}"><div class="ti">${t}</div><div class="wn">${P[p].name}</div><p>${esc(d)}</p></div>`).join('');
+
+// ---------- Bestenliste ----------
+const cats=[
+ {k:'ges',t:'Gesamt',col:'Punkte',v:p=>pts(p,5,bAr),why:p=>{const x=stat(p,5,bAr);return `${RANKNAME(x.rf)} · ${x.w} S / ${x.l} N${x.u?' / '+x.u+' U':''}${x.n20?' · '+x.n20+'× Nat-20':''}${x.n1?' · '+x.n1+'× Nat-1':''}`},
+  f:'Punkte = Rangfortschritt × 4 + Sieg × 3 − Niederlage × 2 + natürliche 20 × 2 − natürliche 1. Rangfortschritt = (Stern − 1) × 5 + Rangpunkte. Teamkämpfe zählen für alle Beteiligten.'},
+ {k:'kampf',t:'Kampf',col:'S–N–U',v:p=>{const x=stat(p,5,bAr);return x.w*3-x.l*2},show:p=>{const x=stat(p,5,bAr);return `${x.w}–${x.l}–${x.u}`},why:p=>{const f=fights.filter(x=>x.side.includes(p)&&x.r==='S'&&(!bAr||arena(x))).map(x=>x.opp.join(' & '));return f.length?'Siege gegen '+f.join(', '):'–'},f:'Siege, Niederlagen und Unentschieden aus dem Kampfarchiv.'},
+ {k:'gold',t:'Reichtum',col:'Gold',v:p=>P[p].gold,show:p=>fmtGold(P[p].gold),why:p=>({timo:'Wettbüro mit Lomm und Turnierkasse',louis:'Reich aufgewachsen',maxi:'Silberspitze & Magierrüstung gekauft',marc:'Laut Charakterbogen'})[p],f:'Kontostand nach Session 5, 1 GM = 10 SM.'},
+ {k:'talk',t:'Gespräche',col:'NSCs',v:p=>talk[p].length,why:p=>talk[p].slice(0,5).join(', ')+(talk[p].length>5?' …':''),f:'Verschiedene NSCs, mit denen der Charakter selbst geredet hat.'},
+ {k:'story',t:'Story',col:'Momente',v:p=>deeds[p].length,why:p=>deeds[p].slice(0,2).join(' · ')+' …',f:'Momente, die die Handlung verändert haben (siehe Story-Statistiken).'},
+ {k:'glueck',t:'Würfelglück',col:'Nat-20 / Nat-1',v:p=>{const x=stat(p);return x.n20*2-x.n1},show:p=>{const x=stat(p);return `${x.n20} / ${x.n1}`},why:p=>crits.filter(c=>c.p===p).map(c=>`${c.v}: ${c.w}`).join(' · ')||'Noch keine natürliche 20',f:'Natürliche 20 und natürliche 1 aus dem Würfelprotokoll.'}
+];
+let cur='ges',bAr=false;
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=cats.map(c=>`<button role="tab" id="t-${c.k}" aria-selected="${c.k===cur}">${c.t}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.id.slice(2);renderBoard()});
+const bA=document.getElementById('bArena');bA.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bAr=b.dataset.v==='1';for(const x of bA.children)x.setAttribute('aria-pressed',x===b);renderBoard()});
+function renderBoard(){
+ const c=cats.find(x=>x.k===cur);
+ for(const b of tabs.children)b.setAttribute('aria-selected',b.id==='t-'+cur);
+ const rows=[...ACTIVE].sort((a,b)=>c.v(b)-c.v(a));
+ const val=p=>c.show?c.show(p):c.v(p);
+ document.getElementById('lbcol').textContent=c.col;
+ document.querySelector('#lb tbody').innerHTML=rows.map((p,i)=>`<tr><td>${i+1}</td><td><span class="dot" style="background:${P[p].c}"></span><b>${esc(P[p].name)}</b></td><td class="n">${esc(val(p))}</td><td>${esc(c.why(p))}</td></tr>`).join('');
+ document.getElementById('formula').textContent=c.f+(bAr&&(cur==='ges'||cur==='kampf')?' Gezählt werden gerade nur Kämpfe in der Arena (ohne Labyrinth in Session 1).':'');
+ bA.style.display=(cur==='ges'||cur==='kampf')?'':'none';
+ const order=[rows[1],rows[0],rows[2]],h=[150,210,110],pl=[2,1,3];
+ document.getElementById('podium').innerHTML=order.map((p,i)=>`<div class="pod"><div class="who" style="color:${P[p].c}">${esc(P[p].name)}</div><div class="pts">${esc(val(p))}</div><div class="blk" style="height:${h[i]}px;background:${P[p].c}">${pl[i]}</div></div>`).join('');
+ const top=P[rows[0]].name;
+ const v={ges:bAr?`<b>${esc(top)}</b> führt, wenn nur Arena-Kämpfe zählen. Ohne das Labyrinth fallen Timos Sieg gegen den Schlinger und der Hinterhalt am Ausgang weg.`:`<b>Bester Spieler: Timo.</b> Sechs Siege, keine einzige Niederlage, die beste Erfolgsquote beim Würfeln, und er ist der Reichste der Gang. Maxi ist knapp dahinter, Marc hat die Führung aus Session 2 bis 4 abgegeben, und Louis steht nach nur einer Session schon auf Platz 4.`,
+  kampf:`<b>${esc(top)}</b> hat die beste Kampfbilanz. Maxi und Timo gewinnen am liebsten zu zweit.`,
+  gold:`<b>${esc(top)}</b> ist der Reichste der Gang. Maxi hat sein Geld in Silberspitze und Magierrüstung gesteckt.`,
+  talk:`<b>${esc(top)}</b> redet mit fast jedem auf der Insel: Lehrer, Händler, Dämonen und Drachen.`,
+  story:`<b>${esc(top)}</b> treibt die Geschichte am meisten voran: Turnier, Spionage, Corvins Faden.`,
+  glueck:`<b>${esc(top)}</b> hat das meiste Würfelglück: drei natürliche 20, aber auch die bisher einzige natürliche 1.`}[cur];
+ document.getElementById('verdict').innerHTML=v;
+}
+renderBoard();
+
+// ---------- Verlauf ----------
+const lc=document.getElementById('lineChart');
+function drawLine(){
+ const W=lc.clientWidth,H=lc.clientHeight,sm=W<520,pl=sm?30:42,pr=sm?62:86,pt=22,pb=38;
+ const ymax=45,x=s=>pl+(s-1)/4*(W-pl-pr),y=v=>pt+(1-v/ymax)*(H-pt-pb);
+ let g='';
+ for(let v=0;v<=ymax;v+=sm?15:10)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#26314a"/><text x="${pl-8}" y="${y(v)+4}" fill="#9aa6ba" font-size="12" text-anchor="end">${v}</text>`;
+ for(const s of SES)g+=`<text x="${x(s)}" y="${H-12}" fill="#9aa6ba" font-size="13" text-anchor="middle">${sm?'S'+s:'Session '+s}</text>`;
+ const ends=[];
+ for(const p of PIDS){
+  const pts_=SES.map(s=>[s,pts(p,s)]).filter(a=>a[1]!=null);
+  if(!pts_.length)continue;
+  const c=P[p].c,dash=p==='oliwier'?' stroke-dasharray="5 5"':'';
+  if(pts_.length>1)g+=`<polyline fill="none" stroke="${c}" stroke-width="3"${dash} points="${pts_.map(([s,v])=>x(s)+','+y(v)).join(' ')}"/>`;
+  for(const [s,v] of pts_)g+=`<circle cx="${x(s)}" cy="${y(v)}" r="5" fill="${c}" stroke="#131a28" stroke-width="2"><title>${P[p].name}, Session ${s}: ${v} Punkte</title></circle>`;
+  const [ls,lv]=pts_[pts_.length-1];ends.push({p,x:x(ls),y:y(lv),v:lv,c});
+ }
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16&&Math.abs(ends[i].x-ends[i-1].x)<60)ends[i].y=ends[i-1].y+16;
+ for(const e of ends)g+=`<text x="${e.x+10}" y="${e.y+4}" fill="${e.c}" font-size="13" font-weight="700">${P[e.p].name} ${e.v}</text>`;
+ lc.innerHTML=g;
+}
+const lcObs=new ResizeObserver(drawLine);lcObs.observe(lc);
+document.getElementById('legend').innerHTML=PIDS.map(p=>`<span><span class="dot" style="background:${P[p].c}"></span>${P[p].name}${p==='oliwier'?' (ab Session 5 NSC)':''}</span>`).join('');
+{
+ const head=`<tr><th>Platz</th>${SES.map(s=>`<th>Nach Session ${s}</th>`).join('')}</tr>`;
+ const rank=SES.map(s=>PIDS.filter(p=>pts(p,s)!=null&&!(P[p].npcFrom&&s>=P[p].npcFrom)).sort((a,b)=>pts(b,s)-pts(a,s)));
+ const prevPos=(p,s)=>s<2?null:rank[s-2].indexOf(p);
+ let body='';
+ for(let i=0;i<4;i++){
+  body+=`<tr><td class="first">${i+1}.</td>`+SES.map(s=>{const p=rank[s-1][i];if(!p)return'<td></td>';const pp=prevPos(p,s);let mv='';if(s>1){mv=pp<0?'<span class="mv up">neu</span>':pp>i?`<span class="mv up">▲${pp-i}</span>`:pp<i?`<span class="mv dn">▼${i-pp}</span>`:'<span class="mv eq">=</span>'}return `<td><span class="dot" style="background:${P[p].c}"></span>${P[p].name} <b>${pts(p,s)}</b> ${mv}</td>`}).join('')+'</tr>';
+ }
+ const t=document.getElementById('placeTbl');t.tHead.innerHTML=head;t.tBodies[0].innerHTML=body;
+}
+
+// ---------- Kampfarchiv ----------
+const RC={S:C.wurzel,N:'#ff7a7a',U:C.gold,NSC:C.npc},RT={S:'Sieg',N:'Niederlage',U:'Unentschieden',NSC:'NSC-Kampf'};
+let fp='alle',fr='alle',fo='alle';
+
+const fP=document.getElementById('fPlayer'),fR=document.getElementById('fResult');
+fP.innerHTML=['alle',...PIDS].map(p=>`<button data-v="${p}" aria-pressed="${p===fp}">${p==='alle'?'Alle Spieler':P[p].name}</button>`).join('');
+fR.innerHTML=[['alle','Alle Ergebnisse'],['S','Siege'],['N','Niederlagen'],['U','Unentschieden']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===fr}">${t}</button>`).join('');
+const fO=document.getElementById('fOrt');
+fO.innerHTML=[['alle','Alle Orte'],['arena','Nur Arena (Grube)'],['draussen','Außerhalb der Arena']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===fo}">${t}</button>`).join('');
+fO.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fo=b.dataset.v;renderFights()});
+fP.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fp=b.dataset.v;renderFights()});
+fR.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fr=b.dataset.v;renderFights()});
+function renderFights(){
+ for(const b of fP.children)b.setAttribute('aria-pressed',b.dataset.v===fp);
+ for(const b of fR.children)b.setAttribute('aria-pressed',b.dataset.v===fr);
+ for(const b of fO.children)b.setAttribute('aria-pressed',b.dataset.v===fo);
+ const list=fights.filter(f=>(fp==='alle'||f.side.includes(fp))&&(fr==='alle'||f.r===fr)&&(fo==='alle'||(fo==='arena')===arena(f)));
+ document.getElementById('fCount').textContent=list.length?`${list.length} ${list.length===1?'Kampf':'Kämpfe'}`:'Keine Kämpfe für diese Auswahl.';
+ let html='',last=0;
+ for(const f of list){
+  if(f.s!==last){html+=`<div class="sess">Session ${f.s}</div>`;last=f.s}
+  const who=f.side.length?f.side.map(p=>`<span style="color:${P[p].c}">${P[p].name}</span>`).join(' & '):'Zuschauer: die ganze Gang';
+  html+=`<article class="fight" style="--rc:${RC[f.r]}"><div><h3>${esc(f.t)}</h3><div class="who">${who} · gegen ${esc(f.opp.join(' & '))} · ${arena(f)?'Arena':'Labyrinth'}</div></div><span class="res">${RT[f.r]}</span><p>${esc(f.d)}</p>${f.k?`<div class="key">${esc(f.k)}</div>`:''}</article>`;
+ }
+ document.getElementById('fightList').innerHTML=`<div class="fights">${html}</div>`;
+}
+renderFights();
+
+// ---------- Statistiken ----------
+document.querySelector('#tRecord tbody').innerHTML=[...PIDS].sort((a,b)=>{const x=stat(a),y=stat(b);return (y.w/(y.w+y.l+y.u||1))-(x.w/(x.w+x.l+x.u||1))||y.w-x.w}).map(p=>{const x=stat(p),n=x.w+x.l+x.u;return `<tr><td><span class="dot" style="background:${P[p].c}"></span><b>${P[p].name}</b></td><td class="n">${n}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${x.u}</td><td class="n">${n?Math.round(x.w/n*100):0} %</td></tr>`}).join('');
+document.querySelector('#tHits tbody').innerHTML=hits.map(([p,a,o,d,s],i)=>`<tr><td>${i+1}</td><td><span class="dot" style="background:${P[p].c}"></span>${P[p].name}</td><td>${esc(a)} <span class="tag">S${s}</span></td><td>${esc(o)}</td><td class="n"><b>${d}</b></td></tr>`).join('')+`<tr><td>★</td><td><span class="dot" style="background:${P.timo.c}"></span>Timo</td><td>Kalte Hand, der berühmteste Treffer <span class="tag">S2</span></td><td>Brann</td><td class="n"><b>1</b></td></tr>`;
+{
+ const n20=p=>dice.filter(d=>d.p===p&&d.n===20).length;
+ document.querySelector('#tDiceSum tbody').innerHTML=[...PIDS].sort((a,b)=>{const av=p=>{const r=dice.filter(d=>d.p===p);return r.reduce((x,d)=>x+d.n,0)/r.length};return av(b)-av(a)}).map(p=>{const r=dice.filter(d=>d.p===p);if(!r.length)return'';const avg=r.reduce((x,d)=>x+d.n,0)/r.length,ok=r.filter(d=>d.ok).length,rc=r.filter(d=>d.ok!==null).length,best=r.reduce((x,d)=>d.n>x.n?d:x);return `<tr><td><span class="dot" style="background:${P[p].c}"></span><b>${P[p].name}</b></td><td class="n">${r.length}</td><td class="n"><b>${avg.toFixed(1).replace('.',',')}</b></td><td class="n n20">${n20(p)}</td><td class="n n1">${r.filter(d=>d.n===1).length}</td><td class="n">${Math.round(ok/rc*100)} %</td><td>${best.n}: ${esc(best.w)}</td></tr>`}).join('');
+ const cnt=Array.from({length:20},(_,i)=>dice.filter(d=>d.n===i+1).length),cm=Math.max(...cnt);
+ document.getElementById('dist').innerHTML=cnt.map((c,i)=>`<div class="${i===19?'hi':i===0?'lo':''}" style="height:${c/cm*100}%" title="${i+1}: ${c}×"></div>`).join('');
+ document.querySelector('.distx').innerHTML=cnt.map((c,i)=>`<span>${i+1}<br><b style="color:var(--ink)">${c}</b></span>`).join('');
+ let dp='alle',dk='alle';
+ const DP=document.getElementById('dPlayer'),DK=document.getElementById('dKind');
+ DP.innerHTML=['alle',...PIDS].map(p=>`<button data-v="${p}" aria-pressed="${p===dp}">${p==='alle'?'Alle Spieler':P[p].name}</button>`).join('');
+ DK.innerHTML=[['alle','Alle Würfe'],['krit','Nur Nat-20 & Nat-1'],['ok','Geschafft'],['no','Nicht geschafft']].map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===dk}">${t}</button>`).join('');
+ const rd=()=>{for(const b of DP.children)b.setAttribute('aria-pressed',b.dataset.v===dp);for(const b of DK.children)b.setAttribute('aria-pressed',b.dataset.v===dk);
+  const l=dice.filter(d=>(dp==='alle'||d.p===dp)&&(dk==='alle'||(dk==='krit'&&(d.n===20||d.n===1))||(dk==='ok'&&d.ok)||(dk==='no'&&d.ok===false)));
+  document.getElementById('dCount').textContent=`${l.length} ${l.length===1?'Wurf':'Würfe'}`;
+  document.querySelector('#tDice tbody').innerHTML=l.map(d=>`<tr><td>S${d.s}</td><td><span class="dot" style="background:${P[d.p].c}"></span>${P[d.p].name}</td><td class="n ${d.n===20?'n20':d.n===1?'n1':''}">${d.n}</td><td class="n">${d.t}${d.sg?' / '+d.sg:''}</td><td>${esc(d.w)}</td><td class="${d.ok===null?'':d.ok?'ok':'no'}">${d.ok===null?'Reihenfolge':d.ok?'✓ geschafft':'✗ nicht geschafft'}</td></tr>`).join('');};
+ DP.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dp=b.dataset.v;rd()});
+ DK.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dk=b.dataset.v;rd()});
+ rd();
+}
+const gmax=Math.max(...ACTIVE.map(p=>P[p].gold));
+document.getElementById('goldBars').innerHTML=[...ACTIVE].sort((a,b)=>P[b].gold-P[a].gold).map(p=>`<div class="hbar"><span>${P[p].name}</span><div class="t"><i style="width:${P[p].gold/gmax*100}%;background:${C.gold}"></i></div><b>${Math.floor(P[p].gold)}</b></div>`).join('');
+document.querySelector('#tBets tbody').innerHTML=bets.map(([s,p,w,g])=>`<tr><td>S${s}</td><td><span class="dot" style="background:${P[p].c}"></span>${P[p].name}</td><td>${esc(w)}</td><td class="n">+${g} GM</td></tr>`).join('')+`<tr><td></td><td><b>Gesamt</b></td><td>Timo ${bets.filter(b=>b[1]==='timo').reduce((a,b)=>a+b[3],0)} GM · Maxi ${bets.filter(b=>b[1]==='maxi').reduce((a,b)=>a+b[3],0)} GM</td><td></td></tr>`;
+{
+ const t=document.getElementById('tRank');
+ t.tHead.innerHTML=`<tr><th>Spieler</th>${SES.map(s=>`<th>S${s}</th>`).join('')}</tr>`;
+ t.tBodies[0].innerHTML=PIDS.map(p=>`<tr><td><span class="dot" style="background:${P[p].c}"></span><b>${P[p].name}</b></td>${SES.map(s=>{const v=RF[p][s-1];return `<td style="white-space:nowrap">${v==null?(p==='oliwier'&&s===5?'NSC':'–'):RANKNAME(v)}</td>`}).join('')}</tr>`).join('');
+}
+{
+ const foes={};
+ for(const f of fights){if(!f.side.length)continue;for(const o of f.opp){(foes[o]??={n:0,S:0,N:0,U:0,by:new Set()}).n++;foes[o][f.r]++;if(f.r==='S')f.side.forEach(p=>foes[o].by.add(P[p].name))}}
+ document.querySelector('#tFoes tbody').innerHTML=Object.entries(foes).sort((a,b)=>b[1].n-a[1].n).map(([o,x])=>`<tr><td><b>${esc(o)}</b></td><td class="n">${x.n}</td><td>${x.S} S · ${x.N} N · ${x.U} U</td><td>${esc([...x.by].join(', ')||'–')}</td></tr>`).join('');
+}
+
+const sheets=[
+ {name:'Timo Joel Bergenlowe',sub:'Tiefling · Magier (Schatten) · Turm des Schleiers · 17 J.',c:C.schleier,tp:'12',rk:12,rank:'★2 · 0/5',gold:'68 GM',
+  attrs:[['INT',3],['GES',2],['KON',1],['WEI',0],['STR',0],['CHA',0]],
+  atk:'Kalte Hand 1W8 (36 m) · Strahl der Krankheit 2W8 Gift',
+  skills:['Schattenschritt (neu)','Schattengriff 2×','Schattenhunger','Magisches Geschoss','Furcht verursachen','Lautloses Bild','Feuerresistenz','Dunkelsicht 18 m'],
+  items:'Wächterdolch (leuchtet blau bei Dämonen), Silberfläschchen mit Marcs Blut, Armband der Schwester, Elins Abzeichen',
+  threads:['Faden zu Corvin zerrissen, die Kerbe im Schatten bleibt','Corvins Deal: Blut gegen das Umdrehen der Reiter, nur zum Schein zugesagt','Varnholds Reiter erreichen Bergenlowe morgen Mittag','Leitet das Sigma-Turnier (Kasse ~19,5 GM)']},
+ {name:'Louis',sub:'Drachenblütiger (Grün) · Druide (Land) · Turm der Wurzel · 18 J. · neu seit Session 5',c:C.wurzel,tp:'13/15',rk:14,rank:'★2 · 1/5',gold:'50 GM',
+  attrs:[['WEI',3],['KON',1],['GES',1],['INT',1],['STR',0],['CHA',0]],
+  atk:'Dornenpeitsche 1W6 (zieht 3 m) · Giftspritzer 1W12 · Giftodem 2W6',
+  skills:['Tiergestalt (bis Wolf/Panther/Wildschwein)','Wunden heilen','Verstricken','Feenfeuer','Gutbeeren','Donnerwelle','Giftresistenz'],
+  items:'Eschenstab, Heilerausrüstung, Brief von Tobias, Infiniti-Splitter im Bleikästchen',
+  threads:['Heilmittel gegen die Infiniti-Krankheit für Bruder Tobias','Infiniti-Mal auf der rechten Hand: „angesteckt“','Solvarys: „Bringt mir den Messing und die Klinge.“ Noch sechs Ketten','Forscht mit Magister Orvin am Kristall']},
+ {name:'Maxi Sternweber',sub:'Lunari · Magier (Raum) · Turm der Strömung · 17 J.',c:C.strom,tp:'12',rk:12,rank:'★2 · 0/5',gold:'6 GM 1 SM',
+  attrs:[['INT',3],['GES',2],['WEI',1],['KON',1],['STR',0],['CHA',0]],
+  atk:'Magisches Geschoss 3× 1W4+1 · Schockgriff 1W8 · Speer der Rückkehr 1W6+1',
+  skills:['Raumfalte 12 m','Gefaltetes Tuch','Gemeinsame Falte','Gefaltetes Geschoss','Wunden heilen (neu)','Schild','Federfall','Donnerwelle','Mondlied der Klarheit'],
+  items:'Silberner Speer der Rückkehr, Mondamulett, Lioras Liederbuch, Klangkristall (Herzschlag), Silberstaub',
+  threads:['Giftprüfung morgen früh: Gift trinken, selbst heilen','Letzte Fessellied-Stunde bei Nayra zum Sonnenuntergang','Mutter Liora an der ersten Kette','Geht bei Neumond mit Sylwen & Aurelian zur Tür']},
+ {name:'Marc Eggerhard',sub:'Hochelf · Hexenmeister · Turm der Glut · 80 J. (sieht aus wie 18)',c:C.glut,tp:'15',rk:13,rank:'★2 · 0/5',gold:'21 GM',
+  attrs:[['CHA',3],['GES',2],['KON',1],['INT',1],['WEI',0],['STR',0]],
+  atk:'Schauriger Strahl 1W10+3 (36 m) · Hexenpfeil 1W12',
+  skills:['Hexenfluch +1W6','Höllische Rüge 2W10','Qualvoller Strahl','Maske der vielen Gesichter','Kleine Illusion'],
+  items:'Schwarzer Stab mit rotem Stein, Siegelring der Eggerhards, Ring der Wärme, Notfallstein, neues Flüsterblatt',
+  threads:['Die Stimme im Kopf ist Aldric Eggerhard','Eggerhard-Blut öffnet Aldrics Kette, Varnhold will Marc lebend','Bleibt bis Neumond im Arbeitszimmer der Rektorin','Sigma-Turnier: Duo mit Maxi + Sonderkampf gegen Varrok (★5)']},
+ {name:'Oliwier',sub:'Drachenblütiger (Messing) · Klingenmagier · Turm der Glut · jetzt NSC',c:C.npc,tp:'20',rk:17,rank:'NSC',gold:'12 GM',
+  attrs:[['STR',3],['KON',2],['GES',0]],
+  atk:'Langschwert 1W8+3 · Flammenklinge · Feuerodem 2W6',
+  skills:['Glutwacht','Zweiter Wind','Tatendrang','Brennende Hände','Schild'],
+  items:'Kettenhemd, Langschwert, trägt bei Neumond die Glutzunge',
+  threads:['Spieler hat aufgehört, Oliwier spielt jetzt als NSC weiter','Geht mit Ithriel zur Ruine: „Die Wacht steht.“'],npc:true}
+];
+document.getElementById('cards').innerHTML=sheets.map(s=>`<article class="card" style="--c:${s.c}"><div class="head"><h3>${esc(s.name)}</h3><p>${esc(s.sub)}</p></div><div class="body">
+<div class="vitals"><div class="vit"><b>${esc(s.tp)}</b><span>Trefferpunkte</span></div><div class="vit"><b>${s.rk}</b><span>Rüstungsklasse</span></div><div class="vit"><b>${esc(s.rank)}</b><span>Rang</span></div><div class="vit"><b>${esc(s.gold)}</b><span>Gold</span></div></div>
+<div class="attrs">${s.attrs.map(([a,m])=>`<div class="attr"><div class="row"><span>${a}</span><b>${m>=0?'+':''}${m}</b></div><div class="bar"><i style="width:${Math.max(8,(m+1)/4*100)}%"></i></div></div>`).join('')}</div>
+<div><h4>Angriffe</h4>${esc(s.atk)}</div>
+<div><h4>Zauber &amp; Fähigkeiten</h4><div class="chips">${s.skills.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div>
+<div><h4>Wichtiges im Gepäck</h4>${esc(s.items)}</div>
+<div><h4>Offene Fäden</h4><ul>${s.threads.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+</div></article>`).join('');
+
+const tl=[
+ {t:'Session 1 · Die Aufnahmeprüfung',w:'Steg der Stimmen, Kristall der Resonanz, Labyrinth',l:['Über den Steg der Stimmen, Pell aus dem See gerettet, erste Begegnung mit Kael Varnhold','Im Labyrinth: Allianzkrone geholt, der Boden bricht ein, Maxi rettet Timo & Pell mit Federfall','Timo erlöst Elin und besiegt den Schlinger. Die Halle mit der schwarzen Tür, hinter der etwas atmet','Tomas tot aufgefunden. Hinterhalt am Ausgang: Kael besiegt, Dorn gestoppt, beide Teams aufgenommen','Corvin gratuliert, riecht nach Lavendel und summt dasselbe Lied wie hinter der Tür. Maxi: „Ich und meine Gang …“']},
+ {t:'Session 2 · Türme & Duelle',w:'Turmzuweisung und erste Ermittlungen',l:['Aufstieg auf Stufe 2, Aufnahmezeremonie, Verteilung auf die vier Türme','Oliwier stößt zur Gang','Erste Duelle und die Ermittlungen gegen Magister Corvin beginnen']},
+ {t:'Session 3 · Der Tee',w:'Corvin wird enttarnt',l:['Corvin ist enttarnt und flieht zur Tür unter dem Labyrinth','Das Buch und der Ring werden erobert','Oskar Ruhm und Mirelle sind frei']},
+ {t:'Session 4 · Namen am Ufer',w:'03.12.',l:['Ithriels Ankündigung und Rangbelohnungen','Kael wird Marcs Verbündeter. Die erste Seite zeigt: Aldric opferte sich für Ithriel','Das Sigma-Turnier wird genehmigt','Namensverlesung am Ufer, die Entführung von Marc wird abgewehrt','Verhör: Varnholds Männer sind unterwegs nach Bergenlowe']},
+ {t:'Mini-Session',w:'04.12.',l:['Kurze Zwischensession der Gang']},
+ {t:'Session 5 · Big Baba Bubu Fight',w:'05./06.12. · Louis ist neu dabei',l:['Mensa-Prügelei, Strafe von Ondine: Küchendienst für Louis und Timo (3 Tage), die Clique 1 Woche','Halvard gibt Maxi Lioras Liederbuch','In der Grube: Aurelian (★7) besiegt Varrok (★5), Louis besiegt Dorn, Marc verliert gegen Kestra (★3)','Maxi & Timo gewinnen zwei Duo-Kämpfe und steigen auf ★2','Am Nordufer: der gefesselte Messingdrache Solvarys, Louis reißt mit einer 20 einen Haken heraus','Nayra wird gefunden, 17 Jahre in Corvins Kiste. Timo zerreißt den Faden zu Corvin','Marcs Blut kommt ins Silberfläschchen, Aurelian und Maxi schließen sich Sylwens Expedition an']},
+ {t:'Als Nächstes · Neumond-Tag',w:'Hier geht es weiter',now:1,l:['Morgens: Maxis Giftprüfung, Louis bei Orvin','Mittags: Varnholds Reiter erreichen Bergenlowe','Nachts: Ruine, Tür und Uferwache']}
+];
+document.getElementById('timeline').innerHTML=tl.map(e=>`<div class="ev${e.now?' now':''}"><h3>${esc(e.t)}</h3><div class="when">${esc(e.w)}</div><ul>${e.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const places=[
+ {t:'Ruine am Nordufer',c:C.glut,s:'Lord Varnhold mit 20 Mann, Floß mit Ketten am Drachen',l:['Ithriel, Brenna, Halvard und alle Magister','Oliwier mit der Glutzunge','Corvin erwartet Timo mit dem Blut']},
+ {t:'Labyrinth · Die Tür',c:C.strom,s:'Treffpunkt eine Stunde nach Sonnenuntergang',l:['Maxi','Sylwen','Aurelian Dusk','Liora an der 1. Kette, Caelan an der 3.']},
+ {t:'Uferwache',c:C.wurzel,s:'Wacht über die Insel',l:['Fennick','Fenrel und andere']},
+ {t:'Arbeitszimmer der Rektorin',c:C.schleier,s:'Bannzauber, tagsüber Brenna als Leibwache',l:['Marc soll hier bleiben']},
+ {t:'Dorf Bergenlowe',c:C.npc,s:'Timos Heimat',l:['12+ Reiter Varnholds kommen mittags an']}
+];
+document.getElementById('places').innerHTML=places.map(p=>`<div class="place" style="--c:${p.c}"><h3>${esc(p.t)}</h3><div class="t">${esc(p.s)}</div><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Kestra','Zwei Kurzschwerter, sehr schnell',3],['Timo','Die Gang',2,1],['Louis','Die Gang',2,1],['Maxi','Die Gang',2,1],['Marc','Die Gang',2,1]];
+document.getElementById('ranks').innerHTML=ranks.map(([n,d,s,us])=>`<div class="rk"><div><div class="nm">${esc(n)}</div><div class="ds">${esc(d)}</div></div><div class="b"><i class="${us?'us':''}" style="width:${s/7*100}%"></i></div><div class="st">${'★'+s}</div></div>`).join('');
+
+const allies=[['Rektorin Ithriel Mondwacht','Hochelfe, über 1200 Jahre, sieht alles'],['Brenna','Speertraining für Maxi, Leibwache für Marc'],['Halvard Sternweber','Maxis Adoptivvater, Raummagie'],['Nayra','Alte Lunari-Mondsängerin, Lioras Lehrerin, sehr schwach'],['Sylwen','Führt die Expedition zur Tür'],['Solvarys','Gefesselter Messingdrache auf dem Seegrund'],['Ssera & Thessi Grünhort','Retterin mit Bogen und Kartenzeichnerin'],['Kael Varnhold','Einst Feind, jetzt Marcs Verbündeter (nicht Freund)'],['Hrodna, Ulvar, Fip, Pell, Mirelle','Die Freunde aus der Aufnahmeprüfung']];
+const foes=[['Magister Corvin','Riecht nach Lavendel, enttarnt, an der Tür'],['Lord Varnhold','Will Marc lebend an der Ruine'],['Dorn','Kaels früherer Schläger, von Louis besiegt'],['Brann & Garrow','Varnholds Leute'],['Der Namenlose','Von sieben Ketten gehalten']];
+const npc=a=>a.map(([n,d])=>`<div class="npc"><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join('');
+document.getElementById('allies').innerHTML=npc(allies);document.getElementById('foes').innerHTML=npc(foes);
+
+const moments=[
+ {b:'20',c:C.wurzel,t:'Louis reißt mit einer natürlichen 20 einen Haken aus der Kette von Solvarys. „Noch sechs Ketten.“'},
+ {b:'1',c:C.glut,t:'Maxis Raumriss-Übung endet mit einer natürlichen 1.'},
+ {b:'„Gang?“',c:C.strom,t:'Maxi verspricht Mirelle Schutz durch „seine Gang“. Timo starrt ihn an, Pell prustet los.'},
+ {b:'★3',c:C.glut,t:'Marc verliert gegen Kestra (★3) und beleidigt sie danach: „Komm wieder, wenn du ★3 bist.“'},
+ {b:'3 Tage',c:C.schleier,t:'Mensa-Prügelei. Küchendienst für Louis und Timo, eine Woche für die Clique.'},
+ {b:'Frosch',c:C.strom,t:'Aurelian nennt Maxi so, weil er springt statt faltet.'},
+ {b:'3 Tropfen',c:C.schleier,t:'Marcs Blut im Silberfläschchen. Nur Timo kann es öffnen, und Corvin riecht es, sobald er es tut.'},
+ {b:'~19,5 GM',c:C.gold,t:'Turnierkasse des Sigma-Turniers. 14+ Anmeldungen, Varrok tritt als „Der Drache“ an.'}
+];
+document.getElementById('moments').innerHTML=moments.map(m=>`<div class="mo" style="--c:${m.c}"><div class="big">${esc(m.b)}</div><p>${esc(m.t)}</p></div>`).join('');
+
+const towers=[['Turm der Glut',C.glut,'Angriffsmagie, Mut, Kampf','Marc, Oliwier'],['Turm der Strömung',C.strom,'Heilung, Schutz, Wasser & Wind','Maxi'],['Turm der Wurzel',C.wurzel,'Natur, Beschwörung, Alchemie','Louis'],['Turm des Schleiers',C.schleier,'Illusion, Verzauberung, Geheimnisse','Timo']];
+document.getElementById('towers').innerHTML=towers.map(([n,c,d,m])=>`<div class="tower" style="--c:${c}"><b style="color:${c}">${esc(n)}</b><p>${esc(d)}</p><div class="m">${esc(m)}</div></div>`).join('');
+}
+</script>
+</body>
