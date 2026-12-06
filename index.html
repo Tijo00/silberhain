@@ -54,7 +54,7 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 <header class="hero" id="start"><div class="wrap">
 <h1>Die Akademie von Silberhain</h1>
 <p class="sub">Die Chronik der Gang: Storyline, Charaktere, Werte und die Frage, wer von euch wirklich der Beste ist.</p>
-<div class="meta"><span class="tag">Stand: nach Session 5</span><span class="tag">Alle Spieler auf Stufe 2 · ★2</span><span class="tag">Morgen: Neumond</span><span class="tag">Spielleiter: Claude</span></div>
+<div class="meta"><span class="tag">Stand: nach Session 6</span><span class="tag">Marc, Maxi & Timo jetzt Stufe 3</span><span class="tag">Neumond überstanden</span><span class="tag">Spielleiter: Claude</span></div>
 <svg class="scene" viewBox="0 0 1200 380" role="img" aria-label="Die Insel von Silberhain mit vier leuchtenden Türmen im Silbersee bei Neumond">
 <defs>
 <radialGradient id="mn" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#0a0e18"/><stop offset=".86" stop-color="#cfd8e6" stop-opacity=".55"/><stop offset="1" stop-color="#cfd8e6" stop-opacity="0"/></radialGradient>
@@ -121,7 +121,7 @@ td.first{font-weight:700}
 </style>
 <section class="band" id="verlauf"><div class="wrap">
 <h2>So hat sich die Bestenliste verändert</h2>
-<p class="lede">Marc führte von Session 2 bis 4. In Session 5 haben Timo und Maxi mit ihren Duo-Siegen überholt. Die Punkte zählen jeweils alles bis zum Ende der Session.</p>
+<p class="lede">Marc führte von Session 2 bis 4. In Session 5 haben Timo und Maxi überholt, in Session 6 baut Timo seinen Vorsprung aus. Die Punkte zählen jeweils alles bis zum Ende der Session.</p>
 <div class="chart"><svg id="lineChart" role="img" aria-label="Punkteverlauf der Spieler über die Sessions"></svg></div>
 <div class="legend" id="legend"></div>
 <div class="scroll"><table id="placeTbl"><thead></thead><tbody></tbody></table></div>
@@ -286,8 +286,8 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 .place ul{margin:8px 0 0;padding-left:18px}
 </style>
 <section class="band" id="neumond"><div class="wrap">
-<h2>Die Neumond-Nacht: Wer ist wo?</h2>
-<p class="lede">Morgen sind die Ketten am schwächsten. So sind die Kräfte verteilt, als die letzte Session endete.</p>
+<h2>Die Neumond-Nacht: Was passiert ist</h2>
+<p class="lede">Die Nacht, in der die Ketten am schwächsten waren, und wie es an jedem Ort ausging.</p>
 <div class="places" id="places"></div>
 </div></section>
 
@@ -331,7 +331,7 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 <div class="csearch"><input id="cSearch" type="search" placeholder="Name, Volk oder Turm suchen …" aria-label="Charakter suchen"></div>
 <div class="fcount" id="cCount"></div>
 <div class="cgrid" id="cList"></div>
-<p class="formula">Nur was eure Charaktere selbst erlebt oder erfahren haben. Stand: Session 6 läuft (Neumond-Nacht).</p>
+<p class="formula">Nur was eure Charaktere selbst erlebt oder erfahren haben. Stand: nach Session 6.</p>
 </div></section>
 
 <style>
@@ -360,7 +360,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 <div class="towers" id="towers"></div>
 </div></section>
 
-<footer><div class="wrap">Chronik der Kampagne „Akademie von Silberhain“ · Stand nach Session 5 (06.12.2026) · Nur Wissen, das die Gang selbst erlebt hat, keine Spielleiter-Geheimnisse.</div></footer>
+<footer><div class="wrap">Chronik der Kampagne „Akademie von Silberhain“ · Stand nach Session 6 (07.12.2026) · Nur Wissen, das die Gang selbst erlebt hat, keine Spielleiter-Geheimnisse.</div></footer>
 
 <script>
 {
@@ -369,16 +369,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 const P={
  marc:{name:'Marc',c:C.glut,gold:21},
- maxi:{name:'Maxi',c:C.strom,gold:6.1},
- timo:{name:'Timo',c:C.schleier,gold:68},
+ maxi:{name:'Maxi',c:C.strom,gold:2.1},
+ timo:{name:'Timo',c:C.schleier,gold:58},
  louis:{name:'Louis',c:C.wurzel,gold:50,from:5},
  oliwier:{name:'Oliwier',c:C.npc,gold:12,from:2,npcFrom:5}
 };
 const PIDS=['timo','maxi','marc','louis','oliwier'];
 const ACTIVE=['timo','maxi','marc','louis'];
-const SES=[1,2,3,4,5];
+const SES=[1,2,3,4,5,6];const LAST=SES.length;
 // Rangfortschritt am Ende jeder Session: (Stern-1)*5 + Rangpunkte
-const RF={marc:[0,4,4,5,5],maxi:[0,1,2,3,5],timo:[0,2,2,3,5],louis:[null,null,null,null,6],oliwier:[null,2,2,3,null]};
+const RF={marc:[0,4,4,5,5,6],maxi:[0,1,2,3,5,5],timo:[0,2,2,3,5,5],louis:[null,null,null,null,6,6],oliwier:[null,2,2,3,null,null]};
 const fights=[
  {s:1,t:'Timo gegen den Schlinger',side:['timo'],opp:['Schlinger'],r:'S',d:'Tief im Labyrinth, nachdem Timo Elin erlöst hat, bringt er auch den Schlinger zu Fall.'},
  {s:1,t:'Hinterhalt am Ausgang',side:['marc','maxi','timo'],opp:['Kael','Dorn','Ysolde'],r:'S',d:'Kaels Clique lauert am Ausgang. Die Gang greift zusammen mit Hrodnas Team in zwei Gruppen an: Kael wird besiegt, Dorn gestoppt, drei Flaggen erbeutet.',k:'Grün für die Gang, Gelb für Hrodna, Blau zurück an die Zwerge'},
@@ -395,6 +395,11 @@ const fights=[
  {s:5,t:'Louis gegen Dorn',side:['louis'],opp:['Dorn'],r:'S',d:'Louis kämpft als Panther. Der Biss trifft mit 21, Dorns Steinhaut bröckelt.',k:'Siegestanz: „Das war’s.“ Timo gewinnt 30 Gold mit seiner Wette'},
  {s:5,t:'Marc gegen Kestra (★3)',side:['marc'],opp:['Kestra'],r:'N',d:'Höllische Rüge für 17, doch Kestra weicht zur Hälfte aus. Marc weicht zurück und kassiert einen Gelegenheitsangriff.',k:'Kestra: „Renn nie vor jemandem weg, der schneller ist als du.“'},
  {s:5,t:'Duo: Maxi & Timo gegen Brisa & Jaro',side:['maxi','timo'],opp:['Brisa','Jaro'],r:'S',d:'Timo brüllt Brisa an, damit sie auf ihn zielt. Zwölf silberne Pfeile werfen sie um, danach fällt auch Jaro.',k:'Fünf Rangpunkte: Maxi und Timo steigen auf ★2'},
+ {s:6,t:'Marc gegen Dario',side:['marc'],opp:['Dario'],r:'S',a:0,o:'Arbeitszimmer der Rektorin',d:'Thornes Glut-Schüler brennen Ithriels Siegel auf und wollen Marc „lebend zum Ufer“ bringen. Das Zimmer brennt, Marc hat nur noch 4 TP.',k:'Schauriger Strahl, Dario geht K.O. Kurz darauf rettet Kael Marc aus dem Feuer'},
+ {s:6,t:'Timo gegen Varnholds Wache',side:['timo'],opp:['Varnhold-Wache'],r:'S',a:0,o:'Nordufer',d:'Eine Wache schleicht Timo nach. Timo dreht sich um.',k:'Kalte Hand, die Wache flieht. Timo behält ihren Dolch'},
+ {s:6,t:'Maxi, Aurelian & Sylwen gegen die Verlorenen',side:['maxi'],opp:['Die Verlorenen'],r:'S',a:0,o:'Labyrinth',d:'Nadelfalle, eingestürzte Decke, Sylwens Bein gebrochen, Aurelian am Ende. Maxi mit 3 TP und ohne Zauberplätze.',k:'Maxi berührt das Herz des Labyrinths, die Verlorenen werden zerquetscht'},
+ {s:6,t:'Timo gegen Thorne',side:['timo'],opp:['Thorne'],r:'S',a:0,o:'Auf dem See',d:'Thorne, der Verräter aus der Glut, flieht mit Aldrics Schwert Eidbrecher im Boot. Timo bringt das Boot zum Kentern.',k:'Kritische Kalte Hand, Thorne fällt auf 0 TP. Eidbrecher sinkt auf den Seegrund'},
+ {s:6,t:'Marc gegen Kestra (★3)',side:['marc'],opp:['Kestra'],r:'S',a:1,d:'Die Revanche am Tag nach dem Neumond. Diesmal rennt Marc nicht weg.',k:'Höllische Rüge und Hexenpfeil für 23 Schaden. Kael klatscht'},
  {s:5,t:'Big Baba Bubu Fight: Aurelian gegen Varrok',side:[],opp:['Varrok'],r:'NSC',d:'Der Hauptkampf des Abends in der Grube. Aurelian (★7) besiegt Varrok (★5).'}
 ];
 // Würfelprotokoll: [Session, Spieler, natürlicher Wurf, Ergebnis mit Bonus, SG/RK, Wofür, Erfolg]
@@ -445,44 +450,48 @@ const dice=[
  [5,'louis',17,21,null,'Panther-Biss gegen Dorn, K.O.',1],
  [5,'maxi',2,4,null,'Initiative gegen Brisa & Jaro',0],
  [5,'timo',2,4,null,'Initiative gegen Brisa & Jaro',0],
- [5,'maxi',1,1,null,'Raumriss-Übung: der Raum reißt an der eigenen Hand',0]
+ [5,'maxi',1,1,null,'Raumriss-Übung: der Raum reißt an der eigenen Hand',0],
+ [6,'maxi',17,17,null,'Lioras Wiegenlied: Marcs Blut im Fläschchen einschläfern',1],
+ [6,'timo',17,17,null,'Weisheitswurf gegen Corvins Schattenmal',1],
+ [6,'timo',20,20,null,'Kalte Hand auf Thorne, kritischer Treffer',1],
+ [6,'maxi',20,20,null,'Raumriss gelungen: rundes Loch in der Terrassenmauer',1]
 ].map(([s,p,n,t,sg,w,ok,shown])=>({s,p,n:shown||n,t,sg,w,ok:w.startsWith('Initiative')?null:!!ok}));
 const crits=dice.filter(d=>d.n===20||d.n===1).map(d=>({s:d.s,p:d.p,v:d.n,w:d.w}));
 const hits=[
- ['marc','Höllische Rüge','Brann',15,2],['marc','Hexenfluch + Schauriger Strahl','Brann',12,2],['maxi','Magisches Geschoss','Fenrel',12,3],['timo','Magisches Geschoss','Brisa',12,5],['timo','Magisches Geschoss','Fenrel',12,5],['marc','Schauriger Strahl','Brisa',11,2],['oliwier','Flammenklinge','Brisa',9,2],['marc','Höllische Rüge (halbiert)','Kestra',8,5],['maxi','Donnerwelle','Fenrel',7,2],['louis','Panther-Biss','Dorn',6,5]
+ ['marc','Höllische Rüge + Hexenpfeil','Kestra',23,6],['marc','Höllische Rüge','Brann',15,2],['marc','Hexenfluch + Schauriger Strahl','Brann',12,2],['maxi','Magisches Geschoss','Fenrel',12,3],['timo','Magisches Geschoss','Brisa',12,5],['timo','Magisches Geschoss','Fenrel',12,5],['marc','Schauriger Strahl','Brisa',11,2],['oliwier','Flammenklinge','Brisa',9,2],['marc','Höllische Rüge (halbiert)','Kestra',8,5],['maxi','Donnerwelle','Fenrel',7,2]
 ];
 const bets=[
  [2,'timo','13 GM auf Marc gegen Mossa (3:1)',39],[5,'timo','10 GM auf Maxi & Timo gegen Fenrel & Mossa (2:1)',20],[5,'maxi','Wette gegen Fenrel',20],[5,'timo','10 GM auf Louis gegen Dorn (3:1)',30],[5,'timo','Duo gegen Brisa & Jaro: Anteil + Wette',16],[5,'maxi','Duo gegen Brisa & Jaro: Anteil',10]
 ];
-const arena=f=>f.s>1;
+const arena=f=>f.a!==undefined?!!f.a:f.s>1;
 const upTo=(p,s,f,ar)=>fights.filter(x=>x.s<=s&&x.side.includes(p)&&(!ar||arena(x))&&f(x)).length;
-function stat(p,s=5,ar=false){const w=upTo(p,s,x=>x.r==='S',ar),l=upTo(p,s,x=>x.r==='N',ar),u=upTo(p,s,x=>x.r==='U',ar),n20=crits.filter(c=>c.p===p&&c.s<=s&&c.v===20).length,n1=crits.filter(c=>c.p===p&&c.s<=s&&c.v===1).length,rf=RF[p][s-1];return{w,l,u,n20,n1,rf}}
-function pts(p,s=5,ar=false){const x=stat(p,s,ar);if(x.rf==null)return null;return x.rf*4+x.w*3-x.l*2+x.n20*2-x.n1}
-const lastPts=p=>{for(let s=5;s>=1;s--){const v=pts(p,s);if(v!=null)return v}return 0};
+function stat(p,s=LAST,ar=false){const w=upTo(p,s,x=>x.r==='S',ar),l=upTo(p,s,x=>x.r==='N',ar),u=upTo(p,s,x=>x.r==='U',ar),n20=crits.filter(c=>c.p===p&&c.s<=s&&c.v===20).length,n1=crits.filter(c=>c.p===p&&c.s<=s&&c.v===1).length,rf=RF[p][s-1];return{w,l,u,n20,n1,rf}}
+function pts(p,s=LAST,ar=false){const x=stat(p,s,ar);if(x.rf==null)return null;return x.rf*4+x.w*3-x.l*2+x.n20*2-x.n1}
+const lastPts=p=>{for(let s=LAST;s>=1;s--){const v=pts(p,s);if(v!=null)return v}return 0};
 function fmtGold(g){return Number.isInteger(g)?g+' GM':Math.floor(g)+' GM '+Math.round((g%1)*10)+' SM'}
 const RANKNAME=rf=>`★${Math.floor(rf/5)+1} · ${rf%5}/5`;
 
 
 // ---------- Story-Statistiken ----------
 const talk={
- maxi:['Halvard','Aurelian','Nayra','Sylwen','Fenrel','Brenna','Hilde','Bragi','Ondine','Orvin','Corvin','Mirelle','Seris','Fip','Kip','Rena','Pelk','Hrodna','Zwergenteam','Ysolde','Jaro','Brisa','Lomm','Bibliothekar','Timo','Marc'],
- timo:['Corvin','Fennick','Lomm','Mirelle','Pell','Ithriel','Kael','Ysolde','Seris','Brisa','Jaro','Hrodna','Brenna','Lina Ruhm','Ulvar','Oskar','Varrok','Elin','Kip','Sekretär','Marc','Maxi'],
- marc:['Ithriel','Aldric (Stimme)','Kael','Kestra','Dorn','Hrodna','Oliwier','Ysolde','Garrow','Brenna','Louis','Bibliothekar','Magister im Lehrerzimmer','Ssera','Thessi','Timo','Maxi'],
+ maxi:['Halvard','Aurelian','Nayra','Sylwen','Fenrel','Brenna','Hilde','Bragi','Ondine','Orvin','Corvin','Mirelle','Seris','Fip','Kip','Rena','Pelk','Hrodna','Zwergenteam','Ysolde','Jaro','Brisa','Lomm','Bibliothekar','Timo','Marc','Magistra Eichel','Liora'],
+ timo:['Corvin','Fennick','Lomm','Mirelle','Pell','Ithriel','Kael','Ysolde','Seris','Brisa','Jaro','Hrodna','Brenna','Lina Ruhm','Ulvar','Oskar','Varrok','Elin','Kip','Sekretär','Marc','Maxi','Lord Varnhold','Pim'],
+ marc:['Ithriel','Aldric (Stimme)','Kael','Kestra','Dorn','Hrodna','Oliwier','Ysolde','Garrow','Brenna','Louis','Bibliothekar','Magister im Lehrerzimmer','Ssera','Thessi','Timo','Maxi','Brann'],
  louis:['Solvarys','Ssera','Thessi','Orvin','Varrok','Ondine','Ruta','Dorn','Marc','Kael-Clique','Ithriel'],
  oliwier:['Brenna','Ithriel','Ssera','Brisa','Hrodna','Marc']
 };
 const deeds={
- timo:['Zieht Pell mit einer 19 aus dem See','Schattenschiene mit natürlicher 20','Erlöst Elin im Labyrinth','Rettet Kael mit Verbänden das Leben','Wird Corvins Assistent und Fennicks Spion','Sieht per Schattenbote die drei Tropfen im Tee','Streicht Kaels Namen','Gründet das Sigma-Turnier','Wird Partner in Lomms Wettbüro','Zerreißt den Faden zu Corvin','Verrät Corvins Blut-Deal an Ithriel & Co.'],
- maxi:['Rettet Timo & Pell mit Federfall','Verspricht Mirelle Schutz: die Gang ist geboren','Findet die Varnhold-Fallen an der Ruine','Löst Aurelians Plattform-Aufgabe','Trägt kurz den Ring','Holt den Klangkristall aus der Gruft der Sieben','Findet Nayra in Corvins Kiste','Bekommt Lioras Liederbuch','Schließt sich Sylwens Expedition zur Tür an'],
- marc:['Erkennt Corvins Lied von hinter der Tür','Findet heraus: Die Stimme ist Aldric','Holt Ithriel zum Tee mit Corvin','Macht Kael zum Verbündeten','Übersteht die Entführung am Ufer','Gibt Timo drei Tropfen Blut'],
+ timo:['Zieht Pell mit einer 19 aus dem See','Schattenschiene mit natürlicher 20','Erlöst Elin im Labyrinth','Rettet Kael mit Verbänden das Leben','Wird Corvins Assistent und Fennicks Spion','Sieht per Schattenbote die drei Tropfen im Tee','Streicht Kaels Namen','Gründet das Sigma-Turnier','Wird Partner in Lomms Wettbüro','Zerreißt den Faden zu Corvin','Verrät Corvins Blut-Deal an Ithriel & Co.','Bringt Corvin das eingeschläferte Blut','Kentert Thornes Boot und fällt ihn mit kritischer Kalter Hand','Rettet Fennick und Pim','Wird Grundherr von Bergenlowe','Meldet Varnholds Fluchtangebot an Ithriel'],
+ maxi:['Rettet Timo & Pell mit Federfall','Verspricht Mirelle Schutz: die Gang ist geboren','Findet die Varnhold-Fallen an der Ruine','Löst Aurelians Plattform-Aufgabe','Trägt kurz den Ring','Holt den Klangkristall aus der Gruft der Sieben','Findet Nayra in Corvins Kiste','Bekommt Lioras Liederbuch','Schließt sich Sylwens Expedition zur Tür an','Schläfert Marcs Blut mit Lioras Wiegenlied ein','Berührt das Herz des Labyrinths und sieht die Tür','Lässt los: der Weg nach unten ist einen Mond lang zu','Bringt Halvard zum Geständnis über Sichelhain','Findet die Mondkresse für den Sternentau'],
+ marc:['Erkennt Corvins Lied von hinter der Tür','Findet heraus: Die Stimme ist Aldric','Holt Ithriel zum Tee mit Corvin','Macht Kael zum Verbündeten','Übersteht die Entführung am Ufer','Gibt Timo drei Tropfen Blut','Nimmt Aldrics Schwert Eidbrecher von der Wand','Schlägt Dario im brennenden Zimmer K.O.','Besiegt Kestra in der Revanche'],
  louis:['Mensa-Prügelei am ersten Tag','Entdeckt Solvarys auf dem Seegrund','Reißt einen Haken aus der Kette','Bringt den Infiniti-Kristall mit','Forscht mit Orvin an einem Heilmittel'],
  oliwier:['Wird Brennas Schüler','Die Glutzunge leuchtet bei ihm','Bringt die Grünhort-Schwestern ins Spiel','Trägt die Glutzunge bei Neumond']
 };
 const training=[
- ['maxi','Raummagie: 3 Lektionen','Aurelian','3 gelernt'],['maxi','Wunden heilen','Ondine','fertig'],['maxi','Giftspritzer','Orvin','4/5'],['maxi','Fessellied','Nayra','2/3'],['maxi','Speertraining','Brenna','2/10'],['maxi','Rufrune & Versetzen','Halvard','fertig'],
+ ['maxi','Raummagie: 3 Lektionen','Aurelian','3 gelernt'],['maxi','Wunden heilen','Ondine','fertig'],['maxi','Giftspritzer','Orvin','4/5, Prüfung abgebrochen'],['maxi','Fessellied','Nayra','2/3'],['maxi','Speertraining','Brenna','5/10'],['maxi','Brechen statt Falten','Halvard','Lektion 1 bestanden'],['maxi','Rufrune & Versetzen','Halvard','fertig'],
  ['timo','Schattenschritt','Corvin','fertig'],['timo','Probe-Assistent','Corvin','abgebrochen'],
  ['oliwier','Klingenmagie','Brenna','6/10'],
- ['marc','Die Stimme aussperren','Ithriel','wöchentlich'],
+ ['marc','Die Stimme aussperren','Ithriel','ab morgen, in der Asche des Arbeitszimmers'],
  ['louis','Infiniti-Forschung','Orvin','läuft']
 ];
 const close_=[
@@ -491,24 +500,26 @@ const close_=[
  [3,'marc','Unentschieden gegen Dorn, gerade so aus der Schockwelle','4/15'],
  [5,'marc','K.O. gegen Kestra nach dem Gelegenheitsangriff','0/15'],
  [5,'maxi','Jaros Blitzfaust im Duo-Kampf','5/12'],
- [5,'louis','Von einer Harpune getroffen, von Ssera gerettet','Krankenstation']
+ [5,'louis','Von einer Harpune getroffen, von Ssera gerettet','Krankenstation'],
+ [6,'marc','Von Aldric bewusstlos geschlagen, dann im brennenden Arbeitszimmer','4/15'],
+ [6,'maxi','Nadelfalle im Labyrinth, ohne Zauberplätze','3/12']
 ];
 const pun=[['marc','1 Monat Feuerschalen putzen','Ärger mit der Akademie'],['louis','3 Tage Küchendienst','Mensa-Prügelei'],['timo','3 Tage Küchendienst','Mensa-Prügelei']];
-const nicks={maxi:['Frosch','Mondjunge','übergroßer Mondzwerg','Lunari'],timo:['Tiefling','Dämonenbalg','Partner','Naturtalent'],marc:['Eggerhard','Verräterkind','Glutjunge'],louis:['Grüner','der Neue aus der Wurzel'],oliwier:['der Drache','Messing']};
-const threadsN={timo:7,maxi:7,marc:6,louis:4,oliwier:3};
+const nicks={maxi:['Frosch','Mondjunge','übergroßer Mondzwerg','Lunari'],timo:['Tiefling','Dämonenbalg','Partner','Naturtalent','Grundherr'],marc:['Eggerhard','Verräterkind','Glutjunge'],louis:['Grüner','der Neue aus der Wurzel'],oliwier:['der Drache','Messing']};
+const threadsN={timo:8,maxi:8,marc:6,louis:4,oliwier:2};
 const quotes=[['maxi','„Ich und meine Gang werden dich beschützen.“','Mirelle'],['timo','„Wenn du verlierst, expose ich dich!“','Marc'],['louis','„Das war’s.“','Dorn'],['marc','„Komm wieder, wenn du ★3 bist.“','Kestra'],['timo','„Lom, ich sehe dich und mich ganz oben.“','Lomm'],['maxi','„Nah Girl, ich will den für einen Tausch.“','Seris']];
 
 
 // Netzwerk: wen gerettet/befreit, von wem Infos geholt, wer Infos wollte
 const net={
- timo:{ret:['Pell (aus dem See gezogen)','Elin (im Labyrinth erlöst)','Kael (mit Verbänden das Leben gerettet, später seinen Namen gestrichen)','Oskar Ruhm (aus der Kiste befreit)','Mirelle (Name gestrichen)','Saphine Vey und die anderen aus den Kisten (Namen gestrichen)'],
-  von:['Hrodna (Labyrinth-Gerüchte, Schätze)','Ulvar','Elin (was „das Ding“ ist)','Fennick (Schattenmagie, Corvin ist ein Dämon)','Corvin (Schattenblick, das Namensbuch)','Lina Ruhm (Oskars Brief: der Ring tarnt Corvin)','Pell (rote Mäntel in der Bucht)','Seris (was Allianzkronen wert sind)','Lomm (Anmeldungen, Wetten)','Ithriel (wie Corvin Blut riecht)'],
-  an:['Lina Ruhm (wo ist mein Bruder?)','Mirelle (welches Zeichen beim Tee?)','Fennick (Spionberichte alle 3 Tage)','Corvin (Unterschrift, später das Blut)','Lomm (Turnierregeln, Kommentatoren)','Ithriel & Brenna (Corvins Blut-Deal)','Pell (Hilfe beim Turnier)']},
+ timo:{ret:['Pell (aus dem See gezogen)','Elin (im Labyrinth erlöst)','Kael (mit Verbänden das Leben gerettet, später seinen Namen gestrichen)','Oskar Ruhm (aus der Kiste befreit)','Mirelle (Name gestrichen)','Saphine Vey und die anderen aus den Kisten (Namen gestrichen)','Fennick (in der Neumond-Nacht)','Pim (15, von Thorne verführt)'],
+  von:['Hrodna (Labyrinth-Gerüchte, Schätze)','Ulvar','Elin (was „das Ding“ ist)','Fennick (Schattenmagie, Corvin ist ein Dämon)','Corvin (Schattenblick, das Namensbuch)','Lina Ruhm (Oskars Brief: der Ring tarnt Corvin)','Pell (rote Mäntel in der Bucht)','Seris (was Allianzkronen wert sind)','Lomm (Anmeldungen, Wetten)','Ithriel (wie Corvin Blut riecht, was die Urkunde wert ist)','Seris (7 Reiter in Bergenlowe, Hauptmann Gerrit Kalk)'],
+  an:['Lina Ruhm (wo ist mein Bruder?)','Mirelle (welches Zeichen beim Tee?)','Fennick (Spionberichte alle 3 Tage)','Corvin (Unterschrift, später das Blut)','Lomm (Turnierregeln, Kommentatoren)','Ithriel & Brenna (Corvins Blut-Deal)','Pell (Hilfe beim Turnier)','Lord Varnhold (will aus dem Kerker befreit werden)']},
  maxi:{ret:['Timo & Pell (Federfall im Labyrinth)','Zwergenteam (blaue Flagge zurückgegeben)','Rena (nicht allein gelassen)','Mirelle (Schutz versprochen)','Nayra (in der Krankenstation gepflegt)'],
-  von:['Halvard (Brand am Mondsee, Aurelian)','Sylwen (verschwundene Schüler)','Aurelian (drei Lektionen)','Nayra (Lioras Lieder)','Hilde (Silberspitze, Magierrüstung)','Bragi (Speer, Warnung vor dem Keller)','Bibliothekar (Runen der Rückkehr)','Seris (Klangkristall)','Fenrel'],
+  von:['Halvard (Brand am Mondsee, Aurelian)','Sylwen (verschwundene Schüler)','Aurelian (drei Lektionen)','Nayra (Lioras Lieder)','Hilde (Silberspitze, Magierrüstung)','Bragi (Speer, Warnung vor dem Keller)','Bibliothekar (Runen der Rückkehr)','Seris (Klangkristall)','Fenrel','Halvard (Geständnis über Sichelhain)','Magistra Eichel (Mondkresse)'],
   an:['Sylwen (was habt ihr unten gesehen?)','Corvin (Halvards Junge …)','Halvard (warum hast du es so eilig?)','Orvin (was ist der schwarze Streifen?)','Timo (Aurelian als Kommentator?)']},
  marc:{ret:['Mirelle (Ithriel rechtzeitig zum Tee geholt)','Pell (mit angepackt)'],
-  von:['Ithriel (Aldric, die sieben Ketten)','Aldric (die Stimme)','Bibliothekar (Chronik des Krieges)','Ysolde (Kaels Plan für die Feldübung)','Kael','Lord Varnhold & Corvin (belauscht)','Varnhold-Wachen am Nordufer (belauscht)'],
+  von:['Ithriel (Aldric, die sieben Ketten)','Aldric (die Stimme)','Bibliothekar (Chronik des Krieges)','Ysolde (Kaels Plan für die Feldübung)','Kael','Lord Varnhold & Corvin (belauscht)','Varnhold-Wachen am Nordufer (belauscht)','Ithriel (Eidbrecher trägt einen Teil von Aldric)'],
   an:['Ithriel (Hörst du ihn?)','Hrodna (deine roten Augen?)','Timo (dein Blut?)']},
  louis:{ret:['Solvarys (einen Haken herausgerissen)'],
   von:['Ssera & Thessi (Lichter am Nordufer)','Solvarys (das Gift kommt von unten)','Varrok (Rote gegen Grüne)','Orvin (das Mal, „angesteckt“)'],
@@ -558,9 +569,9 @@ document.getElementById('awards').innerHTML=awards.map(([t,p,d])=>`<div class="a
 
 // ---------- Bestenliste ----------
 const cats=[
- {k:'ges',t:'Gesamt',col:'Punkte',v:p=>pts(p,5,bAr),why:p=>{const x=stat(p,5,bAr);return `${RANKNAME(x.rf)} · ${x.w} S / ${x.l} N${x.u?' / '+x.u+' U':''}${x.n20?' · '+x.n20+'× Nat-20':''}${x.n1?' · '+x.n1+'× Nat-1':''}`},
+ {k:'ges',t:'Gesamt',col:'Punkte',v:p=>pts(p,LAST,bAr),why:p=>{const x=stat(p,LAST,bAr);return `${RANKNAME(x.rf)} · ${x.w} S / ${x.l} N${x.u?' / '+x.u+' U':''}${x.n20?' · '+x.n20+'× Nat-20':''}${x.n1?' · '+x.n1+'× Nat-1':''}`},
   f:'Punkte = Rangfortschritt × 4 + Sieg × 3 − Niederlage × 2 + natürliche 20 × 2 − natürliche 1. Rangfortschritt = (Stern − 1) × 5 + Rangpunkte. Teamkämpfe zählen für alle Beteiligten.'},
- {k:'kampf',t:'Kampf',col:'S–N–U',v:p=>{const x=stat(p,5,bAr);return x.w*3-x.l*2},show:p=>{const x=stat(p,5,bAr);return `${x.w}–${x.l}–${x.u}`},why:p=>{const f=fights.filter(x=>x.side.includes(p)&&x.r==='S'&&(!bAr||arena(x))).map(x=>x.opp.join(' & '));return f.length?'Siege gegen '+f.join(', '):'–'},f:'Siege, Niederlagen und Unentschieden aus dem Kampfarchiv.'},
+ {k:'kampf',t:'Kampf',col:'S–N–U',v:p=>{const x=stat(p,LAST,bAr);return x.w*3-x.l*2},show:p=>{const x=stat(p,LAST,bAr);return `${x.w}–${x.l}–${x.u}`},why:p=>{const f=fights.filter(x=>x.side.includes(p)&&x.r==='S'&&(!bAr||arena(x))).map(x=>x.opp.join(' & '));return f.length?'Siege gegen '+f.join(', '):'–'},f:'Siege, Niederlagen und Unentschieden aus dem Kampfarchiv.'},
  {k:'gold',t:'Reichtum',col:'Gold',v:p=>P[p].gold,show:p=>fmtGold(P[p].gold),why:p=>({timo:'Wettbüro mit Lomm und Turnierkasse',louis:'Reich aufgewachsen',maxi:'Silberspitze & Magierrüstung gekauft',marc:'Laut Charakterbogen'})[p],f:'Kontostand nach Session 5, 1 GM = 10 SM.'},
  {k:'talk',t:'Gespräche',col:'NSCs',v:p=>talk[p].length,why:p=>talk[p].slice(0,5).join(', ')+(talk[p].length>5?' …':''),f:'Verschiedene NSCs, mit denen der Charakter selbst geredet hat.'},
  {k:'story',t:'Story',col:'Momente',v:p=>deeds[p].length,why:p=>deeds[p].slice(0,2).join(' · ')+' …',f:'Momente, die die Handlung verändert haben (siehe Story-Statistiken).'},
@@ -583,12 +594,12 @@ function renderBoard(){
  const order=[rows[1],rows[0],rows[2]],h=[150,210,110],pl=[2,1,3];
  document.getElementById('podium').innerHTML=order.map((p,i)=>`<div class="pod"><div class="who" style="color:${P[p].c}">${esc(P[p].name)}</div><div class="pts">${esc(val(p))}</div><div class="blk" style="height:${h[i]}px;background:${P[p].c}">${pl[i]}</div></div>`).join('');
  const top=P[rows[0]].name;
- const v={ges:bAr?`<b>${esc(top)}</b> führt, wenn nur Arena-Kämpfe zählen. Ohne das Labyrinth fallen Timos Sieg gegen den Schlinger und der Hinterhalt am Ausgang weg.`:`<b>Bester Spieler: Timo.</b> Sechs Siege, keine einzige Niederlage, die beste Erfolgsquote beim Würfeln, und er ist der Reichste der Gang. Maxi ist knapp dahinter, Marc hat die Führung aus Session 2 bis 4 abgegeben, und Louis steht nach nur einer Session schon auf Platz 4.`,
+ const v={ges:bAr?`<b>${esc(top)}</b> führt, wenn nur Arena-Kämpfe zählen. Ohne das Labyrinth fallen Timos Sieg gegen den Schlinger und der Hinterhalt am Ausgang weg.`:`<b>Bester Spieler: Timo.</b> Acht Siege ohne eine Niederlage, dazu der Sturz von Thorne in der Neumond-Nacht und die beste Erfolgsquote beim Würfeln, und er ist der Reichste der Gang. Maxi und Marc sind gleichauf dahinter: Maxi mit vier natürlichen 20, Marc mit dem Sieg gegen Kestra. Louis hat in Session 6 gefehlt.`,
   kampf:`<b>${esc(top)}</b> hat die beste Kampfbilanz. Maxi und Timo gewinnen am liebsten zu zweit.`,
   gold:`<b>${esc(top)}</b> ist der Reichste der Gang. Maxi hat sein Geld in Silberspitze und Magierrüstung gesteckt.`,
   talk:`<b>${esc(top)}</b> redet mit fast jedem auf der Insel: Lehrer, Händler, Dämonen und Drachen.`,
   story:`<b>${esc(top)}</b> treibt die Geschichte am meisten voran: Turnier, Spionage, Corvins Faden.`,
-  glueck:`<b>${esc(top)}</b> hat das meiste Würfelglück: drei natürliche 20, aber auch die bisher einzige natürliche 1.`}[cur];
+  glueck:`<b>${esc(top)}</b> hat das meiste Würfelglück: vier natürliche 20, aber auch die bisher einzige natürliche 1.`}[cur];
  document.getElementById('verdict').innerHTML=v;
 }
 renderBoard();
@@ -597,9 +608,9 @@ renderBoard();
 const lc=document.getElementById('lineChart');
 function drawLine(){
  const W=lc.clientWidth,H=lc.clientHeight,sm=W<520,pl=sm?30:42,pr=sm?62:86,pt=22,pb=38;
- const ymax=45,x=s=>pl+(s-1)/4*(W-pl-pr),y=v=>pt+(1-v/ymax)*(H-pt-pb);
+ const ymax=Math.ceil(Math.max(...PIDS.flatMap(p=>SES.map(s=>pts(p,s)||0)))/10)*10+5,x=s=>pl+(s-1)/(SES.length-1)*(W-pl-pr),y=v=>pt+(1-v/ymax)*(H-pt-pb);
  let g='';
- for(let v=0;v<=ymax;v+=sm?15:10)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#26314a"/><text x="${pl-8}" y="${y(v)+4}" fill="#9aa6ba" font-size="12" text-anchor="end">${v}</text>`;
+ for(let v=0;v<=ymax;v+=sm?20:10)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#26314a"/><text x="${pl-8}" y="${y(v)+4}" fill="#9aa6ba" font-size="12" text-anchor="end">${v}</text>`;
  for(const s of SES)g+=`<text x="${x(s)}" y="${H-12}" fill="#9aa6ba" font-size="13" text-anchor="middle">${sm?'S'+s:'Session '+s}</text>`;
  const ends=[];
  for(const p of PIDS){
@@ -643,13 +654,13 @@ function renderFights(){
  for(const b of fP.children)b.setAttribute('aria-pressed',b.dataset.v===fp);
  for(const b of fR.children)b.setAttribute('aria-pressed',b.dataset.v===fr);
  for(const b of fO.children)b.setAttribute('aria-pressed',b.dataset.v===fo);
- const list=fights.filter(f=>(fp==='alle'||f.side.includes(fp))&&(fr==='alle'||f.r===fr)&&(fo==='alle'||(fo==='arena')===arena(f)));
+ const list=[...fights].sort((a,b)=>a.s-b.s).filter(f=>(fp==='alle'||f.side.includes(fp))&&(fr==='alle'||f.r===fr)&&(fo==='alle'||(fo==='arena')===arena(f)));
  document.getElementById('fCount').textContent=list.length?`${list.length} ${list.length===1?'Kampf':'Kämpfe'}`:'Keine Kämpfe für diese Auswahl.';
  let html='',last=0;
  for(const f of list){
   if(f.s!==last){html+=`<div class="sess">Session ${f.s}</div>`;last=f.s}
   const who=f.side.length?f.side.map(p=>`<span style="color:${P[p].c}">${P[p].name}</span>`).join(' & '):'Zuschauer: die ganze Gang';
-  html+=`<article class="fight" style="--rc:${RC[f.r]}"><div><h3>${esc(f.t)}</h3><div class="who">${who} · gegen ${esc(f.opp.join(' & '))} · ${arena(f)?'Arena':'Labyrinth'}</div></div><span class="res">${RT[f.r]}</span><p>${esc(f.d)}</p>${f.k?`<div class="key">${esc(f.k)}</div>`:''}</article>`;
+  html+=`<article class="fight" style="--rc:${RC[f.r]}"><div><h3>${esc(f.t)}</h3><div class="who">${who} · gegen ${esc(f.opp.join(' & '))} · ${esc(f.o||(arena(f)?'Arena':'Labyrinth'))}</div></div><span class="res">${RT[f.r]}</span><p>${esc(f.d)}</p>${f.k?`<div class="key">${esc(f.k)}</div>`:''}</article>`;
  }
  document.getElementById('fightList').innerHTML=`<div class="fights">${html}</div>`;
 }
@@ -692,7 +703,7 @@ document.querySelector('#tBets tbody').innerHTML=bets.map(([s,p,w,g])=>`<tr><td>
 
 
 // Zauber & Fähigkeiten: [Name, Art, Erklärung]
-const ZT='Zaubertrick',S1='Stufe-1-Zauber',FA='Fähigkeit',AU='In Ausbildung';
+const ZT='Zaubertrick',S1='Stufe-1-Zauber',S2='Stufe-2-Zauber',FA='Fähigkeit',AU='In Ausbildung';
 const SPELLS={
  'Timo Joel Bergenlowe':[
   ['Kalte Hand',ZT,'Eine geisterhafte Totenhand packt das Ziel. 36 m Reichweite, Angriff W20+5, 1W8 nekrotischer Schaden. Bis zu deinem nächsten Zug kann das Ziel nicht geheilt werden. Berühmt für den K.O. mit genau 1 Schaden gegen Brann.'],
@@ -700,6 +711,8 @@ const SPELLS={
   ['Schattenbote (verloren)',ZT,'Geschenk von Corvin: ein Schattenvogel, der 30 m weit spioniert, 1 Minute lang. Damit sah Timo die drei Tropfen im Tee. Verloren, als Timo den Faden zu Corvin zerrissen hat.'],
   ['Magisches Geschoss',S1,'Drei leuchtende Pfeile, die immer treffen, je 1W4+1 Schaden. Man kann sie auf ein Ziel oder auf mehrere verteilen. Kostet einen Zauberplatz.'],
   ['Furcht verursachen',S1,'Konzentration. Das Ziel muss einen Weisheitsrettungswurf schaffen, sonst bekommt es Angst und will weg von dir. Kostet einen Zauberplatz.'],
+  ['Schattenklinge',S2,'Neu auf Stufe 3. Bonusaktion: Ein Schwert aus purem Schatten erscheint in deiner Hand, 2W8 psychischer Schaden. Im Dämmerlicht oder Dunkeln greifst du damit mit Vorteil an.'],
+  ['Hexenfeuer','Stufe-2-Zauber','Neu auf Stufe 3 gewählt. Wie es genau wirkt, zeigt sich beim ersten Einsatz, dann trage ich es hier ein.'],
   ['Lautloses Bild',S1,'Konzentration. Eine große Illusion, ein Bild ohne Ton, das du bewegen kannst, solange du dich konzentrierst. Wer es genau untersucht, kann es durchschauen.'],
   ['Strahl der Krankheit',S1,'Ein grüner, stinkender Strahl. Angriff W20+5, 2W8 Giftschaden. Das Ziel muss einen Konstitutionswurf schaffen, sonst ist es vergiftet.'],
   ['Schattengriff',FA,'2× pro kurzer Rast. Ein Schatten packt ein Ziel. Stärke-Rettungswurf gegen SG 13, sonst ist es eine Runde lang festgehalten. Hat Dorn im Labyrinth und Jaro in der Grube gestoppt.'],
@@ -729,6 +742,8 @@ const SPELLS={
   ['Magisches Geschoss',S1,'Drei Pfeile, die immer treffen, je 1W4+1. Mit Aurelians Gefaltetem Geschoss können sie bis 9 m von dir entfernt starten, zum Beispiel hinter einer Deckung.'],
   ['Schild',S1,'Reaktion, wenn du getroffen würdest: +5 RK bis zu deinem nächsten Zug. Oft wird der Treffer dadurch noch zum Fehlschlag.'],
   ['Federfall',S1,'Reaktion, wenn jemand fällt: Bis zu 5 Leute sinken langsam und nehmen keinen Fallschaden. Hat Timo und Pell im Labyrinth gerettet.'],
+  ['Chromatische Kugel',S1,'Neu auf Stufe 3. Eine Kugel aus Säure, Kälte, Feuer, Blitz, Gift oder Donner, du suchst dir das Element aus. Angriff W20+5, 3W8 Schaden.'],
+  ['Schweben',S2,'Neu auf Stufe 3. Konzentration, bis 10 Minuten. Ein Wesen oder Gegenstand schwebt bis 6 m hoch und kann rauf und runter gleiten.'],
   ['Ausdehnung',S1,'Ein Behälter wird innen 10× größer, 8 Stunden lang. Maxi ist damit schon im eigenen Rucksack gereist.'],
   ['Donnerwelle',S1,'Alle direkt neben dir: 2W8 Donnerschaden und 3 m weggestoßen. Mit einem Konstitutionswurf (SG 13) nur halber Schaden und kein Wegstoßen. Hat Mossa K.O. gesprengt.'],
   ['Wunden heilen',S1,'Bei Ondine gelernt. Berührung, heilt 1W8+3 TP. Kostet einen Zauberplatz.'],
@@ -737,23 +752,25 @@ const SPELLS={
   ['Reaktions-Raumfalte',FA,'1× pro langer Rast kann die Raumfalte auch als Reaktion benutzt werden, zum Beispiel um einem Treffer im letzten Moment auszuweichen.'],
   ['Gemeinsame Falte',FA,'Aurelians Lektion 2: Bei der Raumfalte kannst du eine Person mitnehmen, die du berührst.'],
   ['Gefaltetes Geschoss',FA,'Aurelians Lektion 3: Dein Magisches Geschoss startet an einem Punkt bis 9 m von dir entfernt statt an deiner Hand.'],
-  ['Raumriss',FA,'Selbst erfunden: Maxi reißt ein Loch in den Raum. Damit fiel Corvins Buch aus dem Schatten. Noch nicht zuverlässig: Bei der Übung mit der Pflanze kam eine natürliche 1, der Riss öffnete sich an der eigenen Hand (4 Schaden).'],
+  ['Raumriss',FA,'Selbst erfunden: Maxi reißt ein Loch in den Raum. Damit fiel Corvins Buch aus dem Schatten. Noch nicht zuverlässig: Bei der Übung mit der Pflanze kam eine natürliche 1, der Riss öffnete sich an der eigenen Hand (4 Schaden). Am Tag nach dem Neumond mit einer natürlichen 20 gelungen: ein rundes Loch in der Terrassenmauer hinter dem Strömungsturm.'],
   ['Mondlied der Klarheit',FA,'Über das Mondamulett, 1× pro langer Rast: Illusionen und Verkleidungen in 9 m werden sichtbar, Dämonen zeigen vielleicht ihre wahre Gestalt.'],
   ['Arkane Erholung',FA,'1× pro Tag nach einer kurzen Rast bekommst du einen Zauberplatz zurück.'],
-  ['Giftspritzer (4/5)',AU,'Bei Orvin. Eine Giftwolke aus der Handfläche, 3 m weit, 1W12 Giftschaden, Konstitutionswurf. Letzte Stunde ist die Prüfung: nüchtern Gift trinken und sich selbst heilen.'],
+  ['Giftspritzer (4/5)',AU,'Bei Orvin. Eine Giftwolke aus der Handfläche, 3 m weit, 1W12 Giftschaden, Konstitutionswurf. Die Prüfung (nüchtern Gift trinken und sich selbst heilen) hat Maxi am Neumond-Tag abgebrochen, seitdem verweigert Orvin auch das Trankrezept.'],
+  ['Brechen statt Falten',AU,'Halvards Training, jeden Abend nach Sonnenuntergang im alten Observatorium. Lektion 1 bestanden: von drei Kerzen nur die mittlere löschen. Einmal ist die Raumfalte dabei sogar 20 m weit gegangen, aber noch nicht zuverlässig.'],
   ['Fessellied (2/3)',AU,'Bei Nayra, aus Lioras Liederbuch. Aktion über das Mondamulett, 1× pro langer Rast. Ein Ziel in 9 m, das dich hört, macht einen Weisheitswurf gegen SG 13, Dämonen mit Nachteil. Sonst ist es gefesselt: keine Bewegung, seine Angriffe mit Nachteil, Angriffe gegen es mit Vorteil. Kein Schaden.'],
-  ['Speertraining (2/10)',AU,'Bei Brenna, jeden Morgen vor Sonnenaufgang, dazu abends 100 Stöße und 50 Würfe auf den Pfosten. Danach triffst du mit dem Speer mit W20+2 statt W20+0.'],
-  ['Nebelschritt (ab Stufe 3)',AU,'Schriftrolle von Halvard. Ein Zauber der 2. Stufe: Bonusaktion, bis 9 m teleportieren. Auf Stufe 3 sofort ins Zauberbuch übertragbar.']],
+  ['Speertraining (5/10)',AU,'Bei Brenna, jeden Morgen vor Sonnenaufgang, dazu abends 100 Stöße und 50 Würfe auf den Pfosten. Danach triffst du mit dem Speer mit W20+2 statt W20+0.'],
+  ['Nebelschritt',AU,'Schriftrolle von Halvard. Ein Zauber der 2. Stufe: Bonusaktion, bis 9 m teleportieren. Jetzt auf Stufe 3 kann Maxi ihn sofort ins Zauberbuch übertragen.']],
  'Marc Eggerhard':[
   ['Schauriger Strahl',ZT,'Ein dunkler Strahl, 36 m Reichweite, Angriff W20+5, 1W10+3 Schaden (mit Qualvollem Strahl). Marcs Hauptangriff.'],
   ['Kleine Illusion',ZT,'Ein Bild oder ein Geräusch, bis Truhengröße, 1 Minute lang.'],
   ['Hexenfluch',S1,'Bonusaktion, Konzentration. Das Ziel ist verflucht: Jeder deiner Angriffe, der trifft, macht +1W6 Schaden. Gilt nur für Angriffe, nicht für Rettungswurf-Zauber wie die Höllische Rüge.'],
   ['Höllische Rüge',S1,'Reaktion, wenn dich jemand verletzt: Höllenfeuer bricht unter dem Angreifer aus, 2W10 Feuerschaden. Mit einem Geschicklichkeitswurf nur die Hälfte. Hat Brann (15) und Garrow umgehauen.'],
-  ['Hexenpfeil',S1,'Konzentration. Ein Blitz für 1W12, danach jede Runde automatisch 1W6, solange du dafür deine Aktion benutzt.'],
+  ['Hexenpfeil',S1,'Konzentration. Ein Blitz für 1W12, danach jede Runde automatisch 1W6, solange du dafür deine Aktion benutzt. Zusammen mit der Höllischen Rüge 23 Schaden gegen Kestra.'],
+  ['Spiegelbilder',S2,'Neu auf Stufe 3. Drei illusionäre Doppelgänger von dir erscheinen, 1 Minute lang. Wer dich angreift, trifft vielleicht nur ein Spiegelbild, das dann verschwindet.'],
   ['Qualvoller Strahl',FA,'Anrufung, immer aktiv: +3 Schaden auf jeden Schaurigen Strahl.'],
   ['Maske der vielen Gesichter',FA,'Anrufung: Du kannst dein Aussehen jederzeit ändern, 1 Stunde lang, ohne Zauberplatz.'],
-  ['Paktmagie',FA,'Hexenmeister haben nur 2 Zauberplätze, bekommen sie aber nach jeder kurzen Rast zurück.'],
-  ['Mortis (ab Stufe 3)',AU,'Aldric verspricht: Auf Stufe 3 bekommt Marc mit dem Paktgeschenk der Kette den Raben Mortis, Aldrics alten Vertrauten.']],
+  ['Paktmagie',FA,'Hexenmeister haben nur 2 Zauberplätze, seit Stufe 3 sind es Plätze des 2. Grades. Sie kommen nach jeder kurzen Rast zurück.'],
+  ['Rabe Mortis',FA,'Paktgeschenk der Kette, seit Stufe 3. Aldrics alter Vertrauter, jetzt an Marcs Seite.']],
  'Oliwier':[
   ['Flammenklinge',ZT,'Schwerthieb mit brennender Klinge, das Feuer springt auf einen Gegner daneben über. Hat Brisa für 9 getroffen.'],
   ['Schild',S1,'Reaktion: +5 RK bis zum nächsten Zug.'],
@@ -765,32 +782,32 @@ const SPELLS={
   ['Glutwacht',FA,'Reaktion, 1× pro kurzer Rast: +3 RK gegen einen Nahkampfangriff. Verfehlt er, bekommt der Angreifer 1W6 Feuer.'],
   ['Klingenmagie (6/10)',AU,'Training bei Brenna: 1× pro Tag +2 auf einen Angriff, wenn du im selben Zug einen Zaubertrick wirkst. Bei 10 Trainingstagen: Abzeichen der Messingwacht.']]
 };
-const ARTEN=[ZT,S1,FA,AU];
+const ARTEN=[ZT,S1,S2,FA,AU];
 const sheets=[
- {name:'Timo Joel Bergenlowe',sub:'Tiefling · Magier (Schatten) · Turm des Schleiers · 17 J.',c:C.schleier,tp:'12',rk:12,rank:'★2 · 0/5',gold:'68 GM',
+ {name:'Timo Joel Bergenlowe',sub:'Tiefling · Magier (Schatten) Stufe 3 · Turm des Schleiers · 17 J. · Grundherr von Bergenlowe',c:C.schleier,tp:'17',rk:12,rank:'★2 · 0/5',gold:'58 GM',
   attrs:[['INT',3],['GES',2],['KON',1],['WEI',0],['STR',0],['CHA',0]],
-  atk:'Kalte Hand 1W8 (36 m) · Strahl der Krankheit 2W8 Gift',
+  atk:'Kalte Hand 1W8 (36 m) · Strahl der Krankheit 2W8 Gift · Schattenklinge 2W8',
   skills:['Schattenschritt (neu)','Schattengriff 2×','Schattenhunger','Magisches Geschoss','Furcht verursachen','Lautloses Bild','Feuerresistenz','Dunkelsicht 18 m'],
-  items:'Wächterdolch (leuchtet blau bei Dämonen), Silberfläschchen mit Marcs Blut, Armband der Schwester, Elins Abzeichen',
-  threads:['Faden zu Corvin zerrissen, die Kerbe im Schatten bleibt','Corvins Deal: Blut gegen das Umdrehen der Reiter, nur zum Schein zugesagt','Varnholds Reiter erreichen Bergenlowe morgen Mittag','Leitet das Sigma-Turnier (Kasse ~19,5 GM)']},
+  items:'Urkunde über Bergenlowe, Wächterdolch, Dolch einer Varnhold-Wache, Buch „Über Blutbande und Schattenpakte“ (gehört Aurelian), Armband der Schwester, Elins Abzeichen',
+  threads:['Grundherr von Bergenlowe: ~120 Seelen, das Dorf schuldet noch ~80 GM','7 Reiter unter Hauptmann Gerrit Kalk halten das Dorf, Befehl von Lady Varnhold','Plan: Lord Varnhold gegen Schuldenerlass, Entschädigung, Abzug und Schwur tauschen, mit magischem Eidbann','Buch persönlich an Aurelian zurückgeben','Sigma-Turnier (Kasse 12 GM)']},
  {name:'Louis',sub:'Drachenblütiger (Grün) · Druide (Land) · Turm der Wurzel · 18 J. · neu seit Session 5',c:C.wurzel,tp:'13/15',rk:14,rank:'★2 · 1/5',gold:'50 GM',
   attrs:[['WEI',3],['KON',1],['GES',1],['INT',1],['STR',0],['CHA',0]],
   atk:'Dornenpeitsche 1W6 (zieht 3 m) · Giftspritzer 1W12 · Giftodem 2W6',
   skills:['Tiergestalt (bis Wolf/Panther/Wildschwein)','Wunden heilen','Verstricken','Feenfeuer','Gutbeeren','Donnerwelle','Giftresistenz'],
   items:'Eschenstab, Heilerausrüstung, Brief von Tobias, Infiniti-Splitter im Bleikästchen',
   threads:['Heilmittel gegen die Infiniti-Krankheit für Bruder Tobias','Infiniti-Mal auf der rechten Hand: „angesteckt“','Solvarys: „Bringt mir den Messing und die Klinge.“ Noch sechs Ketten','Forscht mit Magister Orvin am Kristall']},
- {name:'Maxi Sternweber',sub:'Lunari · Magier (Raum) · Turm der Strömung · 17 J.',c:C.strom,tp:'12',rk:12,rank:'★2 · 0/5',gold:'6 GM 1 SM',
+ {name:'Maxi Sternweber',sub:'Lunari · Magier (Raum) Stufe 3 · Turm der Strömung · 17 J.',c:C.strom,tp:'17',rk:12,rank:'★2 · 0/5',gold:'2 GM 1 SM',
   attrs:[['INT',3],['GES',2],['WEI',1],['KON',1],['STR',0],['CHA',0]],
   atk:'Magisches Geschoss 3× 1W4+1 · Schockgriff 1W8 · Speer der Rückkehr 1W6+1',
   skills:['Raumfalte 12 m','Gefaltetes Tuch','Gemeinsame Falte','Gefaltetes Geschoss','Wunden heilen (neu)','Schild','Federfall','Donnerwelle','Mondlied der Klarheit'],
-  items:'Silberner Speer der Rückkehr, Mondamulett, Lioras Liederbuch, Klangkristall (Herzschlag), Silberstaub',
-  threads:['Giftprüfung morgen früh: Gift trinken, selbst heilen','Letzte Fessellied-Stunde bei Nayra zum Sonnenuntergang','Mutter Liora an der ersten Kette','Geht bei Neumond mit Sylwen & Aurelian zur Tür']},
- {name:'Marc Eggerhard',sub:'Hochelf · Hexenmeister · Turm der Glut · 80 J. (sieht aus wie 18)',c:C.glut,tp:'15',rk:13,rank:'★2 · 0/5',gold:'21 GM',
+  items:'Silberner Speer der Rückkehr, Mondamulett, Lioras Liederbuch, 2× Kiemenkraut, alle Zutaten für Sternentau (Mondkresse!)',
+  threads:['Hat die Tür gesehen: Liora an Kette 1, Caelan an Kette 3. Der Weg nach unten ist einen Mond lang zu','Aurelian: „Zeig es niemandem.“','Mit Marc Eidbrecher vom Seegrund holen','Sternentau brauen (Kessel und Zeit fehlen)','Halvard-Training jeden Abend im Observatorium']},
+ {name:'Marc Eggerhard',sub:'Hochelf · Hexenmeister Stufe 3 · Turm der Glut · 80 J. (sieht aus wie 18)',c:C.glut,tp:'21',rk:13,rank:'★2 · 1/5',gold:'21 GM',
   attrs:[['CHA',3],['GES',2],['KON',1],['INT',1],['WEI',0],['STR',0]],
   atk:'Schauriger Strahl 1W10+3 (36 m) · Hexenpfeil 1W12',
   skills:['Hexenfluch +1W6','Höllische Rüge 2W10','Qualvoller Strahl','Maske der vielen Gesichter','Kleine Illusion'],
-  items:'Schwarzer Stab mit rotem Stein, Siegelring der Eggerhards, Ring der Wärme, Notfallstein, neues Flüsterblatt',
-  threads:['Die Stimme im Kopf ist Aldric Eggerhard','Eggerhard-Blut öffnet Aldrics Kette, Varnhold will Marc lebend','Bleibt bis Neumond im Arbeitszimmer der Rektorin','Sigma-Turnier: Duo mit Maxi + Sonderkampf gegen Varrok (★5)']},
+  items:'Rabe Mortis, schwarzer Stab mit rotem Stein, Siegelring der Eggerhards, Ring der Wärme, Notfallstein, Flüsterblatt',
+  threads:['Auftrag von Ithriel: Eidbrecher mit Maxi vom Seegrund holen','Eidbrecher trägt einen Teil von Aldric. Jedes Wort von Aldric an Ithriel melden','Brann (★3) droht: „Morgen bist du dran.“','Sigma-Turnier: Duo mit Maxi + Sonderkampf gegen Varrok (★5)']},
  {name:'Oliwier',sub:'Drachenblütiger (Messing) · Klingenmagier · Turm der Glut · jetzt NSC',c:C.npc,tp:'20',rk:17,rank:'NSC',gold:'12 GM',
   attrs:[['STR',3],['KON',2],['GES',0]],
   atk:'Langschwert 1W8+3 · Flammenklinge · Feuerodem 2W6',
@@ -815,34 +832,35 @@ const tl=[
  {t:'Session 4 · Namen am Ufer',w:'03.12.',l:['Ithriels Ankündigung und Rangbelohnungen','Kael wird Marcs Verbündeter. Die erste Seite zeigt: Aldric opferte sich für Ithriel','Das Sigma-Turnier wird genehmigt','Namensverlesung am Ufer, die Entführung von Marc wird abgewehrt','Verhör: Varnholds Männer sind unterwegs nach Bergenlowe']},
  {t:'Mini-Session',w:'04.12.',l:['Kurze Zwischensession der Gang']},
  {t:'Session 5 · Big Baba Bubu Fight',w:'05./06.12. · Louis ist neu dabei',l:['Mensa-Prügelei, Strafe von Ondine: Küchendienst für Louis und Timo (3 Tage), die Clique 1 Woche','Halvard gibt Maxi Lioras Liederbuch','In der Grube: Aurelian (★7) besiegt Varrok (★5), Louis besiegt Dorn, Marc verliert gegen Kestra (★3)','Maxi & Timo gewinnen zwei Duo-Kämpfe und steigen auf ★2','Am Nordufer: der gefesselte Messingdrache Solvarys, Louis reißt mit einer 20 einen Haken heraus','Nayra wird gefunden, 17 Jahre in Corvins Kiste. Timo zerreißt den Faden zu Corvin','Marcs Blut kommt ins Silberfläschchen, Aurelian und Maxi schließen sich Sylwens Expedition an']},
- {t:'Als Nächstes · Neumond-Tag',w:'Hier geht es weiter',now:1,l:['Morgens: Maxis Giftprüfung, Louis bei Orvin','Mittags: Varnholds Reiter erreichen Bergenlowe','Nachts: Ruine, Tür und Uferwache']}
+ {t:'Session 6 · Die Neumond-Nacht',w:'06./07.12. · Louis fehlt',l:['Maxi bricht Orvins Giftprüfung ab. Marcs Blut im Silberfläschchen wird mit Lioras Wiegenlied eingeschläfert: Es riecht echt, öffnet aber nichts','Thorne aus der Glut ist der Verräter. Seine Schüler brennen Ithriels Arbeitszimmer nieder, Marc schlägt Dario K.O., Kael rettet Marc aus dem Feuer','Marc nimmt Aldrics Schwert Eidbrecher, Thorne reißt es ihm weg. Timo kentert Thornes Boot, Eidbrecher sinkt auf den Seegrund','Timo bringt Corvin das schlafende Blut und bekommt die Urkunde über Bergenlowe. Timo fällt Thorne mit kritischer Kalter Hand, an der Ruine trinkt Corvin ihn aus','Ithriel nimmt Lord Varnhold gefangen, Corvin entkommt','Im Labyrinth berührt Maxi das Herz und sieht die Tür: Liora an Kette 1, Caelan an Kette 3. Er lässt los, der Weg nach unten ist einen Mond lang zu','Stufe 3 für Marc, Maxi und Timo. Am Tag danach besiegt Marc Kestra, Halvard gesteht, was in Sichelhain geschah, Maxi gelingt der Raumriss mit einer 20']},
+ {t:'Als Nächstes',w:'Hier geht es weiter',now:1,l:['Eidbrecher vom Seegrund holen (Marc & Maxi), aber eine Glut-Schülerin mit Brandnarbe taucht schon danach','Lady Varnholds Antwort: Varnhold gegen Bergenlowe tauschen','Brann (★3) will Marc herausfordern','Sternentau brauen, Halvards Lektion 2, Aurelian das Buch zurückgeben','Corvin ist noch frei']}
 ];
 document.getElementById('timeline').innerHTML=tl.map(e=>`<div class="ev${e.now?' now':''}"><h3>${esc(e.t)}</h3><div class="when">${esc(e.w)}</div><ul>${e.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 const places=[
- {t:'Ruine am Nordufer',c:C.glut,s:'Lord Varnhold mit 20 Mann, Floß mit Ketten am Drachen',l:['Ithriel, Brenna, Halvard und alle Magister','Oliwier mit der Glutzunge','Corvin erwartet Timo mit dem Blut']},
- {t:'Labyrinth · Die Tür',c:C.strom,s:'Treffpunkt eine Stunde nach Sonnenuntergang',l:['Maxi','Sylwen','Aurelian Dusk','Liora an der 1. Kette, Caelan an der 3.']},
- {t:'Uferwache',c:C.wurzel,s:'Wacht über die Insel',l:['Fennick','Fenrel und andere']},
- {t:'Arbeitszimmer der Rektorin',c:C.schleier,s:'Bannzauber, tagsüber Brenna als Leibwache',l:['Marc soll hier bleiben']},
- {t:'Dorf Bergenlowe',c:C.npc,s:'Timos Heimat',l:['12+ Reiter Varnholds kommen mittags an']}
+ {t:'Ruine am Nordufer',c:C.glut,s:'Ithriel, Brenna, Halvard, Oliwier und die Magister',l:['Lord Varnhold gefangen, jetzt im Kerker unter dem Strömungsturm','Corvin trinkt Thorne aus und entkommt','Timo hat Corvin das schlafende Blut gebracht']},
+ {t:'Labyrinth · Die Tür',c:C.strom,s:'Maxi, Sylwen und Aurelian',l:['Maxi berührt das Herz, die Verlorenen werden zerquetscht','Sieben Ketten, fünf Schellen leer, hinter der Tür drückt etwas','Weg nach unten einen Mond lang zu','Sylwen mit gebrochenem Bein, Aurelian erschöpft']},
+ {t:'Arbeitszimmer der Rektorin',c:C.schleier,s:'Marc',l:['Von Thornes Glut-Schülern aufgebrannt, jetzt Asche','Marc schlägt Dario K.O., Kael rettet ihn','Eidbrecher von der Wand genommen']},
+ {t:'Auf dem See',c:C.wurzel,s:'Timo gegen Thorne',l:['Boot gekentert, Thorne auf 0 TP','Eidbrecher liegt auf dem Seegrund','Fennick und Pim gerettet']},
+ {t:'Dorf Bergenlowe',c:C.npc,s:'Timos Heimat, jetzt sein Grund',l:['7 Reiter unter Hauptmann Gerrit Kalk','Befehl von Lady Varnhold: das Dorf als Pfand halten','Timos Familie lebt']}
 ];
 document.getElementById('places').innerHTML=places.map(p=>`<div class="place" style="--c:${p.c}"><h3>${esc(p.t)}</h3><div class="t">${esc(p.s)}</div><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
-const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Kestra','Zwei Kurzschwerter, sehr schnell',3],['Timo','Die Gang',2,1],['Louis','Die Gang',2,1],['Maxi','Die Gang',2,1],['Marc','Die Gang',2,1]];
+const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Kestra','Zwei Kurzschwerter, von Marc in der Revanche besiegt',3],['Brann','Thorne-Anhänger, will Marc herausfordern',3],['Timo','Die Gang',2,1],['Louis','Die Gang',2,1],['Maxi','Die Gang',2,1],['Marc','Die Gang',2,1]];
 document.getElementById('ranks').innerHTML=ranks.map(([n,d,s,us])=>`<div class="rk"><div><div class="nm">${esc(n)}</div><div class="ds">${esc(d)}</div></div><div class="b"><i class="${us?'us':''}" style="width:${s/7*100}%"></i></div><div class="st">${'★'+s}</div></div>`).join('');
 
 // Alle Charaktere: [Name, Gruppe, Volk/Rolle, Turm, Rang, Verhältnis, Status, Beschreibung, erste Session]
 const REL={Gang:C.gold,Verbündet:C.wurzel,Feind:'#ff7a7a',Neutral:C.npc,Unklar:C.schleier,Tot:'#6b7895'};
 const CHARS=[
- ['Marc Eggerhard','Die Gang','Hochelf, Hexenmeister · 80 Jahre','Glut','★2','Gang','Neumond-Nacht: im brennenden Arbeitszimmer, 4 TP, erschöpft','Nachfahre von Aldric Eggerhard, hört dessen Stimme. Varnhold will ihn lebend, weil sein Blut Aldrics Kette öffnet.',1],
- ['Maxi Sternweber','Die Gang','Lunari, Magier (Raum) · 17','Strömung','★2','Gang','Neumond-Nacht: im Labyrinth mit Sylwen & Aurelian, 3 TP','Adoptivsohn von Halvard, Sohn der Mondsängerin Liora. Aurelians „Frosch“.',1],
- ['Timo Joel Bergenlowe','Die Gang','Tiefling, Magier (Schatten) · 17','Schleier','★2','Gang','Neumond-Nacht: hat Corvin das Fläschchen gezeigt, soll zur Nordbucht','Dorfkind aus Bergenlowe, will reich werden. Leitet mit Lomm das Sigma-Turnier.',1],
- ['Louis','Die Gang','Drachenblütiger (grün), Druide · 18','Wurzel','★2','Gang','Trägt das Infiniti-Mal','Aus der Fn-Zone, sucht ein Heilmittel für seinen Bruder Tobias. Hat einen Haken aus Solvarys’ Kette gerissen.',5],
+ ['Marc Eggerhard','Die Gang','Hochelf, Hexenmeister · 80 Jahre','Glut','★2','Gang','Stufe 3, Rabe Mortis. Hat Kestra besiegt','Nachfahre von Aldric Eggerhard, hört dessen Stimme. Varnhold will ihn lebend, weil sein Blut Aldrics Kette öffnet.',1],
+ ['Maxi Sternweber','Die Gang','Lunari, Magier (Raum) · 17','Strömung','★2','Gang','Stufe 3. Hat die Tür gesehen','Adoptivsohn von Halvard, Sohn der Mondsängerin Liora. Aurelians „Frosch“.',1],
+ ['Timo Joel Bergenlowe','Die Gang','Tiefling, Magier (Schatten) · 17','Schleier','★2','Gang','Stufe 3, Grundherr von Bergenlowe','Dorfkind aus Bergenlowe, will reich werden. Leitet mit Lomm das Sigma-Turnier.',1],
+ ['Louis','Die Gang','Drachenblütiger (grün), Druide · 18','Wurzel','★2','Gang','Trägt das Infiniti-Mal, in Session 6 nicht dabei','Aus der Fn-Zone, sucht ein Heilmittel für seinen Bruder Tobias. Hat einen Haken aus Solvarys’ Kette gerissen.',5],
  ['Oliwier','Die Gang','Drachenblütiger (Messing), Klingenmagier · 19','Glut','–','Gang','Seit Session 5 NSC, trägt die Glutzunge','Brennas Schüler, die Glutzunge hat bei ihm geleuchtet. „Die Wacht steht.“',2],
  ['Ithriel Mondwacht','Lehrer & Akademie','Hochelfe, Rektorin · über 1200 Jahre','','','Verbündet','Neumond-Nacht: an der Ruine','Eine der Sieben aus dem Krieg der Stille, Aldrics Freundin. Vertraut der Gang.',1],
- ['Halvard Sternweber','Lehrer & Akademie','Magister der Raummagie','Strömung','','Verbündet','','Maxis Adoptivvater. Hat Maxi die Rufrune, Versetzen und die Nebelschritt-Schriftrolle beigebracht.',1],
+ ['Halvard Sternweber','Lehrer & Akademie','Magister der Raummagie','Strömung','','Verbündet','','Maxis Adoptivvater. Hat gestanden, dass er vor 17 Jahren bei den Jägern in Sichelhain war und Maxi als Baby gerettet hat. Trainiert Maxi jetzt abends: „Brechen statt Falten“.',1],
  ['Brenna Eisenarm','Lehrer & Akademie','Halborkin, Kampflehrerin','Glut','','Verbündet','','Schiedsrichterin der Grube, Eisenarm aus dem Labyrinth. Trainiert Oliwier und Maxi, droht Timo, falls er verrät.',2],
- ['Fennick','Lehrer & Akademie','Blinde Gnomin, Illusionsmagierin','Schleier','','Verbündet','Leitet jetzt den Schleier','Hielt Corvin schon 20 Jahre für einen Dämon. Timo war ihr Spion. Ihre Krähe heißt Asche.',2],
+ ['Fennick','Lehrer & Akademie','Blinde Gnomin, Illusionsmagierin','Schleier','','Verbündet','Leitet den Schleier, in der Neumond-Nacht von Timo gerettet','Hielt Corvin schon 20 Jahre für einen Dämon. Timo war ihr Spion. Ihre Krähe heißt Asche.',2],
  ['Ondine','Lehrer & Akademie','Heilerin, Krankenstation','Strömung','','Verbündet','','Hat Maxi Wunden heilen beigebracht und Louis’ Schulter geflickt. Verteilte den Küchendienst nach der Mensa-Prügelei.',2],
  ['Orvin Nachtschatt','Lehrer & Akademie','Giftmeister, schwarze Finger','Wurzel','','Neutral','Verweigert Maxi das Trankrezept','Lehrt Maxi den Giftspritzer (4/5, Prüfung abgebrochen). Forscht mit Louis am Infiniti-Kristall.',4],
  ['Pelk','Lehrer & Akademie','Gnom, Magister','','','Verbündet','','Besitzer der unsichtbaren Katze Nebel, die nur Maxi anfassen darf.',2],
@@ -851,12 +869,12 @@ const CHARS=[
  ['Hilde Ambossfaust','Lehrer & Akademie','Zwergin, Schmiedemeisterin','Glut','','Verbündet','','Hat Maxis Speer geschärft und ihm die Silberspitze verpasst.',2],
  ['Bragi Eisenfaust','Lehrer & Akademie','Zwerg, Hausmeister','','','Verbündet','','Kennt jeden Geheimgang. Schenkte Maxi den Speer und warnte vor dem Keller unter dem Schleierturm.',1],
  ['Ruta','Lehrer & Akademie','Köchin','','','Neutral','','Backt die besten Honigkuchen der Insel und zapft Louis das Bier, aber höchstens drei.',5],
- ['Aurelian Dusk','Schüler','Raummagier · 22','Strömung','★7','Verbündet','Neumond-Nacht: im Labyrinth, am Ende seiner Kräfte','Platz 1 der Rangliste. Gibt Maxi Aufgaben und Lektionen, Kommentator beim Sigma-Turnier, besiegte Varrok.',2],
- ['Sylwen Vael','Schüler','Hochelfe, beste Bewerberin','Strömung','','Verbündet','Neumond-Nacht: Bein gebrochen','Sucht ihren Bruder Caelan. Führt die Expedition zur Tür.',1],
+ ['Aurelian Dusk','Schüler','Raummagier · 22','Strömung','★7','Verbündet','In der Krankenstation, erschöpft','Platz 1 der Rangliste. Gibt Maxi Aufgaben und Lektionen, Kommentator beim Sigma-Turnier, besiegte Varrok.',2],
+ ['Sylwen Vael','Schüler','Hochelfe, beste Bewerberin','Strömung','','Verbündet','Bein gebrochen','Sucht ihren Bruder Caelan. Führt die Expedition zur Tür.',1],
  ['Varrok Glutschuppe','Schüler','Drachenblütiger (rot), „Der Drache“','Glut','★5','Unklar','','Verlor gegen Aurelian. Für das Sigma-Turnier angemeldet, Sonderkampf gegen Maxi & Marc.',4],
  ['Seris','Schüler','Lunari, Händlerin','Schleier','★5','Neutral','','Kauft Fundstücke ohne Fragen, verkauft Klangkristalle, Silberstaub und Dämonenglöckchen.',1],
- ['Kestra','Schüler','Zwei Kurzschwerter, sehr schnell','','★3','Neutral','','Hat Marc in der Grube besiegt. „Komm wieder, wenn du ★3 bist.“',5],
- ['Kael Varnhold','Schüler','Mensch, Adelssohn · 17','Glut','★3','Unklar','Sein Name wurde aus Corvins Buch gestrichen','Einst Anführer der Mobbing-Clique, jetzt Marcs Verbündeter, aber kein Freund. Meldete sich als „Der Pfand“ zum Turnier.',1],
+ ['Kestra','Schüler','Zwei Kurzschwerter, sehr schnell','','★3','Neutral','Für das Sigma-Turnier angemeldet','Hat Marc in Session 5 besiegt, die Revanche in Session 6 aber verloren.',5],
+ ['Kael Varnhold','Schüler','Mensch, Adelssohn · 17','Glut','★3','Verbündet','Hat Marc aus dem brennenden Zimmer gerettet','Einst Anführer der Mobbing-Clique, jetzt Marcs Verbündeter, aber kein Freund. Meldete sich als „Der Pfand“ zum Turnier.',1],
  ['Mirelle Tauwind','Schüler','Halbelfe, schüchterne Heilerin','Strömung','★1','Verbündet','Name gestrichen, frei','Sieht in Träumen Dinge aus der Tiefe. Maxi hat ihr den Schutz der Gang versprochen.',1],
  ['Hrodna','Schüler','Zwergin mit Bart, lauteste Stimme der Insel','Glut','','Verbündet','','Kommentatorin beim Sigma-Turnier. „GANG! GANG! GANG!“',1],
  ['Ulvar','Schüler','Halbork, Frostmagier','Wurzel','','Verbündet','','Hrodnas Partner. Trug den toten Tomas aus dem Labyrinth.',1],
@@ -864,7 +882,7 @@ const CHARS=[
  ['Pell Grauweiler','Schüler','Mensch, Dienstbote · 15','','','Verbündet','','Von Timo aus dem See gezogen. Organisiert Catering und Banner fürs Turnier.',1],
  ['Lomm','Schüler','Halbling, Wettbüro','','','Verbündet','','Timos Partner. Führt das Wettbüro und das Sigma-Turnier.',2],
  ['Kip','Schüler','Erstklässler','Wurzel','','Verbündet','','Brennt die Turnier-Poster, will Nachhilfe von Maxi.',4],
- ['Fenrel','Schüler','Elf, Dornenpeitsche','Wurzel','★2','Verbündet','Bei Fennicks Uferwache','Maxis Rivale und inzwischen Freund. Maxi hat einmal gegen ihn verloren und zweimal gewonnen, einmal davon im Duo.',2],
+ ['Fenrel','Schüler','Elf, Dornenpeitsche','Wurzel','★2','Verbündet','In der Neumond-Nacht verletzt','Maxis Rivale und inzwischen Freund. Maxi hat einmal gegen ihn verloren und zweimal gewonnen, einmal davon im Duo.',2],
  ['Mossa','Schüler','Pilzmagierin','Wurzel','★2','Neutral','','Gegen Marc und im Duo gegen Maxi & Timo verloren. Ihr Beutel war von ihrer Oma.',2],
  ['Jaro','Schüler','Blitzfaust, redet ununterbrochen','','★2','Neutral','','Im Duo gegen Maxi & Timo verloren. „Ich hasse Raummagie.“',2],
  ['Brisa','Schüler','Feuermagierin, Zwilling','Glut','★2','Neutral','','Verlor gegen Oliwier, Marc & Timo und Maxi & Timo. Mittlerweile freundlich.',2],
@@ -875,19 +893,24 @@ const CHARS=[
  ['Oskar Ruhm','Schüler','Mensch, ehemals Corvins Assistent','','','Verbündet','Befreit','Von Timo aus einer Kiste im Keller befreit.',2],
  ['Saphine Vey','Schüler','Verschwundene Schülerin','','','Neutral','Befreit','Kehrte in der Nacht der gestrichenen Namen zurück.',4],
  ['Rena Holm','Schüler','Mensch','','','Neutral','Durchgefallen, nach Hause','Brachte den toten Tomas heim.',1],
- ['Dario','Schüler','Glut-Schüler','Glut','','Unklar','Neumond-Nacht: von Marc ausgeknockt','War im brennenden Arbeitszimmer der Rektorin.',6],
+ ['Dario','Schüler','Glut-Schüler','Glut','','Feind','Von Marc ausgeknockt','Einer von Thornes Schülern, die Ithriels Arbeitszimmer aufgebrannt haben.',6],
+ ['Schülerin mit der Brandnarbe','Schüler','Glut-Schülerin','Glut','','Feind','Taucht am Nordufer nach Eidbrecher','Thornes zweite Schülerin. Zerrte Dario aus dem Feuer.',6],
+ ['Pim','Schüler','Mensch · 15','Glut','','Verbündet','Bei Brenna','Thorne versprach ihm einen Stern und Corvins Gold. Von Timo gerettet.',6],
  ['Dorn','Feinde','Kraftmagier, Steinhaut','Glut','★2','Feind','','Brach Pell die Finger. Besiegt von Maxi & Timo und Louis, Unentschieden gegen Marc.',1],
- ['Brann','Feinde','Feuermagier, Zwilling','Glut','★2','Feind','','Von Kael bezahlt. Zweimal gegen Marc verloren.',2],
+ ['Brann','Feinde','Feuermagier, Zwilling','Glut','★3','Feind','Will Marc herausfordern','Thorne-Anhänger, gibt Marc die Schuld an Thornes Tod. Zweimal gegen Marc verloren.',2],
+ ['Thorne','Feinde','Einäugiger Magister','Glut','','Tot','Von Corvin ausgetrunken','Der Verräter in der Glut. Wollte Marc lebend zum Ufer bringen und floh mit Eidbrecher.',6],
+ ['Lady Varnhold','Feinde','Kaels Mutter','','','Feind','Ihre Antwort steht aus','Hat befohlen, Bergenlowe als Pfand zu halten.',6],
+ ['Gerrit Kalk','Feinde','Hauptmann der Varnhold-Reiter','','','Feind','In Bergenlowe','Hält mit 7 Reitern Timos Dorf.',6],
  ['Garrow','Feinde','Halbelf, Feuerpeitsche','Glut','★2','Feind','','Nannte Marc einen Feigling und lag danach im Höllenfeuer.',2],
- ['Corvin Aschental','Feinde','Dämon, ehemals Magister','Schleier','','Feind','Geflohen zur Tür','Sammelte Namen in einem Buch. Will Marcs warmes Blut.',1],
- ['Lord Varnhold','Feinde','Kaels Vater, Adelshaus','','','Feind','An der Ruine mit 20 Mann','Gab Timo eine Urkunde über Bergenlowe, die nur gilt, solange Corvin es will.',4],
- ['Liora','Verschwunden & Tote','Lunari, Mondsängerin','','','Verbündet','An die 1. Kette gebunden','Maxis Mutter. Ihr Liederbuch und ihr Amulett sind bei Maxi.',2],
+ ['Corvin Aschental','Feinde','Dämon, ehemals Magister','Schleier','','Feind','Nach der Neumond-Nacht entkommen','Sammelte Namen in einem Buch. Trank Thorne aus. Will Marcs warmes Blut, das kalte war ihm zu wenig.',1],
+ ['Lord Varnhold','Feinde','Kaels Vater, Adelshaus','','','Feind','Gefangen im Kerker unter dem Strömungsturm','Gab Timo unter Corvins Zwang die Urkunde über Bergenlowe. Bot Timo eine neue Urkunde, wenn er ihn befreit.',4],
+ ['Liora','Verschwunden & Tote','Lunari, Mondsängerin','','','Verbündet','An die 1. Kette gebunden, atmet','Maxis Mutter. Ließ sich freiwillig binden, bevor die Jäger nach Sichelhain kamen. Im Halbschlaf zu Maxi: „Du hast losgelassen. Das war richtig.“',2],
  ['Caelan Vael','Verschwunden & Tote','Hochelf','','★4','Neutral','An die 3. Kette gebunden','Sylwens Bruder, vor 7 Jahren verschwunden.',2],
- ['Nayra','Verschwunden & Tote','Alte Lunari-Mondsängerin','','','Verbündet','Schläft zwei Tage','Lioras Lehrerin, 17 Jahre in Corvins Kiste. Bringt Maxi das Fessellied bei.',5],
+ ['Nayra','Verschwunden & Tote','Alte Lunari-Mondsängerin','','','Verbündet','Schläft zwei Tage nach dem Wiegenlied','Lioras Lehrerin, 17 Jahre in Corvins Kiste. Bringt Maxi das Fessellied bei.',5],
  ['Elin Haverbrook','Verschwunden & Tote','Bewerberin aus Mühlheim','','★1','Tot','Von Timo erlöst','Von Varnhold-Schülern in eine Grube gestoßen und zum Monster gemacht.',1],
  ['Tomas Brink','Verschwunden & Tote','Mensch · 16','','','Tot','','Von Kaels Clique im Labyrinth getötet.',1],
  ['Joran Feld','Verschwunden & Tote','Schüler','','','Tot','','Vor vier Jahren verschwunden, bei der Namensverlesung als tot verlesen.',2],
- ['Aldric Eggerhard','Mächte & Außenwelt','Einer der Sieben, „der Verräter“','','','Unklar','Stimme in Marcs Kopf','Öffnete die Tür, opferte sich aber für Ithriel. Verspricht Marc den Raben Mortis.',1],
+ ['Aldric Eggerhard','Mächte & Außenwelt','Einer der Sieben, „der Verräter“','','','Unklar','Stimme in Marcs Kopf, ein Teil steckt in Eidbrecher','Öffnete die Tür, opferte sich aber für Ithriel. Schickte Marc den Raben Mortis.',1],
  ['Solvarys','Mächte & Außenwelt','Messingdrache','','','Verbündet','In Ketten auf dem Seegrund','Kämpfte mit den Sieben. „Noch sechs Ketten.“',5],
  ['Kharas Messingherz','Mächte & Außenwelt','Drachenblütiger, einer der Sieben','','','Tot','','Erster Träger der Glutzunge.',2],
  ['Der Namenlose','Mächte & Außenwelt','Versiegelter Anführer der Dämonen','','','Feind','Von sieben Ketten gehalten','Spricht mit den Stimmen der Menschen, die man vermisst.',1],
@@ -906,6 +929,10 @@ const GROUPS=['Alle','Die Gang','Lehrer & Akademie','Schüler','Feinde','Verschw
 }
 
 const moments=[
+ {b:'Eidbrecher',c:C.glut,t:'Aldrics Schwert hing 200 Jahre an Ithriels Wand. Marc nimmt es, Aldric flüstert: „…Meins.“ Jetzt liegt es auf dem Seegrund.'},
+ {b:'0 TP',c:C.schleier,t:'Timo kentert Thornes Boot und fällt den Verräter mit einer kritischen Kalten Hand.'},
+ {b:'20',c:C.strom,t:'Einen Tag nach der natürlichen 1 gelingt Maxis Raumriss mit einer 20: ein rundes Loch in der Terrassenmauer.'},
+ {b:'23',c:C.glut,t:'Marcs Revanche gegen Kestra: Höllische Rüge und Hexenpfeil für 23 Schaden. Kael klatscht.'},
  {b:'20',c:C.wurzel,t:'Louis reißt mit einer natürlichen 20 einen Haken aus der Kette von Solvarys. „Noch sechs Ketten.“'},
  {b:'1',c:C.glut,t:'Maxis Raumriss-Übung endet mit einer natürlichen 1.'},
  {b:'„Gang?“',c:C.strom,t:'Maxi verspricht Mirelle Schutz durch „seine Gang“. Timo starrt ihn an, Pell prustet los.'},
@@ -913,7 +940,7 @@ const moments=[
  {b:'3 Tage',c:C.schleier,t:'Mensa-Prügelei. Küchendienst für Louis und Timo, eine Woche für die Clique.'},
  {b:'Frosch',c:C.strom,t:'Aurelian nennt Maxi so, weil er springt statt faltet.'},
  {b:'3 Tropfen',c:C.schleier,t:'Marcs Blut im Silberfläschchen. Nur Timo kann es öffnen, und Corvin riecht es, sobald er es tut.'},
- {b:'~19,5 GM',c:C.gold,t:'Turnierkasse des Sigma-Turniers. 14+ Anmeldungen, Varrok tritt als „Der Drache“ an.'}
+ {b:'12 GM',c:C.gold,t:'Turnierkasse des Sigma-Turniers. Neu angemeldet: Brann, Kestra und noch drei.'}
 ];
 document.getElementById('moments').innerHTML=moments.map(m=>`<div class="mo" style="--c:${m.c}"><div class="big">${esc(m.b)}</div><p>${esc(m.t)}</p></div>`).join('');
 
