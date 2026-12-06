@@ -249,6 +249,13 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 .card h4{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:500;text-transform:none}
 .card ul{margin:0;padding-left:18px}.card li{margin:2px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:14px;background:var(--bg3);border-radius:8px;padding:3px 9px}
+.chips button.sp{font:inherit;font-size:14px;background:var(--bg3);border:1px solid transparent;color:var(--ink);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.chips button.sp:hover,.chips button.sp:focus-visible{border-color:var(--c);outline:none}
+.chips button.sp[aria-expanded=true]{background:var(--c);color:#0c111c;font-weight:700}
+.chips button.sp.learn{border:1px dashed var(--line)}
+.sgrp{margin-bottom:8px}.sart{font-size:12px;color:var(--mute);margin-bottom:4px}
+.hint{font-weight:400;color:var(--mute)}
+.sdesc{background:var(--bg3);border-left:3px solid var(--c);border-radius:8px;padding:10px 14px;margin-top:6px}.sdesc p{margin:6px 0 0}
 .npcnote{color:var(--mute);font-size:14px}
 </style>
 <section class="band" id="gang"><div class="wrap">
@@ -669,6 +676,82 @@ document.querySelector('#tBets tbody').innerHTML=bets.map(([s,p,w,g])=>`<tr><td>
  document.querySelector('#tFoes tbody').innerHTML=Object.entries(foes).sort((a,b)=>b[1].n-a[1].n).map(([o,x])=>`<tr><td><b>${esc(o)}</b></td><td class="n">${x.n}</td><td>${x.S} S · ${x.N} N · ${x.U} U</td><td>${esc([...x.by].join(', ')||'–')}</td></tr>`).join('');
 }
 
+
+// Zauber & Fähigkeiten: [Name, Art, Erklärung]
+const ZT='Zaubertrick',S1='Stufe-1-Zauber',FA='Fähigkeit',AU='In Ausbildung';
+const SPELLS={
+ 'Timo Joel Bergenlowe':[
+  ['Kalte Hand',ZT,'Eine geisterhafte Totenhand packt das Ziel. 36 m Reichweite, Angriff W20+5, 1W8 nekrotischer Schaden. Bis zu deinem nächsten Zug kann das Ziel nicht geheilt werden. Berühmt für den K.O. mit genau 1 Schaden gegen Brann.'],
+  ['Thaumaturgie',ZT,'Kleine unheimliche Wunder: Stimme dreimal so laut, Flammen flackern, Türen schlagen zu, der Boden bebt leicht. Gut zum Einschüchtern und für Show.'],
+  ['Schattenbote (verloren)',ZT,'Geschenk von Corvin: ein Schattenvogel, der 30 m weit spioniert, 1 Minute lang. Damit sah Timo die drei Tropfen im Tee. Verloren, als Timo den Faden zu Corvin zerrissen hat.'],
+  ['Magisches Geschoss',S1,'Drei leuchtende Pfeile, die immer treffen, je 1W4+1 Schaden. Man kann sie auf ein Ziel oder auf mehrere verteilen. Kostet einen Zauberplatz.'],
+  ['Furcht verursachen',S1,'Konzentration. Das Ziel muss einen Weisheitsrettungswurf schaffen, sonst bekommt es Angst und will weg von dir. Kostet einen Zauberplatz.'],
+  ['Lautloses Bild',S1,'Konzentration. Eine große Illusion, ein Bild ohne Ton, das du bewegen kannst, solange du dich konzentrierst. Wer es genau untersucht, kann es durchschauen.'],
+  ['Strahl der Krankheit',S1,'Ein grüner, stinkender Strahl. Angriff W20+5, 2W8 Giftschaden. Das Ziel muss einen Konstitutionswurf schaffen, sonst ist es vergiftet.'],
+  ['Schattengriff',FA,'2× pro kurzer Rast. Ein Schatten packt ein Ziel. Stärke-Rettungswurf gegen SG 13, sonst ist es eine Runde lang festgehalten. Hat Dorn im Labyrinth und Jaro in der Grube gestoppt.'],
+  ['Schattenhunger',FA,'Besiegst du einen Gegner mit einem Zauber, saugt dein Schatten ein wenig Kraft auf und du bekommst TP zurück.'],
+  ['Schattenschritt',FA,'Von Corvin gelernt, bleibt auch ohne Faden. 1× pro kurzer Rast als Bonusaktion von einem Schatten in einen anderen springen, bis 9 m weit.'],
+  ['Arkane Erholung',FA,'1× pro Tag nach einer kurzen Rast bekommst du einen Zauberplatz zurück.'],
+  ['Dunkelsicht',FA,'Tiefling-Erbe: Du siehst im Dunkeln bis 18 m weit wie im Dämmerlicht.'],
+  ['Feuerresistenz',FA,'Tiefling-Erbe: Feuerschaden wird halbiert. Brisas Feuerbälle tun dir nur halb so weh.']],
+ 'Louis':[
+  ['Dornenpeitsche',ZT,'Eine Dornenranke peitscht aus deiner Hand. 9 m Reichweite, 1W6 Schaden, und das Ziel wird 3 m zu dir herangezogen.'],
+  ['Leitlicht',ZT,'Du berührst einen Verbündeten. Er bekommt +1W4 auf eine Probe seiner Wahl.'],
+  ['Giftspritzer',ZT,'Zirkel des Landes: Eine Giftwolke aus deiner Hand, 3 m weit, 1W12 Giftschaden. Das Ziel macht einen Konstitutionswurf, bei Erfolg passiert nichts.'],
+  ['Wunden heilen',S1,'Du berührst jemanden und heilst 1W8+3 TP. Kostet einen Zauberplatz.'],
+  ['Verstricken',S1,'Konzentration. Ranken schießen in einem Bereich aus dem Boden. Wer drinsteht, macht einen Stärke-Rettungswurf, sonst ist er gefesselt.'],
+  ['Feenfeuer',S1,'Konzentration. Gegner in einem Bereich leuchten auf. Angriffe gegen sie haben Vorteil, und sie können sich nicht unsichtbar verstecken.'],
+  ['Gutbeeren',S1,'Du erschaffst 10 Beeren. Jede heilt 1 TP und macht für einen Tag satt.'],
+  ['Donnerwelle',S1,'Alle direkt neben dir bekommen 2W8 Donnerschaden und fliegen 3 m weg. Mit einem Konstitutionswurf nur halber Schaden und kein Wegstoßen.'],
+  ['Giftodem',FA,'Drachenblütiger (grün), 1× pro Rast. Ein Giftkegel von 4,5 m, 2W6 Giftschaden. Konstitutionswurf für halben Schaden.'],
+  ['Giftresistenz',FA,'Giftschaden wird halbiert.'],
+  ['Tiergestalt',FA,'2× pro kurzer Rast. Verwandlung in ein Tier bis Wolf, Panther oder Wildschwein. Verwandeln kostet eine Aktion, zurückverwandeln eine Bonusaktion. Als Panther hat Louis Dorn besiegt.'],
+  ['Natürliche Erholung',FA,'1× pro Tag nach einer kurzen Rast bekommst du einen Zauberplatz zurück.']],
+ 'Maxi Sternweber':[
+  ['Magierhand',ZT,'Eine unsichtbare Hand bis 9 m entfernt, trägt bis 5 kg, hält 1 Minute. Kann nicht angreifen. Hat Maxis Rucksack über den See getragen und die Bibliothek sortiert.'],
+  ['Schockgriff',ZT,'Berührung, Angriff W20+5, 1W8 Blitzschaden. Das Ziel kann bis zu seinem nächsten Zug keine Reaktion machen.'],
+  ['Kleine Illusion',ZT,'Ein Bild oder ein Geräusch, bis Truhengröße, 1 Minute lang. Damit hat Maxi „Kaels Vater“ rufen lassen.'],
+  ['Versetzen',ZT,'Bei Halvard gelernt. Ein Gegenstand bis 2,5 kg, den du siehst und den niemand festhält, teleportiert bis 9 m in deine Hand. So kam der Ring von Corvins Paravent.'],
+  ['Magisches Geschoss',S1,'Drei Pfeile, die immer treffen, je 1W4+1. Mit Aurelians Gefaltetem Geschoss können sie bis 9 m von dir entfernt starten, zum Beispiel hinter einer Deckung.'],
+  ['Schild',S1,'Reaktion, wenn du getroffen würdest: +5 RK bis zu deinem nächsten Zug. Oft wird der Treffer dadurch noch zum Fehlschlag.'],
+  ['Federfall',S1,'Reaktion, wenn jemand fällt: Bis zu 5 Leute sinken langsam und nehmen keinen Fallschaden. Hat Timo und Pell im Labyrinth gerettet.'],
+  ['Ausdehnung',S1,'Ein Behälter wird innen 10× größer, 8 Stunden lang. Maxi ist damit schon im eigenen Rucksack gereist.'],
+  ['Donnerwelle',S1,'Alle direkt neben dir: 2W8 Donnerschaden und 3 m weggestoßen. Mit einem Konstitutionswurf (SG 13) nur halber Schaden und kein Wegstoßen. Hat Mossa K.O. gesprengt.'],
+  ['Wunden heilen',S1,'Bei Ondine gelernt. Berührung, heilt 1W8+3 TP. Kostet einen Zauberplatz.'],
+  ['Magierrüstung',S1,'Eine unsichtbare Rüstung aus reiner Kraft: Deine RK wird 15, ohne dass du echte Rüstung tragen musst. Hält 8 Stunden, kostet einen Zauberplatz. Die Schriftrolle ist gekauft, muss aber noch 2 Stunden ins Zauberbuch kopiert werden.'],
+  ['Raumfalte',FA,'2× pro kurzer Rast als Bonusaktion bis 12 m teleportieren oder den Platz mit einem Verbündeten tauschen (Aurelians Lektion 1: Gefaltetes Tuch).'],
+  ['Reaktions-Raumfalte',FA,'1× pro langer Rast kann die Raumfalte auch als Reaktion benutzt werden, zum Beispiel um einem Treffer im letzten Moment auszuweichen.'],
+  ['Gemeinsame Falte',FA,'Aurelians Lektion 2: Bei der Raumfalte kannst du eine Person mitnehmen, die du berührst.'],
+  ['Gefaltetes Geschoss',FA,'Aurelians Lektion 3: Dein Magisches Geschoss startet an einem Punkt bis 9 m von dir entfernt statt an deiner Hand.'],
+  ['Raumriss',FA,'Selbst erfunden: Maxi reißt ein Loch in den Raum. Damit fiel Corvins Buch aus dem Schatten. Noch nicht zuverlässig: Bei der Übung mit der Pflanze kam eine natürliche 1, der Riss öffnete sich an der eigenen Hand (4 Schaden).'],
+  ['Mondlied der Klarheit',FA,'Über das Mondamulett, 1× pro langer Rast: Illusionen und Verkleidungen in 9 m werden sichtbar, Dämonen zeigen vielleicht ihre wahre Gestalt.'],
+  ['Arkane Erholung',FA,'1× pro Tag nach einer kurzen Rast bekommst du einen Zauberplatz zurück.'],
+  ['Giftspritzer (4/5)',AU,'Bei Orvin. Eine Giftwolke aus der Handfläche, 3 m weit, 1W12 Giftschaden, Konstitutionswurf. Letzte Stunde ist die Prüfung: nüchtern Gift trinken und sich selbst heilen.'],
+  ['Fessellied (2/3)',AU,'Bei Nayra, aus Lioras Liederbuch. Aktion über das Mondamulett, 1× pro langer Rast. Ein Ziel in 9 m, das dich hört, macht einen Weisheitswurf gegen SG 13, Dämonen mit Nachteil. Sonst ist es gefesselt: keine Bewegung, seine Angriffe mit Nachteil, Angriffe gegen es mit Vorteil. Kein Schaden.'],
+  ['Speertraining (2/10)',AU,'Bei Brenna, jeden Morgen vor Sonnenaufgang, dazu abends 100 Stöße und 50 Würfe auf den Pfosten. Danach triffst du mit dem Speer mit W20+2 statt W20+0.'],
+  ['Nebelschritt (ab Stufe 3)',AU,'Schriftrolle von Halvard. Ein Zauber der 2. Stufe: Bonusaktion, bis 9 m teleportieren. Auf Stufe 3 sofort ins Zauberbuch übertragbar.']],
+ 'Marc Eggerhard':[
+  ['Schauriger Strahl',ZT,'Ein dunkler Strahl, 36 m Reichweite, Angriff W20+5, 1W10+3 Schaden (mit Qualvollem Strahl). Marcs Hauptangriff.'],
+  ['Kleine Illusion',ZT,'Ein Bild oder ein Geräusch, bis Truhengröße, 1 Minute lang.'],
+  ['Hexenfluch',S1,'Bonusaktion, Konzentration. Das Ziel ist verflucht: Jeder deiner Angriffe, der trifft, macht +1W6 Schaden. Gilt nur für Angriffe, nicht für Rettungswurf-Zauber wie die Höllische Rüge.'],
+  ['Höllische Rüge',S1,'Reaktion, wenn dich jemand verletzt: Höllenfeuer bricht unter dem Angreifer aus, 2W10 Feuerschaden. Mit einem Geschicklichkeitswurf nur die Hälfte. Hat Brann (15) und Garrow umgehauen.'],
+  ['Hexenpfeil',S1,'Konzentration. Ein Blitz für 1W12, danach jede Runde automatisch 1W6, solange du dafür deine Aktion benutzt.'],
+  ['Qualvoller Strahl',FA,'Anrufung, immer aktiv: +3 Schaden auf jeden Schaurigen Strahl.'],
+  ['Maske der vielen Gesichter',FA,'Anrufung: Du kannst dein Aussehen jederzeit ändern, 1 Stunde lang, ohne Zauberplatz.'],
+  ['Paktmagie',FA,'Hexenmeister haben nur 2 Zauberplätze, bekommen sie aber nach jeder kurzen Rast zurück.'],
+  ['Mortis (ab Stufe 3)',AU,'Aldric verspricht: Auf Stufe 3 bekommt Marc mit dem Paktgeschenk der Kette den Raben Mortis, Aldrics alten Vertrauten.']],
+ 'Oliwier':[
+  ['Flammenklinge',ZT,'Schwerthieb mit brennender Klinge, das Feuer springt auf einen Gegner daneben über. Hat Brisa für 9 getroffen.'],
+  ['Schild',S1,'Reaktion: +5 RK bis zum nächsten Zug.'],
+  ['Brennende Hände',S1,'Ein Feuerfächer vor dir, 3W6 Feuerschaden. Geschicklichkeitswurf für die Hälfte.'],
+  ['Drachenodem',FA,'Messing-Drachenblut, 1× pro Rast: eine Feuerlinie von 1,5 × 9 m, 2W6 Feuerschaden.'],
+  ['Feuerresistenz',FA,'Feuerschaden wird halbiert.'],
+  ['Zweiter Wind',FA,'1× pro Rast als Bonusaktion 1W10+2 TP heilen.'],
+  ['Tatendrang',FA,'1× pro Rast eine zusätzliche Aktion in deinem Zug.'],
+  ['Glutwacht',FA,'Reaktion, 1× pro kurzer Rast: +3 RK gegen einen Nahkampfangriff. Verfehlt er, bekommt der Angreifer 1W6 Feuer.'],
+  ['Klingenmagie (6/10)',AU,'Training bei Brenna: 1× pro Tag +2 auf einen Angriff, wenn du im selben Zug einen Zaubertrick wirkst. Bei 10 Trainingstagen: Abzeichen der Messingwacht.']]
+};
+const ARTEN=[ZT,S1,FA,AU];
 const sheets=[
  {name:'Timo Joel Bergenlowe',sub:'Tiefling · Magier (Schatten) · Turm des Schleiers · 17 J.',c:C.schleier,tp:'12',rk:12,rank:'★2 · 0/5',gold:'68 GM',
   attrs:[['INT',3],['GES',2],['KON',1],['WEI',0],['STR',0],['CHA',0]],
@@ -705,10 +788,11 @@ document.getElementById('cards').innerHTML=sheets.map(s=>`<article class="card" 
 <div class="vitals"><div class="vit"><b>${esc(s.tp)}</b><span>Trefferpunkte</span></div><div class="vit"><b>${s.rk}</b><span>Rüstungsklasse</span></div><div class="vit"><b>${esc(s.rank)}</b><span>Rang</span></div><div class="vit"><b>${esc(s.gold)}</b><span>Gold</span></div></div>
 <div class="attrs">${s.attrs.map(([a,m])=>`<div class="attr"><div class="row"><span>${a}</span><b>${m>=0?'+':''}${m}</b></div><div class="bar"><i style="width:${Math.max(8,(m+1)/4*100)}%"></i></div></div>`).join('')}</div>
 <div><h4>Angriffe</h4>${esc(s.atk)}</div>
-<div><h4>Zauber &amp; Fähigkeiten</h4><div class="chips">${s.skills.map(k=>`<span>${esc(k)}</span>`).join('')}</div></div>
+<div class="spells"><h4>Zauber &amp; Fähigkeiten <span class="hint">· antippen für die Erklärung</span></h4>${ARTEN.map(a=>{const l=(SPELLS[s.name]||[]).filter(x=>x[1]===a);return l.length?`<div class="sgrp"><div class="sart">${a}</div><div class="chips">${l.map(x=>`<button class="sp${a===AU?' learn':''}" data-s="${esc(s.name)}" data-n="${esc(x[0])}" aria-expanded="false">${esc(x[0])}</button>`).join('')}</div></div>`:''}).join('')}<div class="sdesc" hidden></div></div>
 <div><h4>Wichtiges im Gepäck</h4>${esc(s.items)}</div>
 <div><h4>Offene Fäden</h4><ul>${s.threads.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
 </div></article>`).join('');
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('button.sp');if(!b)return;const box=b.closest('.spells'),d=box.querySelector('.sdesc'),open=b.getAttribute('aria-expanded')==='true';box.querySelectorAll('button.sp').forEach(x=>x.setAttribute('aria-expanded','false'));if(open){d.hidden=true;return}const sp=SPELLS[b.dataset.s].find(x=>x[0]===b.dataset.n);b.setAttribute('aria-expanded','true');d.hidden=false;d.innerHTML=`<b>${esc(sp[0])}</b> <span class="tag">${esc(sp[1])}</span><p>${esc(sp[2])}</p>`;});
 
 const tl=[
  {t:'Session 1 · Die Aufnahmeprüfung',w:'Steg der Stimmen, Kristall der Resonanz, Labyrinth',l:['Über den Steg der Stimmen, Pell aus dem See gerettet, erste Begegnung mit Kael Varnhold','Im Labyrinth: Allianzkrone geholt, der Boden bricht ein, Maxi rettet Timo & Pell mit Federfall','Timo erlöst Elin und besiegt den Schlinger. Die Halle mit der schwarzen Tür, hinter der etwas atmet','Tomas tot aufgefunden. Hinterhalt am Ausgang: Kael besiegt, Dorn gestoppt, beide Teams aufgenommen','Corvin gratuliert, riecht nach Lavendel und summt dasselbe Lied wie hinter der Tür. Maxi: „Ich und meine Gang …“']},
