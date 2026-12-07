@@ -46,6 +46,7 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 #lb tbody tr:nth-child(2){animation-delay:.07s}#lb tbody tr:nth-child(3){animation-delay:.14s}#lb tbody tr:nth-child(4){animation-delay:.21s}#lb tbody tr:nth-child(5){animation-delay:.28s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js-anim .reveal{opacity:1;transform:none}#lineChart.pre .draw{stroke-dashoffset:0}#lineChart.pre .dash,#lineChart.pre .dt,#lineChart.pre .lbl{opacity:1}}
 </style>
+<div class="sprog" id="sprog" aria-hidden="true"></div><canvas id="trail" aria-hidden="true"></canvas>
 <nav class="top"><div class="scroll">
 <a class="brand" href="#start">Silberhain</a>
 <a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#karte">Karte</a><a href="#neumond">Neumond-Nacht</a><a href="#akademie">Akademie-Ränge</a><a href="#charaktere">Alle Charaktere</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
@@ -259,6 +260,8 @@ td.first{font-weight:700}
 </style>
 <section class="band" id="wuerfel" style="background:var(--bg2)"><div class="wrap">
 <h2>Würfelprotokoll</h2>
+<div class="roller" id="roller"><button class="rl-die" id="rlBtn" aria-label="W20 würfeln"><svg viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,4 110,32 110,88 60,116 10,88 10,32" class="f0"/><polygon points="60,4 110,32 60,40 10,32" class="f1"/><polygon points="10,32 60,40 34,82 10,88" class="f2"/><polygon points="110,32 60,40 86,82 110,88" class="f2"/><polygon points="60,40 86,82 34,82" class="f3"/><text x="60" y="72" text-anchor="middle" id="rlNum">20</text></svg></button>
+<div class="rl-txt"><b>Selbst würfeln</b><span id="rlMsg">Tipp auf den W20. Wer schafft eine natürliche 20?</span><span class="rl-hist" id="rlHist"></span></div></div>
 <p class="lede">Alle W20-Würfe, die ich in den Sessions gefunden habe. Gezählt wird die Zahl auf dem Würfel; daneben steht das Ergebnis mit Bonus. Würfe des Spielleiters und Schadenswürfel sind nicht dabei.</p>
 <div class="scroll"><table class="dsum stack" id="tDiceSum"><thead><tr><th>Spieler</th><th class="n">Würfe</th><th class="n">Ø Wurf</th><th class="n">Nat-20</th><th class="n">Nat-1</th><th class="n">Geschafft</th><th>Bester Wurf</th></tr></thead><tbody></tbody></table></div>
 <h3 style="margin-top:26px">Welche Zahlen wie oft fielen</h3>
@@ -595,6 +598,52 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 .hbar.ai.in .t i{transform:none}
 tr.ai{transform:translateX(-14px)}tr.ai.in{transform:none}
 .statbox.ai{transform:scale(.9)}.statbox.ai.in{transform:none}
+/* ---- Neue Effekte ---- */
+.sprog{position:fixed;left:0;top:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#ff6a3d,#f2c14e,#5fd08a,#4fb3ff,#b48cff);box-shadow:0 0 10px rgba(242,193,78,.7),0 0 18px rgba(180,140,255,.5);pointer-events:none}
+#trail{position:fixed;inset:0;z-index:90;pointer-events:none}
+section.band h2{position:relative;display:inline-block}
+section.band h2::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:100%;border-radius:3px;background:linear-gradient(90deg,#f2c14e,#b48cff,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.2,1,.3,1) .2s}
+section.band h2.lit::after{transform:none}
+section.band h2.lit{animation:h2glow 1.4s ease .1s}
+@keyframes h2glow{30%{text-shadow:0 0 22px rgba(242,193,78,.75)}}
+#stats tbody tr,#storystats tbody tr,#wuerfel tbody tr,#akademie tbody tr{transition:background .2s,box-shadow .2s}
+#stats tbody tr:hover,#storystats tbody tr:hover,#wuerfel tbody tr:hover,#akademie tbody tr:hover{background:rgba(242,193,78,.07);box-shadow:inset 3px 0 0 #f2c14e}
+#stats tbody tr:first-child,#storystats tbody tr:first-child{background:linear-gradient(90deg,rgba(242,193,78,.16),transparent 70%);box-shadow:inset 3px 0 0 #f2c14e;animation:toprow 3s ease-in-out infinite}
+@keyframes toprow{50%{background:linear-gradient(90deg,rgba(242,193,78,.26),transparent 80%)}}
+#stats tbody tr:first-child td:first-child::before,#storystats tbody tr:first-child td:first-child::before{content:"👑";margin-right:6px;display:inline-block;animation:crown 2.4s ease-in-out infinite}
+@keyframes crown{50%{transform:translateY(-3px) rotate(-8deg)}}
+.hbar .t i{position:relative;overflow:hidden;box-shadow:0 0 10px color-mix(in srgb,currentColor 0%,transparent)}
+.hbar .t i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:barshine 3.2s ease-in-out infinite}
+@keyframes barshine{60%,100%{transform:translateX(100%)}}
+.hbar:hover .t i{filter:brightness(1.25) drop-shadow(0 0 6px rgba(255,255,255,.35))}
+#tDice td.n20{color:#f2c14e;font-weight:700;text-shadow:0 0 10px rgba(242,193,78,.8);animation:n20 1.8s ease-in-out infinite}
+@keyframes n20{50%{text-shadow:0 0 18px #f2c14e,0 0 4px #fff}}
+#tDice td.n1{color:#ff5a5a;font-weight:700;animation:n1 2.6s steps(1) infinite}
+@keyframes n1{0%,100%{opacity:1}92%{opacity:.35}95%{opacity:1}97%{opacity:.5}}
+.dist>div{transition:filter .2s,transform .2s}.dist>div:hover{filter:brightness(1.4) drop-shadow(0 0 8px currentColor);transform:scaleY(1.06)}
+.dist>div:last-child{box-shadow:0 0 14px rgba(242,193,78,.6)}
+.award{position:relative;overflow:hidden;transition:transform .2s ease-out,box-shadow .3s}
+.award::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%);transform:translateX(-70%);transition:transform 1s;pointer-events:none}
+.award:hover::after{transform:translateX(70%)}
+.award:hover{box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.award .ti{display:inline-block}.award:hover .ti{animation:crown .8s ease}
+.award .wn{background:linear-gradient(100deg,var(--ink) 40%,color-mix(in srgb,var(--c) 70%,#fff) 50%,var(--ink) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 4s linear infinite}
+.roller{display:flex;align-items:center;gap:16px;margin:10px 0 16px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(90% 140% at 0% 50%,rgba(242,193,78,.12),transparent 60%),var(--bg3)}
+.rl-die{flex:none;width:78px;height:78px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 0 12px rgba(242,193,78,.45));transition:transform .2s}
+.rl-die:hover{transform:rotate(-12deg) scale(1.08)}.rl-die:focus-visible{outline:2px solid #f2c14e;outline-offset:4px;border-radius:12px}
+.rl-die svg{width:100%;height:100%}
+.rl-die polygon{stroke:#f2c14e;stroke-width:2.5;stroke-linejoin:round}.rl-die .f0{fill:#1d2740}.rl-die .f1{fill:#26334f}.rl-die .f2{fill:#202b45}.rl-die .f3{fill:#2e3d5e}
+.rl-die text{font:700 30px Cinzel,serif;fill:#fff}
+.rl-die.roll{animation:rlroll .9s cubic-bezier(.3,.1,.2,1)}
+@keyframes rlroll{0%{transform:rotate(0) scale(1)}40%{transform:rotate(540deg) scale(.8) translateY(-14px)}100%{transform:rotate(720deg) scale(1)}}
+.rl-die.crit{filter:drop-shadow(0 0 26px #f2c14e)}.rl-die.fail polygon{stroke:#ff5a5a}.rl-die.fail{filter:drop-shadow(0 0 20px #ff3b3b)}
+.rl-txt{display:flex;flex-direction:column;gap:3px;min-width:0}.rl-txt b{font-family:Cinzel,serif;font-size:18px}
+#rlMsg{color:var(--silver)}
+.rl-hist{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.rl-hist i{font-style:normal;font-size:12px;min-width:24px;text-align:center;padding:2px 6px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);animation:sc-pop .35s}
+.rl-hist i.g{border-color:#f2c14e;color:#f2c14e}.rl-hist i.r{border-color:#ff5a5a;color:#ff5a5a}
+.confetti{position:fixed;width:8px;height:12px;z-index:95;pointer-events:none;border-radius:2px;animation:conf 1.6s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.ccard,.char,.cl-item{transition:transform .2s,box-shadow .2s}
 .tl{position:relative;display:grid;gap:18px;padding-left:28px}
 .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .ev{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
@@ -1488,6 +1537,8 @@ function FIGURE(id,inst='s'){
  <path d="M84,116 C96,108 108,106 120,106 C132,106 144,108 156,116 L158,200 L82,200Z" fill="url(#rb-${ID})"/>
  ${[[96,132],[110,150],[140,128],[146,164],[100,176],[132,186],[92,156],[124,170],[150,140],[108,192]].map(([x,y],i)=>`<path class="tw" style="animation-delay:${(i*.3).toFixed(1)}s" d="M${x},${y} l1,4" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/>`).join('')}
  <path d="M101,108 C96,136 96,160 90,182" stroke="#b8552e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M139,108 C144,136 144,160 150,182" stroke="#b8552e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M101,108 C96,136 96,160 90,182 M139,108 C144,136 144,160 150,182" stroke="#d9774a" stroke-width="2" fill="none" opacity=".6"/><rect x="93" y="148" width="10" height="7" rx="1.5" fill="none" stroke="#8a8f9a" stroke-width="2"/><rect x="137" y="148" width="10" height="7" rx="1.5" fill="none" stroke="#8a8f9a" stroke-width="2"/>
+ <path d="M104,106 C108,100 132,100 136,106 L134,116 C128,112 112,112 106,116Z" fill="#5a5f6a"/><path d="M104,106 C108,100 132,100 136,106" stroke="#7a808c" stroke-width="1.5" fill="none"/>
+ <path d="M120,104 L116,118 L120,124 L124,118Z" fill="#33363e"/><path d="M120,112 L120,170" stroke="#2a2d34" stroke-width="2.2"/><path d="M118,116 h4 M118,122 h4 M118,128 h4 M118,134 h4 M118,140 h4 M118,146 h4 M118,152 h4 M118,158 h4 M118,164 h4" stroke="#8a8f9a" stroke-width="1"/><rect x="117.5" y="120" width="5" height="9" rx="1.5" fill="#c8ced8" stroke="#6a707c" stroke-width=".8"/><circle cx="120" cy="171" r="1.6" fill="#8a8f9a"/>
  <path d="M108,112 L120,138 L132,112" stroke="#2a5fd0" stroke-width="2" fill="none"/><ellipse class="amu" cx="120" cy="144" rx="5" ry="7" fill="#4fb3ff" stroke="#1a3a8a" stroke-width="1.5"/><path d="M120,151 l-2.5,8 2.5,4 2.5,-4Z" fill="#1a3a8a"/>
  <rect x="80" y="196" width="80" height="9" rx="2" fill="#1e1e24"/><rect x="113" y="194" width="14" height="13" rx="2" fill="none" stroke="#8a8f9a" stroke-width="2.5"/>
  <g><rect x="144" y="203" width="12" height="6" rx="2" fill="#a04a2a"/><path d="M150,208 c-7,0 -10,6 -10,12 c0,8 4,12 10,12 c6,0 10,-4 10,-12 c0,-6 -3,-12 -10,-12Z" fill="#c0603a"/><path d="M141,222 h18" stroke="#8a8f9a" stroke-width="3"/></g>
@@ -2233,11 +2284,39 @@ sc.addEventListener('keydown',e=>{const g=e.target.closest('.tw-t');if(g&&(e.key
 renderNames();
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){sc.classList.add('up');o.disconnect()}},{threshold:.3}).observe(sc);
 }
+
+// ---------- Neue Effekte: Fortschritt, Funkenspur, Überschriften, W20-Würfler ----------
+{
+const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sp=document.getElementById('sprog');
+const upd=()=>{const m=document.documentElement.scrollHeight-innerHeight;sp.style.width=(m>0?scrollY/m*100:0)+'%'};addEventListener('scroll',upd,{passive:true});upd();
+// Überschriften leuchten auf
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');hio.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('section.band h2').forEach(x=>hio.observe(x));
+// Funkenspur hinter der Maus (nur Desktop)
+const cv=document.getElementById('trail');
+if(!RMq&&matchMedia('(pointer:fine)').matches){
+ const cx=cv.getContext('2d');let pts=[],run=false;const cols=['#f2c14e','#b48cff','#4fb3ff','#ff6a3d','#5fd08a'];
+ const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};size();addEventListener('resize',size);
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;for(let i=0;i<2;i++)pts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2-0.4,l:1,c:cols[(Math.random()*cols.length)|0],r:1+Math.random()*2.2});if(pts.length>120)pts.splice(0,pts.length-120);if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+ function loop(){cx.clearRect(0,0,innerWidth,innerHeight);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.l-=.025;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=8;cx.beginPath();cx.arc(p.x,p.y,p.r*p.l+.3,0,7);cx.fill()});pts=pts.filter(p=>p.l>0);if(pts.length)requestAnimationFrame(loop);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+}
+// W20-Würfler
+const btn=document.getElementById('rlBtn'),num=document.getElementById('rlNum'),msg=document.getElementById('rlMsg'),hist=document.getElementById('rlHist');let rolling=false,streak=[];
+const MSG={20:['NATÜRLICHE 20! Kritischer Treffer!','Die Götter lieben dich. Natürliche 20!','Wie Timo auf dem See: natürliche 20!'],1:['Natürliche 1. Der Speer steckt in der Wand.','Autsch. Natürliche 1.','Der Raum reißt zurück. Natürliche 1.']};
+function confetti(x,y){if(RMq)return;const cs=['#f2c14e','#ff6a3d','#4fb3ff','#b48cff','#5fd08a','#fff'];for(let i=0;i<46;i++){const d=document.createElement('i');d.className='confetti';const a=Math.random()*Math.PI*2,s=120+Math.random()*260;d.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%cs.length]};--dx:${Math.cos(a)*s}px;--dy:${Math.sin(a)*s+160}px;--r:${Math.random()*900-450}deg`;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}}
+btn.onclick=()=>{if(rolling)return;rolling=true;btn.classList.remove('crit','fail','roll');void btn.offsetWidth;btn.classList.add('roll');const fl=setInterval(()=>num.textContent=1+((Math.random()*20)|0),60);
+ setTimeout(()=>{clearInterval(fl);const v=1+((Math.random()*20)|0);num.textContent=v;rolling=false;
+  if(v===20){btn.classList.add('crit');const r=btn.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2);msg.textContent=MSG[20][(Math.random()*3)|0]}
+  else if(v===1){btn.classList.add('fail');msg.textContent=MSG[1][(Math.random()*3)|0]}
+  else msg.textContent=v>=15?`${v}. Stark! Das schafft fast jeden SG.`:v>=10?`${v}. Solide.`:`${v}. Das reicht leider selten.`;
+  streak.unshift(v);streak=streak.slice(0,12);hist.innerHTML=streak.map(x=>`<i class="${x===20?'g':x===1?'r':''}">${x}</i>`).join('')},RMq?0:900)};
+}
 // ---------- Animationen ab Kampfarchiv ----------
 {
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const SECS=['kaempfe','stats','wuerfel','storystats'].map(id=>document.getElementById(id)).filter(Boolean);
- const SEL='.fight,.sess,tbody tr,.award,.statbox,.hbar,.dist>div,#talkList>*,#deedList>*,.netgrid>*,.who-list>*,.dsum>*';
+ const SECS=['kaempfe','stats','wuerfel','storystats','neumond','akademie','charaktere','welt'].map(id=>document.getElementById(id)).filter(Boolean);
+ const SEL='.fight,.sess,tbody tr,.award,.statbox,.hbar,.dist>div,#talkList>*,#deedList>*,.netgrid>*,.who-list>*,.dsum>*,.roller,#cList>*,.places>*,.rank,.tw-scene,.towers>*,#neumond .wrap>div>*';
  let batch=[],tm=null;
  const flush=()=>{batch.sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1).forEach((el,i)=>{el.style.setProperty('--k',Math.min(i,14));el.classList.add('in');
    if(el.tagName==='TR')el.querySelectorAll('td.n').forEach(td=>{const m=td.textContent.match(/^(\d+)$/);if(m&&+m[1]>1){const to=+m[1],t0=performance.now()+Math.min(i,14)*45;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/700));td.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}})});batch=[]};
