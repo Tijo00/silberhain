@@ -550,6 +550,49 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 .tl-details{margin-top:28px}.tl-details summary{cursor:pointer;color:var(--mute)}
 .tl-details[open] summary{margin-bottom:16px}
 @media(max-width:760px){.book.closed{transform:none}.book.closed .bk-l{opacity:1}.bk-lid,.bk-leaf{left:4px;width:calc(100% - 8px);margin-left:0}.bk-leaf{left:8px;width:calc(100% - 16px);top:8px;bottom:8px}.book{grid-template-columns:1fr;padding:8px}.bk-l{border-radius:6px 6px 0 0;box-shadow:inset 0 -14px 20px -12px rgba(80,50,20,.4);min-height:0;max-height:none;padding:12px}.bk-pic{flex:none;aspect-ratio:400/230}.bk-r{border-radius:0 0 6px 6px;min-height:0;max-height:none;box-shadow:none}.bk-text{position:static;padding:18px 18px 22px}.bk-text p{font-size:16px}.bk-turn{left:8px;right:8px;width:auto;top:8px;bottom:8px;border-radius:6px;transform-origin:left center}}
+.tw-h{font-size:24px;margin:30px 0 6px}
+.tw-scene{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#0b1220,#121a2a)}
+.tw-scene svg{display:block;width:100%;height:auto}
+.tw-t{cursor:pointer;outline:none}
+.tw-t .tw-body{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,1.2,.4,1);transition-delay:var(--d)}
+.tw-scene.up .tw-body{transform:scaleY(1)}
+.tw-t .tw-glow{opacity:.35;transition:opacity .4s}
+.tw-t:hover .tw-glow,.tw-t:focus-visible .tw-glow,.tw-t.sel .tw-glow{opacity:1}
+.tw-t.sel .tw-glow{animation:sc-pulse 2s ease-in-out infinite}
+.tw-t:hover .tw-body,.tw-t.sel .tw-body{filter:brightness(1.25) drop-shadow(0 0 12px var(--c))}
+.tw-t:focus-visible text{text-decoration:underline}
+.tw-win{animation:flick 3s ease-in-out infinite}
+.tw-flag{animation:fsway 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+.tw-bea{animation:fglow 2s ease-in-out infinite}
+.tw-badge{opacity:0;transition:opacity .4s 1.2s}.tw-scene.up .tw-badge{opacity:1}
+.tw-names{--c:#ff6a3d;margin-top:14px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:18px;padding:18px 20px;background:radial-gradient(80% 120% at 0% 0%,color-mix(in srgb,var(--c) 14%,transparent),transparent 60%),var(--bg2)}
+.tw-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.tw-head h3{margin:0;font-size:22px}.tw-head span{color:var(--mute);font-size:14px}
+.tw-gang{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tw-gm{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:999px;padding:4px 16px 4px 4px}
+.tw-gm .portrait{width:48px;height:48px;filter:none}
+.tw-gm b{display:block}.tw-gm span{font-size:13px;color:var(--mute)}
+.tw-list{display:flex;flex-wrap:wrap;gap:8px}
+.tw-nm{font:inherit;text-align:left;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;color:var(--ink);transition:border-color .2s,transform .15s}
+.tw-nm:hover{border-color:var(--c);transform:translateY(-2px)}
+.tw-nm b{display:block;font-size:15px}.tw-nm span{font-size:12px;color:var(--mute)}
+.tw-names.go .tw-gm,.tw-names.go .tw-nm{animation:fadeup .45s ease both;animation-delay:calc(var(--i)*35ms)}
+.tw-names.go .tw-head{animation:fadeup .4s ease both}
+/* Animationen ab Kampfarchiv */
+#kaempfe,#stats,#wuerfel,#storystats,#welt{overflow-x:clip}
+.ai{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,1,.4,1);transition-delay:calc(var(--k,0)*45ms)}
+.ai.in{opacity:1;transform:none}
+.fight.ai:nth-of-type(odd){transform:translateX(-30px)}.fight.ai:nth-of-type(even){transform:translateX(30px)}
+.fight.ai.in{transform:none}
+.fight.ai .res{transform:scale(2.2) rotate(-12deg);opacity:0;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s;transition-delay:calc(var(--k,0)*45ms + .35s)}
+.fight.ai.in .res{transform:none;opacity:1}
+.award.ai{transform:perspective(600px) rotateY(-80deg);transform-origin:left center}
+.award.ai.in{transform:none}
+.dist>div.ai{opacity:1;transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.2,1.2,.4,1);transition-delay:calc(var(--k,0)*30ms)}
+.dist>div.ai.in{transform:none}
+.hbar.ai .t i{transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.3,.1,.2,1) .2s}
+.hbar.ai.in .t i{transform:none}
+tr.ai{transform:translateX(-14px)}tr.ai.in{transform:none}
+.statbox.ai{transform:scale(.9)}.statbox.ai.in{transform:none}
 .tl{position:relative;display:grid;gap:18px;padding-left:28px}
 .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .ev{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
@@ -836,6 +879,10 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 <section class="band" id="welt"><div class="wrap">
 <h2>Die Welt: Velmora</h2>
 <div class="prose"><p>Vor rund 1000 Jahren endete der <b>Krieg der Stille</b>. Dämonen, die menschliche Sprache nachahmen, um Mitleid zu erwecken, wurden zurückgedrängt, ihr Anführer, <b>der Namenlose</b>, versiegelt. Auf einer Insel im Silbersee steht seitdem das <b>Arkanum von Silberhain</b>, geleitet von Rektorin <b>Ithriel Mondwacht</b>, einer über 1200 Jahre alten Hochelfe. Jeder Schüler trägt einen Sternenrang von ★1 bis ★7; die Rangliste hängt in der Großen Halle. Sieben Ketten halten den Namenlosen, und an manchen hängen Namen, die die Gang kennt.</p></div>
+<h3 class="tw-h">Die vier Türme und wer dort wohnt</h3>
+<p class="lede" style="margin-top:0">Drück auf einen Turm, um alle Namen zu sehen.</p>
+<div class="tw-scene" id="twScene"></div>
+<div class="tw-names" id="twNames"></div>
 <div class="towers" id="towers"></div>
 </div></section>
 
@@ -2118,7 +2165,61 @@ document.getElementById('bkClose').onclick=()=>{bk.classList.remove('open-done')
 }
 
 const towers=[['Turm der Glut',C.glut,'Angriffsmagie, Mut, Kampf','Marc, Oliwier'],['Turm der Strömung',C.strom,'Heilung, Schutz, Wasser & Wind','Maxi'],['Turm der Wurzel',C.wurzel,'Natur, Beschwörung, Alchemie','Louis'],['Turm des Schleiers',C.schleier,'Illusion, Verzauberung, Geheimnisse','Timo']];
-document.getElementById('towers').innerHTML=towers.map(([n,c,d,m])=>`<div class="tower" style="--c:${c}"><b style="color:${c}">${esc(n)}</b><p>${esc(d)}</p><div class="m">${esc(m)}</div></div>`).join('');
+/*TW*/document.getElementById('towers').innerHTML=towers.map(([n,c,d,m])=>`<div class="tower" style="--c:${c}"><b style="color:${c}">${esc(n)}</b><p>${esc(d)}</p><div class="m">${esc(m)}</div></div>`).join('');
+
+// ---------- Türme mit Namen ----------
+{
+const TW=[['Glut','Turm der Glut',C.glut,'Angriffsmagie, Mut, Kampf'],['Strömung','Turm der Strömung',C.strom,'Heilung, Schutz, Wasser & Wind'],['Wurzel','Turm der Wurzel',C.wurzel,'Natur, Beschwörung, Alchemie'],['Schleier','Turm des Schleiers',C.schleier,'Illusion, Verzauberung, Geheimnisse']];
+const members=k=>CHARS.filter(c=>c.t===k);
+const GANGID={'Marc Eggerhard':'marc','Maxi Sternweber':'maxi','Timo Joel Bergenlowe':'timo','Louis':'louis','Oliwier':'oliwier'};
+const H=[230,250,210,240];
+const sc=document.getElementById('twScene');
+let svg=`<svg viewBox="0 0 800 330" role="group" aria-label="Die vier Türme der Akademie"><defs>${TW.map(([k,,c],i)=>`<linearGradient id="twg${i}" x1="0" x2="1"><stop offset="0" stop-color="#2e3850"/><stop offset=".6" stop-color="#1e2638"/><stop offset="1" stop-color="#141a28"/></linearGradient><radialGradient id="twl${i}"><stop offset="0" stop-color="${c}" stop-opacity=".7"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+for(let i=0;i<40;i++)svg+=`<circle class="twin" style="animation-delay:${(i*.37%3).toFixed(2)}s" cx="${(i*83)%800}" cy="${(i*41)%90+6}" r="${i%3?1:1.6}" fill="#cfd8e6" opacity=".7"/>`;
+svg+=`<path d="M0,300 C120,280 220,292 400,286 C580,280 690,294 800,284 L800,330 L0,330Z" fill="#141c26"/><g class="tw-hall"><rect x="355" y="230" width="90" height="60" fill="#232c40"/><path d="M345,230 L400,196 L455,230Z" fill="#2e3850"/><rect x="390" y="250" width="20" height="40" rx="10" fill="#f2c14e" opacity=".85"/></g>`;
+TW.forEach(([k,n,c],i)=>{const x=100+i*200,hh=H[i],top=300-hh,cnt=members(k).length;
+ svg+=`<g class="tw-t" data-k="${k}" tabindex="0" role="button" aria-label="${n}, ${cnt} Personen" style="--c:${c};--d:${i*.18}s">
+ <ellipse class="tw-glow" cx="${x}" cy="${top}" rx="90" ry="90" fill="url(#twl${i})"/>
+ <g class="tw-body"><rect x="${x-26}" y="${top}" width="52" height="${hh}" fill="url(#twg${i})" stroke="${c}" stroke-opacity=".35"/>
+ <path d="M${x-34},${top} L${x},${top-58} L${x+34},${top}Z" fill="${c}"/><path d="M${x-34},${top} h68 v8 h-68Z" fill="#141a28"/>
+ ${Array.from({length:Math.floor(hh/40)},(_,r)=>`<rect class="tw-win" style="animation-delay:${(r*.4+i*.3).toFixed(1)}s" x="${x-6}" y="${top+22+r*40}" width="12" height="18" rx="6" fill="${c}"/>`).join('')}
+ <path d="M${x},${top-58} v-24" stroke="#cfd8e6" stroke-width="2"/><path class="tw-flag" d="M${x},${top-82} l26,6 -26,8Z" fill="${c}"/>
+ <circle class="tw-bea" cx="${x}" cy="${top-58}" r="5" fill="#fff"/></g>
+ <text x="${x}" y="322" text-anchor="middle" font-family="Cinzel,serif" font-size="17" fill="${c}">${n.replace('Turm ','')}</text>
+ <g class="tw-badge"><circle cx="${x+30}" cy="${top+24}" r="15" fill="#0c111c" stroke="${c}" stroke-width="2"/><text x="${x+30}" y="${top+29}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}">${cnt}</text></g>
+ </g>`});
+sc.innerHTML=svg+'</svg>';
+let sel='Glut';
+const nm=document.getElementById('twNames');
+function renderNames(){
+ const [k,n,c,d]=TW.find(t=>t[0]===sel),ms=members(k),gang=ms.filter(m=>m.g==='Die Gang'),rest=ms.filter(m=>m.g!=='Die Gang');
+ sc.querySelectorAll('.tw-t').forEach(g=>g.classList.toggle('sel',g.dataset.k===sel));
+ nm.style.setProperty('--c',c);
+ let i=0;
+ nm.innerHTML=`<div class="tw-head"><h3 style="color:${c}">${esc(n)}</h3><span>${esc(d)} · ${ms.length} bekannte Personen</span></div>
+ <div class="tw-gang">${gang.length?gang.map(g=>{const id=GANGID[g.n];return `<div class="tw-gm" style="--i:${i++}">${id?portrait(id,c,'tw'+id):''}<div><b>${esc(g.n)}</b><span>${esc(g.v)}</span></div></div>`}).join(''):'<p class="note">Niemand aus der Gang wohnt hier.</p>'}</div>
+ <div class="tw-list">${rest.map(r=>`<button class="tw-nm" style="--i:${i++}" data-n="${esc(r.n)}"><b>${esc(r.n)}</b><span>${esc(r.r||'')}${r.r&&r.v?' · ':''}${esc((r.v||'').split(' · ')[0])}</span></button>`).join('')}</div>`;
+ nm.classList.remove('go');void nm.offsetWidth;nm.classList.add('go');
+}
+nm.addEventListener('click',e=>{const b=e.target.closest('.tw-nm');if(!b)return;const s=document.getElementById('cSearch');if(s){s.value=b.dataset.n;s.dispatchEvent(new Event('input'));document.getElementById('charaktere').scrollIntoView({behavior:'smooth'})}});
+sc.addEventListener('click',e=>{const g=e.target.closest('.tw-t');if(g){sel=g.dataset.k;renderNames()}});
+sc.addEventListener('keydown',e=>{const g=e.target.closest('.tw-t');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=g.dataset.k;renderNames()}});
+renderNames();
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){sc.classList.add('up');o.disconnect()}},{threshold:.3}).observe(sc);
+}
+// ---------- Animationen ab Kampfarchiv ----------
+{
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const SECS=['kaempfe','stats','wuerfel','storystats'].map(id=>document.getElementById(id)).filter(Boolean);
+ const SEL='.fight,.sess,tbody tr,.award,.statbox,.hbar,.dist>div,#talkList>*,#deedList>*,.netgrid>*,.who-list>*,.dsum>*';
+ let batch=[],tm=null;
+ const flush=()=>{batch.sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1).forEach((el,i)=>{el.style.setProperty('--k',Math.min(i,14));el.classList.add('in');
+   if(el.tagName==='TR')el.querySelectorAll('td.n').forEach(td=>{const m=td.textContent.match(/^(\d+)$/);if(m&&+m[1]>1){const to=+m[1],t0=performance.now()+Math.min(i,14)*45;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/700));td.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}})});batch=[]};
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){batch.push(e.target);io.unobserve(e.target)}});clearTimeout(tm);tm=setTimeout(flush,20)},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+ const scan=root=>root.querySelectorAll(SEL).forEach(el=>{if(!el.classList.contains('ai')){el.classList.add('ai');io.observe(el)}});
+ SECS.forEach(s=>{scan(s);new MutationObserver(()=>scan(s)).observe(s,{childList:true,subtree:true})});
+}
+}
 }
 </script>
 <script>
