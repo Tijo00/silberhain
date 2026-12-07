@@ -49,11 +49,11 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 <div class="sprog" id="sprog" aria-hidden="true"></div>
 <nav class="top"><div class="scroll">
 <a class="brand" href="#start">Silberhain</a>
-<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#karte">Karte</a><a href="#neumond">Neumond-Nacht</a><a href="#akademie">Akademie-Ränge</a><a href="#charaktere">Alle Charaktere</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
+<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#karte">Karte</a><a href="#drache">Drache</a><a href="#neumond">Neumond-Nacht</a><a href="#akademie">Akademie-Ränge</a><a href="#charaktere">Alle Charaktere</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
 </div></nav>
 
 <style>
-.hero{position:relative;background:linear-gradient(180deg,#070a12 0%,#0c1424 55%,#0c111c 100%);padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.hero{overflow:hidden;position:relative;background:linear-gradient(180deg,#070a12 0%,#0c1424 55%,#0c111c 100%);padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .hero h1{font-size:clamp(38px,6.4vw,72px);margin:0}
 .hero .sub{color:var(--silver);font-size:clamp(17px,2vw,20px);max-width:58ch;margin:6px 0 0}
@@ -651,6 +651,42 @@ section.band h2.lit{animation:h2glow 1.4s ease .1s}
 .tw3d .tw-cnt{position:absolute;top:6px;right:8px;min-width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--c);background:#0c111c;border:2px solid var(--c)}
 .tw3d .tw-t:focus-visible{outline:2px solid var(--c);outline-offset:4px;border-radius:12px}
 @media(max-width:560px){.tw3d{gap:2px;padding:12px 4px 6px}.tw3d .tw-lbl{font-size:12px}.tw3d .tw-cnt{min-width:24px;height:24px;font-size:12px}}
+.dr-stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid #2d4a6b;box-shadow:0 0 0 1px rgba(79,179,255,.15),0 20px 60px rgba(0,30,60,.6),0 0 60px rgba(242,193,78,.12);aspect-ratio:16/9;background:#06182a}
+.dr-btn{display:block;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer}
+.dr-btn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 4s ease}
+.dr-stage:hover .dr-btn img{transform:scale(1.04)}
+.dr-btn:focus-visible{outline:3px solid #f2c14e;outline-offset:-3px}
+.dr-caust{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.12;filter:blur(3px);background:repeating-radial-gradient(circle at 30% 20%,rgba(160,220,255,.18) 0 2px,transparent 3px 26px),repeating-radial-gradient(circle at 70% 10%,rgba(160,220,255,.14) 0 2px,transparent 3px 34px);animation:caust 9s ease-in-out infinite alternate}
+@keyframes caust{to{background-position:40px 30px,-50px 20px;opacity:.22}}
+.dr-bub{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dr-bub i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(200,235,255,.7);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(160,220,255,.1) 60%);animation:bub var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes bub{0%{transform:translate(0,0);opacity:0}10%{opacity:1}50%{transform:translate(var(--x),-55vh)}100%{transform:translate(calc(var(--x)*-1),-110vh);opacity:0}}
+.dr-heart{position:absolute;left:38%;top:52%;width:28%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,184,74,.45),transparent 65%);mix-blend-mode:screen;pointer-events:none;animation:hbeat 4s ease-in-out infinite}
+@keyframes hbeat{0%,100%{opacity:.2;transform:translate(-50%,-50%) scale(.9)}8%{opacity:.9;transform:translate(-50%,-50%) scale(1.1)}14%{opacity:.35}20%{opacity:.8;transform:translate(-50%,-50%) scale(1.06)}32%{opacity:.2;transform:translate(-50%,-50%) scale(.9)}}
+.dr-chains{position:absolute;left:14px;top:14px;display:flex;gap:6px;padding:7px 10px;border-radius:999px;background:rgba(6,14,26,.6);backdrop-filter:blur(4px);border:1px solid rgba(180,140,255,.35)}
+.dr-ch{width:16px;height:16px;border-radius:50%;border:3px solid #9aa6ba;box-shadow:0 0 8px rgba(154,92,255,.7);animation:chglow 2.4s ease-in-out infinite}
+.dr-ch:nth-child(2){animation-delay:.2s}.dr-ch:nth-child(3){animation-delay:.4s}.dr-ch:nth-child(4){animation-delay:.6s}.dr-ch:nth-child(5){animation-delay:.8s}.dr-ch:nth-child(6){animation-delay:1s}.dr-ch:nth-child(7){animation-delay:1.2s}
+@keyframes chglow{50%{box-shadow:0 0 16px rgba(154,92,255,1);border-color:#c9b4ff}}
+.dr-ch.broken{border-style:dashed;border-color:#5fd08a;box-shadow:0 0 12px #5fd08a;animation:none;opacity:.8}
+.dr-say{position:absolute;left:50%;bottom:16%;transform:translate(-50%,10px);font-family:Cinzel,serif;font-size:clamp(18px,3vw,30px);color:#ffd88a;text-shadow:0 0 18px #ff9a3d,0 2px 6px #000;opacity:0;pointer-events:none;text-align:center;white-space:nowrap}
+.dr-say.on{animation:drsay 3.2s ease forwards}
+@keyframes drsay{12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+.dr-stage.roar{animation:roar .6s}
+@keyframes roar{20%{transform:translate(-4px,2px)}40%{transform:translate(5px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+.dr-stage.roar::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 38% 52%,rgba(255,200,120,.6),transparent 60%);animation:fadeOut 1s forwards;pointer-events:none}
+@keyframes fadeOut{to{opacity:0}}
+.dr-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:640px){.dr-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dr-facts div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:transform .2s,border-color .2s}
+.dr-facts div:hover{transform:translateY(-3px);border-color:#c9a25a}
+.dr-facts b{display:block;font-family:Cinzel,serif;font-size:30px;color:#e0b868;text-shadow:0 0 14px rgba(201,162,90,.6)}
+.dr-facts span{color:var(--silver);font-size:14px}
+/* Ripple fuer alle Knoepfe */
+.pill{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+/* Hero Parallax */
+.hero h1,.hero .sub,.hero .meta{will-change:transform,opacity}
 .tl{position:relative;display:grid;gap:18px;padding-left:28px}
 .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .ev{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
@@ -750,6 +786,18 @@ section.band h2.lit{animation:h2glow 1.4s ease .1s}
 <p class="mnote">Die Karte ist eine Skizze. Sicher ist: Vom Bootssteg führt ein Uferweg durchs Schilf zum Nordufer (etwa 2 Stunden zu Fuß), zur Ruine kann man auch rudern, und man kann einmal um den See laufen. Wo die Gebäude genau stehen und in welcher Reihenfolge jemand wo war, ist teils geschätzt. Bergenlowe, Sichelhain und die Fn-Zone liegen weit weg, die Richtung ist unbekannt.</p>
 </div></section>
 
+<section class="band" id="drache"><div class="wrap">
+<h2>Solvarys, der Drache im See</h2>
+<p class="lede">Tief unter dem Floß am Nordufer liegt der Messingdrache, gefesselt mit sieben Ketten voller Haken und violetter Infiniti-Kristalle. Louis hat einen Haken herausgerissen. Tipp auf den Drachen.</p>
+<div class="dr-stage" id="drStage">
+ <button class="dr-btn" id="drBtn" aria-label="Den Drachen berühren"><img src="img/drache.webp" alt="3D-Animation: Der Messingdrache Solvarys liegt angekettet am Grund des Silbersees, Blasen steigen auf, sein Herz glüht" width="800" height="450" loading="lazy"></button>
+ <div class="dr-caust" aria-hidden="true"></div><div class="dr-bub" id="drBub" aria-hidden="true"></div><div class="dr-heart" aria-hidden="true"></div>
+ <div class="dr-chains" aria-label="Ketten"><span class="dr-ch broken" title="Herausgerissen von Louis"></span><span class="dr-ch"></span><span class="dr-ch"></span><span class="dr-ch"></span><span class="dr-ch"></span><span class="dr-ch"></span><span class="dr-ch"></span></div>
+ <div class="dr-say" id="drSay" aria-live="polite"></div>
+ <span class="h3-tag">3D-Animation · Blender</span>
+</div>
+<div class="dr-facts"><div><b>7</b><span>Ketten mit Haken</span></div><div><b>1</b><span>Haken herausgerissen (Louis, nat. 20)</span></div><div><b>6</b><span>Ketten übrig</span></div><div><b>?</b><span>Wer hat ihn gefesselt?</span></div></div>
+</div></section>
 <section class="band" id="neumond"><div class="wrap">
 <h2>Die Neumond-Nacht: Was passiert ist</h2>
 <p class="lede">Die Nacht, in der die Ketten am schwächsten waren, und wie es an jedem Ort ausging.</p>
@@ -2206,7 +2254,7 @@ const BOOK=[
  {ch:'Zwischenspiel · Nacht am Ufer',sc:'list',h:'Die Liste',t:['Die Kerzen treiben noch auf dem Wasser, als Hrodna und Ulvar aus der Dunkelheit am Bootssteg auftauchen, klatschnass und verletzt. Sie sind Varnholds Wachen gefolgt, am Ende waren es fünf.','Einer von ihnen hatte eine Liste in der Tasche: „Eggerhard: lebend, zur Ruine. Bergenlowe (Tiefling): Dorf, doppelte Abgaben. Sternweber (Lunari): Vater = Halvard. Druckmittel. Der Messing: unbekannt. Beobachten.“ Ulvar sagt leise: „Sie wissen, wer ihr seid. Alle.“','Und Lomm hat Neuigkeiten: Der erste, der sich fürs Sigma-Turnier angemeldet hat, ist Kael Varnhold. Kampfname: „Der Pfand“.']},
  {ch:'Kapitel 5 · Big Baba Bubu Fight',sc:'mensa',h:'Die Mensa-Prügelei',t:['Ein Neuer kommt dazu: Louis, ein grüner Drachenblütiger aus der Fn-Zone, Druide im Turm der Wurzel. Er sucht ein Heilmittel für seinen kranken Bruder Tobias. Und gleich am ersten Tag gibt es Ärger, eine Prügelei in der Mensa mit Kaels alter Clique.','Ondine verteilt die Strafen: drei Tage Küchendienst für Louis und Timo, eine ganze Woche für die Clique. Am selben Tag gibt Halvard Maxi Lioras Liederbuch.']},
  {sc:'arena',h:'Der Big Baba Bubu Fight',t:['Die Grube ist voll, Lomm nimmt Wetten an. Im Hauptkampf besiegt Aurelian Dusk (★7) den roten Drachenblütigen Varrok (★5). Louis verwandelt sich in einen Panther und besiegt Dorn.','Marc verliert gegen Kestra (★3), die mit zwei Kurzschwertern unglaublich schnell ist. Danach beleidigt er sie: „Komm wieder, wenn du ★3 bist.“ Maxi und Timo gewinnen im Duo erst gegen Fenrel und Mossa, dann gegen Brisa und Jaro, und steigen beide auf ★2.']},
- {sc:'chain',h:'Der Drache im See',t:['Bei Sonnenaufgang, Louis mit dickem Kater, führt Thessi Grünhort Louis und Marc zwei Stunden lang durchs Schilf zum Nordufer. Dort liegt Varnholds Lager an der Ruine: Zelte, rote Mäntel, viele Männer. Draußen auf dem See lassen sechs Männer auf einem Floß Eisenketten ins Wasser.','Tief unten flackert ein messingfarbenes Licht, und ein Stöhnen ist zu spüren. Dort liegt der Messingdrache Solvarys, gefesselt mit sieben Ketten voller Haken und violetter Infiniti-Kristalle. Louis reißt mit einer natürlichen 20 einen Haken heraus. „Noch sechs Ketten“, sagt der Drache. Das Gift komme „von unten, von dem, der keinen Namen hat“, und auch von Osten. „Bringt mir den Messing und die Klinge. Sie schneidet das Gift.“','Eine Harpune trifft Louis, Ssera rettet ihn. Seitdem trägt er ein Infiniti-Mal auf der rechten Hand.']},
+ {sc:'chain',img:'img/drache.webp',h:'Der Drache im See',t:['Bei Sonnenaufgang, Louis mit dickem Kater, führt Thessi Grünhort Louis und Marc zwei Stunden lang durchs Schilf zum Nordufer. Dort liegt Varnholds Lager an der Ruine: Zelte, rote Mäntel, viele Männer. Draußen auf dem See lassen sechs Männer auf einem Floß Eisenketten ins Wasser.','Tief unten flackert ein messingfarbenes Licht, und ein Stöhnen ist zu spüren. Dort liegt der Messingdrache Solvarys, gefesselt mit sieben Ketten voller Haken und violetter Infiniti-Kristalle. Louis reißt mit einer natürlichen 20 einen Haken heraus. „Noch sechs Ketten“, sagt der Drache. Das Gift komme „von unten, von dem, der keinen Namen hat“, und auch von Osten. „Bringt mir den Messing und die Klinge. Sie schneidet das Gift.“','Eine Harpune trifft Louis, Ssera rettet ihn. Seitdem trägt er ein Infiniti-Mal auf der rechten Hand.']},
  {sc:'box',h:'Siebzehn Jahre in einer Kiste',t:['In Corvins Kisten wird Nayra gefunden, eine alte Lunari-Mondsängerin und Lioras Lehrerin. Siebzehn Jahre war sie dort eingesperrt. Sie ist schwach und hustet Blut.','Corvin meldet sich bei Timo mit einem Angebot: Bring mir in der Neumond-Nacht einen Tropfen Eggerhard-Blut zur Ruine, dann drehen Varnholds Reiter vor Bergenlowe um. Timo sagt zum Schein zu, erzählt aber alles Ithriel, Brenna, Marc und Oliwier. Er zerreißt den Faden zu Corvin und behält den Schattenschritt, den Corvin ihm beigebracht hat.','Marc gibt Timo drei Tropfen Blut in ein Silberfläschchen, das Ithriel versiegelt. Maxi und Aurelian schließen sich Sylwens Expedition zur Tür an, denn Sylwen sucht dort ihren verschwundenen Bruder Caelan. Und Oliwier geht mit Ithriel zur Ruine, mit der Glutzunge. „Die Wacht steht.“']},
  {ch:'Kapitel 6 · Die Neumond-Nacht',sc:'fire',h:'Feuer im Arbeitszimmer',t:['Am Morgen bricht Maxi Orvins Giftprüfung ab. Mit Lioras Wiegenlied schläfert er Marcs Blut im Fläschchen ein: Es riecht echt, öffnet aber nichts. Dann kommt die Nacht.','Marc soll im Arbeitszimmer der Rektorin bleiben, geschützt durch ihren Bann. Doch Thorne aus dem Turm der Glut ist der Verräter. Seine Schüler brennen Ithriels Siegel auf. In Marcs Kopf bricht Aldric durch eine Tür, Marc wird bewusstlos. Als er aufwacht, brennt der Raum. Er versucht den Kamin hochzuklettern, rutscht ab, und schlägt Dario mit dem Schaurigen Strahl K.O. Kael holt ihn aus dem Feuer.']},
  {sc:'sword',h:'Eidbrecher',t:['An der Wand hängt seit 200 Jahren Aldrics Schwert Eidbrecher. Marc nimmt es, und eine Stimme flüstert: „…Meins.“','Thorne will ihn zum Bootshaus locken. Marc schlägt zu, doch das Schwert ist zu schwer, der Hieb geht daneben. Thornes Glutfaust trifft ihn in den Rücken. Mit einem einzigen Lebenspunkt rennt Marc die Treppe hoch, Thorne reißt ihm das Schwert weg. Oben fängt Kael ihn ab. In der Glut-Halle ruft Marc: „Kael sagt die Wahrheit! Thorne ist ein Lügner!“']},
@@ -2224,7 +2272,7 @@ const chapters=[...new Set(BOOK.map(p=>p.chap))];
 document.getElementById('bkToc').innerHTML=chapters.map(c=>`<button data-c="${esc(c)}">${esc(c.replace(/ · .*/,'').replace('Fortsetzung folgt …','Weiter'))}</button>`).join('');
 function render(){
  const p=BOOK[pi];
- document.getElementById('bkPic').innerHTML=`<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice">${SCN[p.sc].s()}</svg>`;
+ document.getElementById('bkPic').innerHTML=p.img?`<img src="${p.img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:`<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice">${SCN[p.sc].s()}</svg>`;
  document.getElementById('bkCap').textContent=p.h;
  const ps=p.t;
  document.getElementById('bkText').innerHTML=`<div class="bk-ch">${esc(p.chap)}</div><h3>${esc(p.h)}</h3>`+ps.map((x,i)=>i===0&&/^[A-ZÄÖÜa-zäöü]/.test(x)?`<p style="--i:${i}"><span class="drop">${esc(x.charAt(0))}</span>${esc(x.slice(1))}</p>`:`<p style="--i:${i}">${esc(x)}</p>`).join('');document.getElementById('bkText').scrollTop=0;
@@ -2298,11 +2346,26 @@ btn.onclick=()=>{if(rolling)return;rolling=true;btn.classList.remove('crit','fai
   else msg.textContent=v>=15?`${v}. Stark! Das schafft fast jeden SG.`:v>=10?`${v}. Solide.`:`${v}. Das reicht leider selten.`;
   streak.unshift(v);streak=streak.slice(0,12);hist.innerHTML=streak.map(x=>`<i class="${x===20?'g':x===1?'r':''}">${x}</i>`).join('')},RMq?0:900)};
 }
+
+// ---------- Drache, Ripple, Parallax ----------
+{
+const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bub=document.getElementById('drBub');
+if(bub&&!RMq)bub.innerHTML=Array.from({length:22},(_,i)=>`<i style="left:${(i*41)%96+2}%;--s:${4+(i*7)%12}px;--t:${5+(i%5)*1.3}s;--d:${-(i*.7)%6}s;--x:${(i%2?1:-1)*(6+i%14)}px"></i>`).join('');
+const SAY=['„Noch sechs Ketten.“','„Bringt mir den Messing und die Klinge.“','„Sie schneidet das Gift.“','„Das Gift kommt von unten …“','„… von dem, der keinen Namen hat.“'];let si=0;
+const st=document.getElementById('drStage'),say=document.getElementById('drSay');
+document.getElementById('drBtn').onclick=()=>{say.textContent=SAY[si++%SAY.length];say.classList.remove('on');void say.offsetWidth;say.classList.add('on');st.classList.remove('roar');void st.offsetWidth;st.classList.add('roar')};
+// Ripple
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.pill');if(!b||RMq)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),650)});
+// Hero Parallax
+if(!RMq){const h1=document.querySelector('.hero h1'),sub=document.querySelector('.hero .sub'),meta=document.querySelector('.hero .meta'),img=document.querySelector('.hero3d img');let tk=false;
+addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,900);h1.style.transform=`translateY(${y*.35}px)`;h1.style.opacity=1-y/600;sub.style.transform=`translateY(${y*.25}px)`;sub.style.opacity=1-y/500;meta.style.transform=`translateY(${y*.18}px)`;if(img)img.parentElement.style.transform=`translateY(${y*.12}px)`;tk=false})},{passive:true})}
+}
 // ---------- Animationen ab Kampfarchiv ----------
 {
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const SECS=['kaempfe','stats','wuerfel','storystats','neumond','akademie','charaktere','welt'].map(id=>document.getElementById(id)).filter(Boolean);
- const SEL='.fight,.sess,tbody tr,.award,.statbox,.hbar,.dist>div,#talkList>*,#deedList>*,.netgrid>*,.who-list>*,.dsum>*,.roller,#cList>*,.places>*,.rank,.tw-scene,.towers>*,#neumond .wrap>div>*';
+ const SECS=['kaempfe','stats','wuerfel','storystats','drache','neumond','akademie','charaktere','welt'].map(id=>document.getElementById(id)).filter(Boolean);
+ const SEL='.fight,.sess,tbody tr,.award,.statbox,.hbar,.dist>div,#talkList>*,#deedList>*,.netgrid>*,.who-list>*,.dsum>*,.roller,.dr-facts>*,#cList>*,.places>*,.rank,.tw-scene,.towers>*,#neumond .wrap>div>*';
  let batch=[],tm=null;
  const flush=()=>{batch.sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1).forEach((el,i)=>{el.style.setProperty('--k',Math.min(i,14));el.classList.add('in');
    if(el.tagName==='TR')el.querySelectorAll('td.n').forEach(td=>{const m=td.textContent.match(/^(\d+)$/);if(m&&+m[1]>1){const to=+m[1],t0=performance.now()+Math.min(i,14)*45;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/700));td.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}})});batch=[]};
