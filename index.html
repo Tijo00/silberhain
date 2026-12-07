@@ -35,6 +35,16 @@ nav.top a{flex:none;color:var(--silver);text-decoration:none;padding:10px 12px;b
 nav.top a:hover,nav.top a:focus-visible{background:var(--bg3);outline:none}
 nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-right:8px}
 @media(min-width:900px){}
+/* Animationen */
+.js-anim .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js-anim .reveal.in{opacity:1;transform:none}
+.js-anim .reveal:not(.in) .hbar .t i{width:0!important}
+.hbar .t i{transition:width 1.1s cubic-bezier(.3,.1,.2,1)}
+.fight,.card,.pcard{transition:transform .2s,box-shadow .2s}
+.fight:hover,.card:hover,.pcard:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#lb tbody tr{animation:fadeup .45s ease both}
+#lb tbody tr:nth-child(2){animation-delay:.07s}#lb tbody tr:nth-child(3){animation-delay:.14s}#lb tbody tr:nth-child(4){animation-delay:.21s}#lb tbody tr:nth-child(5){animation-delay:.28s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js-anim .reveal{opacity:1;transform:none}#lineChart.pre .draw{stroke-dashoffset:0}#lineChart.pre .dash,#lineChart.pre .dt,#lineChart.pre .lbl{opacity:1}}
 </style>
 <nav class="top"><div class="scroll">
 <a class="brand" href="#start">Silberhain</a>
@@ -116,14 +126,78 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .chart{position:relative;height:360px;background:var(--bg2);border:1px solid var(--line);border-radius:16px}
 .chart>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 22px;font-size:15px}
+.pill{font:inherit;font-size:15px;color:var(--ink);background:var(--bg3);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.pill:hover{border-color:var(--gold)}.pill:active{transform:scale(.96)}.pill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.howto{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.howhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.howhead h3{margin:0;font-size:20px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.steps button{font:inherit;font-size:15px;text-align:left;color:var(--silver);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;position:relative;overflow:hidden;transition:border-color .25s,color .25s}
+.steps button b{display:block;font-family:Cinzel,serif;color:var(--gold);font-size:13px}
+.steps button[aria-selected=true]{border-color:var(--gold);color:var(--ink)}
+.steps button i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold)}
+.steps button.run i{animation:fillbar 4.2s linear forwards}
+@keyframes fillbar{to{width:100%}}
+.steptext{margin:12px 0 0;min-height:3.2em;color:var(--silver);font-size:16px}
+.steptext.swap{animation:fadeup .45s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.charttools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px}
+.charttools .legend{margin:0}
+.lgb{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:2px;transition:opacity .2s,border-color .2s}
+.lgb[aria-pressed=false]{opacity:.4;text-decoration:line-through}.lgb:hover{border-color:var(--silver)}
+#lineChart .ln{transition:opacity .3s,stroke-width .3s}
+#lineChart .dim{opacity:.12}
+#lineChart .hit{cursor:pointer}
+#lineChart .dt{transition:r .2s}
+#lineChart .hit:hover .dt{r:8}
+#lineChart .ring{fill:none;stroke:var(--gold);stroke-width:2.5;animation:ringp 1.6s ease-in-out infinite}
+@keyframes ringp{50%{stroke-opacity:.3}}
+#lineChart.pre .draw{stroke-dasharray:1;stroke-dashoffset:1}
+#lineChart.pre .dash,#lineChart.pre .dt,#lineChart.pre .lbl{opacity:0}
+#lineChart.go .draw{transition:stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1);stroke-dashoffset:0}
+#lineChart.go .dash,#lineChart.go .lbl{transition:opacity .8s 1s;opacity:1}
+#lineChart.go .dt{transition:opacity .3s;transition-delay:var(--d);opacity:1}
+.chart[data-step="1"] .xax text{fill:var(--gold);animation:blink 1s ease-in-out 3}
+.chart[data-step="2"] .yax text{fill:var(--gold);animation:blink 1s ease-in-out 3}
+.chart[data-step="2"] .yax line{stroke:#4a5878}
+@keyframes blink{50%{opacity:.25}}
+.ptinfo{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0 18px}
+.ptinfo.swap{animation:fadeup .4s ease}
+.pthead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.pthead h3{margin:0;font-size:22px}.pthead .big{font-family:Cinzel,serif;font-size:30px;color:var(--gold)}
+.ptnav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.ptgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:12px}
+@media(max-width:760px){.ptgrid{grid-template-columns:minmax(0,1fr)}}
+.brk{display:grid;gap:6px}
+.brk button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;text-align:left;transition:border-color .2s}
+.brk button[aria-expanded=true]{border-color:var(--gold)}
+.brk .calc{color:var(--mute);font-size:14px}.brk .val{font-weight:700;text-align:right}
+.brk .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--bg3);overflow:hidden}
+.brk .bar i{display:block;height:100%;width:0;border-radius:3px;transition:width .9s cubic-bezier(.3,.1,.2,1)}
+.brk .ex{grid-column:1/-1;font-size:14px;color:var(--silver);display:none}
+.brk button[aria-expanded=true] .ex{display:block;animation:fadeup .3s ease}
+.happen h4{margin:0 0 6px;font-size:15px;color:var(--mute);font-weight:400}
+.happen ul{margin:0;padding-left:18px}.happen li{margin:3px 0}
+.delta{font-weight:700}
 .mv{font-size:13px;white-space:nowrap}.up{color:var(--wurzel)}.dn{color:#ff7a7a}.eq{color:var(--mute)}
 td.first{font-weight:700}
 </style>
 <section class="band" id="verlauf"><div class="wrap">
 <h2>So hat sich die Bestenliste verändert</h2>
-<p class="lede">Marc führte von Session 2 bis 4. In Session 5 haben Timo und Maxi überholt, nach Session 6 trennt die beiden nur ein Punkt. Die Punkte zählen jeweils alles bis zum Ende der Session.</p>
-<div class="chart"><svg id="lineChart" role="img" aria-label="Punkteverlauf der Spieler über die Sessions"></svg></div>
-<div class="legend" id="legend"></div>
+<p class="lede">Marc führte von Session 2 bis 4. In Session 5 haben Timo und Maxi überholt, nach Session 6 liegt Timo 3 Punkte vor Maxi. Marcs Linie geht in Session 5 sogar kurz nach unten, wegen zwei Niederlagen. Die Punkte zählen jeweils alles bis zum Ende der Session.</p>
+<div class="howto">
+ <div class="howhead"><h3>So liest du den Graphen</h3><button class="pill" id="tourBtn">▶ Erklärung abspielen</button></div>
+ <div class="steps" role="tablist" aria-label="Erklärung in vier Schritten">
+  <button role="tab" data-step="1" aria-selected="false"><b>Schritt 1</b>Unten: die Zeit<i></i></button>
+  <button role="tab" data-step="2" aria-selected="false"><b>Schritt 2</b>Links: die Punkte<i></i></button>
+  <button role="tab" data-step="3" aria-selected="false"><b>Schritt 3</b>Die Linien<i></i></button>
+  <button role="tab" data-step="4" aria-selected="false"><b>Schritt 4</b>Drück drauf<i></i></button>
+ </div>
+ <p class="steptext" id="stepText" aria-live="polite">Drück auf einen Schritt oder spiel die ganze Erklärung ab. Der Graph zeigt dir dabei, was gemeint ist.</p>
+</div>
+<div class="charttools"><button class="pill" id="replay">↻ Linien neu zeichnen</button><div class="legend" id="legend"></div></div>
+<div class="chart" id="chartBox"><svg id="lineChart" class="pre" role="img" aria-label="Punkteverlauf der Spieler über die Sessions. Punkte sind anklickbar."></svg></div>
+<div class="ptinfo" id="ptInfo" aria-live="polite"></div>
 <div class="scroll"><table id="placeTbl"><thead></thead><tbody></tbody></table></div>
 </div></section>
 
@@ -629,7 +703,8 @@ function renderBoard(){
  const rows=[...ACTIVE].sort((a,b)=>c.v(b)-c.v(a));
  const val=p=>c.show?c.show(p):c.v(p);
  document.getElementById('lbcol').textContent=c.col;
- document.querySelector('#lb tbody').innerHTML=rows.map((p,i)=>`<tr><td>${i+1}</td><td><span class="dot" style="background:${P[p].c}"></span><b>${esc(P[p].name)}</b></td><td class="n">${esc(val(p))}</td><td>${esc(c.why(p))}</td></tr>`).join('');
+ const lbB=document.querySelector('#lb tbody');lbB.innerHTML=rows.map((p,i)=>`<tr><td>${i+1}</td><td><span class="dot" style="background:${P[p].c}"></span><b>${esc(P[p].name)}</b></td><td class="n">${esc(val(p))}</td><td>${esc(c.why(p))}</td></tr>`).join('');
+ if(typeof countUp==='function')lbB.querySelectorAll('td.n').forEach(td=>{const t=td.textContent;if(/^\d+$/.test(t))countUp(td,+t,600)});
  document.getElementById('formula').textContent=c.f+(bAr&&(cur==='ges'||cur==='kampf')?' Gezählt werden gerade nur Kämpfe in der Arena (ohne Labyrinth in Session 1).':'');
  bA.style.display=(cur==='ges'||cur==='kampf')?'':'none';
  const order=[rows[1],rows[0],rows[2]],h=[150,210,110],pl=[2,1,3];
@@ -647,28 +722,94 @@ function renderBoard(){
 renderBoard();
 
 // ---------- Verlauf ----------
-const lc=document.getElementById('lineChart');
+const lc=document.getElementById('lineChart'),chartBox=document.getElementById('chartBox');
+const shown=new Set(PIDS);let focusP=null,sel=null,played=false;
 function drawLine(){
  const W=lc.clientWidth,H=lc.clientHeight,sm=W<520,pl=sm?30:42,pr=sm?62:86,pt=22,pb=38;
  const ymax=Math.ceil(Math.max(...PIDS.flatMap(p=>SES.map(s=>pts(p,s)||0)))/10)*10+5,x=s=>pl+(s-1)/(SES.length-1)*(W-pl-pr),y=v=>pt+(1-v/ymax)*(H-pt-pb);
- let g='';
+ let g='<g class="yax">';
  for(let v=0;v<=ymax;v+=sm?20:10)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#26314a"/><text x="${pl-8}" y="${y(v)+4}" fill="#9aa6ba" font-size="12" text-anchor="end">${v}</text>`;
+ g+='</g><g class="xax">';
  for(const s of SES)g+=`<text x="${x(s)}" y="${H-12}" fill="#9aa6ba" font-size="13" text-anchor="middle">${sm?'S'+s:'Session '+s}</text>`;
- const ends=[];
+ g+='</g>';
+ const ends=[];let dots='';
  for(const p of PIDS){
+  if(!shown.has(p))continue;
   const pts_=SES.map(s=>[s,pts(p,s)]).filter(a=>a[1]!=null);
   if(!pts_.length)continue;
-  const c=P[p].c,dash=p==='oliwier'?' stroke-dasharray="5 5"':'';
-  if(pts_.length>1)g+=`<polyline fill="none" stroke="${c}" stroke-width="3"${dash} points="${pts_.map(([s,v])=>x(s)+','+y(v)).join(' ')}"/>`;
-  for(const [s,v] of pts_)g+=`<circle cx="${x(s)}" cy="${y(v)}" r="5" fill="${c}" stroke="#131a28" stroke-width="2"><title>${P[p].name}, Session ${s}: ${v} Punkte</title></circle>`;
-  const [ls,lv]=pts_[pts_.length-1];ends.push({p,x:x(ls),y:y(lv),v:lv,c});
+  const c=P[p].c,dim=focusP&&focusP!==p?' dim':'',isO=p==='oliwier';
+  if(pts_.length>1)g+=`<polyline class="ln ${isO?'dash':'draw'}${dim}" data-p="${p}" pathLength="1" fill="none" stroke="${c}" stroke-width="${focusP===p?4.5:3}"${isO?' stroke-dasharray="5 5"':''} stroke-linecap="round" stroke-linejoin="round" points="${pts_.map(([s,v])=>x(s)+','+y(v)).join(' ')}"/>`;
+  for(const [s,v] of pts_){
+   const on=sel&&sel.p===p&&sel.s===s;
+   dots+=`<g class="hit${dim}" data-p="${p}" data-s="${s}" tabindex="0" role="button" aria-label="${P[p].name}, Session ${s}: ${v} Punkte. Details anzeigen"><circle cx="${x(s)}" cy="${y(v)}" r="14" fill="transparent"/>${on?`<circle class="ring" cx="${x(s)}" cy="${y(v)}" r="11"/>`:''}<circle class="dt" style="--d:${(0.15+(s-1)/(SES.length-1)*1.4).toFixed(2)}s" cx="${x(s)}" cy="${y(v)}" r="${on?7:5}" fill="${c}" stroke="#131a28" stroke-width="2"/></g>`;
+  }
+  const [ls,lv]=pts_[pts_.length-1];ends.push({p,x:x(ls),y:y(lv),v:lv,c,dim});
  }
  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16&&Math.abs(ends[i].x-ends[i-1].x)<60)ends[i].y=ends[i-1].y+16;
- for(const e of ends)g+=`<text x="${e.x+10}" y="${e.y+4}" fill="${e.c}" font-size="13" font-weight="700">${P[e.p].name} ${e.v}</text>`;
- lc.innerHTML=g;
+ for(const e of ends)g+=`<text class="lbl ln${e.dim}" x="${e.x+10}" y="${e.y+4}" fill="${e.c}" font-size="13" font-weight="700">${P[e.p].name} ${e.v}</text>`;
+ lc.innerHTML=g+dots;
 }
-const lcObs=new ResizeObserver(drawLine);lcObs.observe(lc);
-document.getElementById('legend').innerHTML=PIDS.map(p=>`<span><span class="dot" style="background:${P[p].c}"></span>${P[p].name}${p==='oliwier'?' (ab Session 5 NSC)':''}</span>`).join('');
+function playChart(){lc.classList.remove('go');lc.classList.add('pre');void lc.getBoundingClientRect();requestAnimationFrame(()=>lc.classList.add('go'));played=true}
+new ResizeObserver(()=>drawLine()).observe(lc);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){playChart();o.disconnect()}},{threshold:.35}).observe(lc);
+document.getElementById('replay').onclick=()=>{drawLine();playChart()};
+function renderLegend(){document.getElementById('legend').innerHTML=PIDS.map(p=>`<button class="lgb" data-p="${p}" aria-pressed="${shown.has(p)}"><span class="dot" style="background:${P[p].c}"></span>${P[p].name}${p==='oliwier'?' (bis Session 4)':''}</button>`).join('')}
+renderLegend();
+document.getElementById('legend').onclick=e=>{const b=e.target.closest('.lgb');if(!b)return;const p=b.dataset.p;if(shown.has(p)){if(shown.size>1)shown.delete(p)}else shown.add(p);if(focusP&&!shown.has(focusP))focusP=null;renderLegend();drawLine()};
+const BRK=[
+ ['rf','Rang an der Akademie',x=>x.rf,4,'Jeder Stern zählt 5 Rangpunkte, dazu die Rangpunkte im aktuellen Stern. ★2 mit 1/5 sind also 6. Mal 4, weil der Rang an der Akademie am wichtigsten ist.'],
+ ['w','Siege',x=>x.w,3,'Jeder gewonnene Kampf, in der Arena oder draußen. Teamkämpfe zählen für jeden, der dabei war.'],
+ ['l','Niederlagen',x=>x.l,-2,'Jede Niederlage kostet 2 Punkte. Unentschieden zählen gar nicht.'],
+ ['n20','Natürliche 20',x=>x.n20,2,'Jede natürliche 20 bringt 2 Punkte, egal ob im Kampf, beim Klettern oder beim Pilzesammeln.'],
+ ['n1','Natürliche 1',x=>x.n1,-1,'Jede natürliche 1 kostet einen Punkt.']];
+let openK=null;
+function countUp(el,to,ms=700){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=to;return}const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function showPoint(p,s,anim=true){
+ sel={p,s};const x=stat(p,s),v=pts(p,s),pv=s>1?pts(p,s-1):null,d=pv==null?null:v-pv,box=document.getElementById('ptInfo');
+ const maxAbs=Math.max(...BRK.map(b=>Math.abs(b[2](x)*b[3])),1);
+ const valid=SES.filter(t=>pts(p,t)!=null);
+ const fs=fights.filter(f=>f.s===s&&f.side.includes(p)),cs=crits.filter(c=>c.p===p&&c.s===s),rfPrev=s>1?RF[p][s-2]:null;
+ let hap=fs.map(f=>`<li><span style="color:${RC[f.r]};font-weight:700">${RT[f.r]}</span>: ${esc(f.t)}</li>`).join('');
+ hap+=cs.map(c=>`<li><b style="color:${c.v===20?C.gold:'#ff7a7a'}">Natürliche ${c.v}</b>: ${esc(c.w||'')}</li>`).join('');
+ if(rfPrev!=null&&x.rf>rfPrev)hap+=`<li><b style="color:${C.wurzel}">Rang gestiegen</b>: +${x.rf-rfPrev} Rangpunkt${x.rf-rfPrev>1?'e':''}, also +${(x.rf-rfPrev)*4} Punkte</li>`;
+ if(!hap)hap='<li>Keine Kämpfe, keine 20 oder 1 und kein neuer Rangpunkt.</li>';
+ box.innerHTML=`<div class="pthead"><span class="dot" style="background:${P[p].c}"></span><h3>${esc(P[p].name)} nach Session ${s}</h3><span class="big" id="ptBig">${v}</span><span>Punkte ${d==null?'':`<span class="delta" style="color:${d>0?C.wurzel:d<0?'#ff7a7a':'var(--mute)'}">(${d>0?'+':''}${d} seit Session ${s-1})</span>`}</span>
+ <div class="ptnav"><button class="pill" data-go="-1" ${valid.indexOf(s)<=0?'disabled':''}>◀ Session davor</button><button class="pill" data-go="1" ${valid.indexOf(s)>=valid.length-1?'disabled':''}>Session danach ▶</button></div></div>
+ <div class="ptgrid"><div><p style="margin:0 0 8px;color:var(--mute);font-size:14px">So setzen sich die Punkte zusammen. Drück auf eine Zeile für die Erklärung.</p><div class="brk">${BRK.map(([k,n,f,m,ex])=>{const c=f(x),pv_=c*m;return`<button data-k="${k}" aria-expanded="${openK===k}"><span>${n} <span class="calc">${c} × ${m>0?m:'('+m+')'}</span></span><span class="val" style="color:${pv_>0?C.wurzel:pv_<0?'#ff7a7a':'var(--mute)'}">${pv_>0?'+':''}${pv_}</span><span class="bar"><i data-w="${Math.abs(pv_)/maxAbs*100}" style="background:${pv_<0?'#ff7a7a':P[p].c}"></i></span><span class="ex">${ex}</span></button>`}).join('')}</div></div>
+ <div class="happen"><h4>Was in Session ${s} dazugekommen ist</h4><ul>${hap}</ul></div></div>`;
+ if(anim){box.classList.remove('swap');void box.offsetWidth;box.classList.add('swap')}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll('.bar i').forEach(i=>i.style.width=i.dataset.w+'%')));
+ if(anim)countUp(document.getElementById('ptBig'),v);
+ drawLine();
+}
+document.getElementById('ptInfo').onclick=e=>{const g=e.target.closest('[data-go]');if(g){const valid=SES.filter(t=>pts(sel.p,t)!=null),i=valid.indexOf(sel.s)+ +g.dataset.go;if(valid[i])showPoint(sel.p,valid[i]);return}
+ const b=e.target.closest('.brk button');if(b){openK=openK===b.dataset.k?null:b.dataset.k;document.querySelectorAll('.brk button').forEach(x=>x.setAttribute('aria-expanded',x.dataset.k===openK))}};
+const pick=e=>{const g=e.target.closest('.hit');if(g){showPoint(g.dataset.p,+g.dataset.s);if(e.type!=='keydown')document.getElementById('ptInfo').scrollIntoView({behavior:'smooth',block:'nearest'})}};
+lc.addEventListener('click',pick);lc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+setTimeout(()=>{const lead=[...ACTIVE].sort((a,b)=>lastPts(b)-lastPts(a))[0];showPoint(lead,LAST,false)},0);
+// Erklärung
+const STEPS={
+ 1:'<b>Unten stehen die Sessions.</b> Von links nach rechts geht die Zeit: Session 1 bis Session '+LAST+'. Jeder Punkt auf einer Linie ist der Stand am Ende dieser Session.',
+ 2:'<b>Links stehen die Punkte.</b> Je höher ein Punkt, desto mehr Punkte hat der Spieler. Alles wird aufaddiert und nie zurückgesetzt, deshalb gehen die Linien fast immer nach oben. Runter geht es nur durch Niederlagen und natürliche 1.',
+ 3:'<b>Jede Farbe ist ein Spieler.</b> Eine steile Linie heißt: starke Session. Wo sich zwei Linien kreuzen, hat einer den anderen überholt, zum Beispiel Timo und Maxi an Marc vorbei in Session 5. Louis kam erst in Session 5 dazu, Oliwier (gestrichelt) war nur bis Session 4 Spieler.',
+ 4:'<b>Drück auf einen Punkt.</b> Unten siehst du dann, wie sich die Punkte zusammensetzen und was in der Session passiert ist. Mit den Namen über dem Graphen blendest du Spieler aus und ein.'};
+let tourT=null,stepNow=0;
+function setStep(n,auto){
+ stepNow=n;document.querySelectorAll('.steps button').forEach(b=>{const on=+b.dataset.step===n;b.setAttribute('aria-selected',on);b.classList.remove('run');if(on&&auto){void b.offsetWidth;b.classList.add('run')}});
+ const t=document.getElementById('stepText');t.innerHTML=STEPS[n]||'';t.classList.remove('swap');void t.offsetWidth;t.classList.add('swap');
+ chartBox.dataset.step=n;focusP=null;
+ if(n===3){drawLine();playChart()}
+ else if(n===4){const lead=[...ACTIVE].sort((a,b)=>lastPts(b)-lastPts(a))[0];focusP=lead;showPoint(lead,LAST);setTimeout(()=>{if(stepNow===4){focusP=null;drawLine()}},2600)}
+ else drawLine();
+}
+function stopTour(){clearTimeout(tourT);tourT=null;document.getElementById('tourBtn').textContent='▶ Erklärung abspielen'}
+document.querySelector('.steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;stopTour();setStep(+b.dataset.step,false)};
+document.getElementById('tourBtn').onclick=()=>{
+ if(tourT){stopTour();return}
+ document.getElementById('chartBox').scrollIntoView({behavior:'smooth',block:'center'});
+ document.getElementById('tourBtn').textContent='■ Stopp';let n=1;
+ const next=()=>{setStep(n,true);n++;tourT=n<=4?setTimeout(next,4300):setTimeout(stopTour,4300)};next();
+};
 {
  const head=`<tr><th>Platz</th>${SES.map(s=>`<th>Nach Session ${s}</th>`).join('')}</tr>`;
  const rank=SES.map(s=>PIDS.filter(p=>pts(p,s)!=null&&!(P[p].npcFrom&&s>=P[p].npcFrom)).sort((a,b)=>pts(b,s)-pts(a,s)));
@@ -990,5 +1131,13 @@ document.getElementById('moments').innerHTML=moments.map(m=>`<div class="mo" sty
 const towers=[['Turm der Glut',C.glut,'Angriffsmagie, Mut, Kampf','Marc, Oliwier'],['Turm der Strömung',C.strom,'Heilung, Schutz, Wasser & Wind','Maxi'],['Turm der Wurzel',C.wurzel,'Natur, Beschwörung, Alchemie','Louis'],['Turm des Schleiers',C.schleier,'Illusion, Verzauberung, Geheimnisse','Timo']];
 document.getElementById('towers').innerHTML=towers.map(([n,c,d,m])=>`<div class="tower" style="--c:${c}"><b style="color:${c}">${esc(n)}</b><p>${esc(d)}</p><div class="m">${esc(m)}</div></div>`).join('');
 }
+</script>
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.documentElement.classList.add('js-anim');
+ const els=[...document.querySelectorAll('section.band > .wrap > *')].filter(e=>e.offsetHeight>0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+ els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)return;e.classList.add('reveal');io.observe(e)});
+})();
 </script>
 </body>
