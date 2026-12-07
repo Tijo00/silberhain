@@ -48,7 +48,7 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 </style>
 <nav class="top"><div class="scroll">
 <a class="brand" href="#start">Silberhain</a>
-<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#neumond">Neumond-Nacht</a><a href="#akademie">Akademie-Ränge</a><a href="#charaktere">Alle Charaktere</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
+<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#karte">Karte</a><a href="#neumond">Neumond-Nacht</a><a href="#akademie">Akademie-Ränge</a><a href="#charaktere">Alle Charaktere</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
 </div></nav>
 
 <style>
@@ -359,6 +359,65 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 .place .t{font-size:14px;color:var(--mute)}
 .place ul{margin:8px 0 0;padding-left:18px}
 </style>
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;background:#0a0f19;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.swipe{display:none}
+@media(max-width:700px){.mapbox{overflow-x:auto;-webkit-overflow-scrolling:touch}#islandMap{width:780px!important;max-width:none}.swipe{display:block;position:sticky;left:0;bottom:0;width:100%;text-align:center;font-size:13px;color:var(--mute);padding:4px 0;background:rgba(10,15,25,.8)}}
+#islandMap .mpin.isl .nm{opacity:0;transition:opacity .2s}
+#islandMap .mpin.isl:hover .nm,#islandMap .mpin.isl:focus-visible .nm,#islandMap .mpin.isl.sel .nm{opacity:1}
+#islandMap{display:block;width:100%;height:auto}
+.mtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.mtools .lab{color:var(--mute);font-size:14px;align-self:center;margin-right:4px}
+.mf[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.mpin{cursor:pointer;outline:none}
+.mpin .pb{transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%}
+.mpin:hover .pb,.mpin:focus-visible .pb{transform:scale(1.25)}
+.mpin:focus-visible .hl{stroke:var(--gold);stroke-width:3}
+.mpin.off{opacity:.15;pointer-events:none}
+.mpin text{font:700 17px 'Alegreya Sans',sans-serif;paint-order:stroke;stroke:#0a0f19;stroke-width:5px;pointer-events:none}
+.mpin .pr{fill:none;stroke-width:3;opacity:0}
+.mpin.sel .pr{animation:pulsering 1.6s ease-out infinite}
+@keyframes pulsering{0%{r:14;opacity:.9}100%{r:40;opacity:0}}
+.js-anim #islandMap.pre .mpin{opacity:0;transform:translateY(-30px)}
+#islandMap .mpin{transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+.wave{stroke-dasharray:14 22;animation:wavemove 6s linear infinite}
+@keyframes wavemove{to{stroke-dashoffset:-72}}
+.wave.b{animation-duration:9s;animation-direction:reverse}
+.mist{animation:mist 18s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translateX(60px)}}
+.twin{animation:flick 3s ease-in-out infinite}
+.route{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.route.go{animation:routedraw 3.2s ease-in-out forwards}
+@keyframes routedraw{to{stroke-dashoffset:0}}
+.mapinfo{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:220px}
+.mapinfo.swap{animation:fadeup .4s ease}
+.mapinfo h3{margin:0;font-size:22px}
+.mapinfo .mt{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.mapinfo ul{margin:0;padding-left:18px}.mapinfo li{margin:4px 0}
+.mapinfo .who{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.mapinfo .who span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.plist{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.plist button{font:inherit;font-size:14px;color:var(--silver);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer}
+.plist button b{color:var(--gold);margin-right:4px}
+.plist button[aria-current=true]{border-color:var(--gold);color:var(--ink)}
+.plist button.off{opacity:.35}
+.mnote{color:var(--mute);font-size:14px;margin:10px 0 0}
+</style>
+<section class="band" id="karte"><div class="wrap">
+<h2>Karte von Silberhain</h2>
+<p class="lede">Die Insel im Silbersee und alles, was dort passiert ist. Drück auf einen Ort, um zu sehen, was dort los war. Mit den Knöpfen spielst du die Wege der Gang in der Neumond-Nacht ab.</p>
+<div class="mtools"><span class="lab">Zeigen:</span><button class="pill mf" data-f="alle" aria-pressed="true">Alle Orte</button><button class="pill mf" data-f="kampf" aria-pressed="false">⚔ Kämpfe</button><button class="pill mf" data-f="geheim" aria-pressed="false">🗝 Geheimnisse</button><button class="pill mf" data-f="alltag" aria-pressed="false">🏫 Schulalltag</button></div>
+<div class="mtools"><span class="lab">Neumond-Nacht:</span><button class="pill rt" data-r="marc">Marcs Weg</button><button class="pill rt" data-r="timo">Timos Weg</button><button class="pill rt" data-r="maxi">Maxis Weg</button><button class="pill rt" data-r="alle">Alle drei</button></div>
+<div class="mapgrid">
+<div class="mapbox" id="mapBox"><svg id="islandMap" class="pre" viewBox="0 0 1000 620" role="group" aria-label="Karte der Insel Silberhain im Silbersee. Orte sind anklickbar."></svg><span class="swipe">← wischen →</span></div>
+<div class="mapinfo" id="mapInfo" aria-live="polite"></div>
+</div>
+<div class="plist" id="plist"></div>
+<p class="mnote">Die Karte ist eine Skizze. Wo genau die Orte liegen, ist teils geschätzt. Bergenlowe, Sichelhain und die Fn-Zone liegen weit weg, die Richtung ist unbekannt.</p>
+</div></section>
+
 <section class="band" id="neumond"><div class="wrap">
 <h2>Die Neumond-Nacht: Was passiert ist</h2>
 <p class="lede">Die Nacht, in der die Ketten am schwächsten waren, und wie es an jedem Ort ausging.</p>
@@ -1032,6 +1091,103 @@ document.getElementById('places').innerHTML=places.map(p=>`<div class="place" st
 
 const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Kestra','Zwei Kurzschwerter, von Marc in der Revanche besiegt',3],['Brann','Thorne-Anhänger, will Marc herausfordern',3],['Timo','Die Gang',2,1],['Louis','Die Gang',2,1],['Maxi','Die Gang',2,1],['Marc','Die Gang',2,1]];
 document.getElementById('ranks').innerHTML=ranks.map(([n,d,s,us])=>`<div class="rk"><div><div class="nm">${esc(n)}</div><div class="ds">${esc(d)}</div></div><div class="b"><i class="${us?'us':''}" style="width:${s/7*100}%"></i></div><div class="st">${'★'+s}</div></div>`).join('');
+
+// ---------- Karte ----------
+{
+const MK={kampf:['⚔ Kampf','#ff7a7a'],geheim:['🗝 Geheimnis','#b48cff'],alltag:['🏫 Schulalltag','#5fd08a'],fern:['🧭 Ferne','#f2c14e']};
+const arenaF=fights.filter(f=>arena(f));
+const MP=[
+ {id:'ruine',n:'Ruine am Nordufer',x:560,y:62,k:'geheim',s:'Session 6',w:['Ithriel','Brenna','Halvard','Oliwier','Timo','Corvin'],l:['Hier endet die Neumond-Nacht: Ithriel nimmt Lord Varnhold gefangen','Corvin trinkt den geschlagenen Thorne aus und entkommt','Timo hat Corvin vorher das schlafende Blut gebracht']},
+ {id:'schilf',n:'Schilf am Nordufer',x:300,y:108,k:'kampf',s:'Session 6',w:['Timo','Varnholds Wache'],l:['Eine Wache schleicht Timo mit gezogenem Dolch nach','Schattenschritt hinter sie, Kalte Hand für 5: „Das war eine dumme Entscheidung.“']},
+ {id:'bucht',n:'Nordbucht',x:770,y:118,k:'geheim',s:'Session 6',w:['Timo','Fenrel','Maxi'],l:['Timo findet Fenrel verletzt am Steg','Fenrel: Die Glut-Leute haben Fennick','Am Tag danach sieht Maxi am Nordufer die Schülerin mit der Brandnarbe nach dem Schwert tauchen']},
+ {id:'see',n:'Kenterstelle auf dem See',x:430,y:178,k:'kampf',s:'Session 6',w:['Timo','Maxi','Thorne','Fennick','Pim'],l:['Seeschlacht: Timo kentert Thornes Boot mit dem Schattengriff','Maxi faltet sich übers Wasser, Magisches Geschoss für 14','Kritische Kalte Hand: Thorne auf 0 TP','Fennick und Pim gerettet','Eidbrecher liegt hier auf dem Seegrund. Auftrag für Marc und Maxi: hochholen']},
+ {id:'boot',n:'Bootshaus & Treppe',x:505,y:262,k:'kampf',s:'Session 6',w:['Marc','Thorne','Kael'],l:['Thorne will Marc zum Bootshaus locken','Marcs Schwerthieb mit Eidbrecher geht daneben','Glutfaust im Rücken, Marc flieht mit 1 TP, Thorne nimmt das Schwert','Oben fängt Kael ihn ab']},
+ {id:'buero',n:'Arbeitszimmer der Rektorin',x:560,y:300,k:'geheim',s:'Session 4 & 6',w:['Marc','Ithriel','Dario','Brandnarben-Schülerin'],l:['Hier hing Eidbrecher 200 Jahre an der Wand','Neumond: Thornes Glut-Schüler brennen Ithriels Siegel auf, alles ist jetzt Asche','Marc schlägt Dario K.O.','Ab jetzt hat Marc hier Stunden bei Ithriel, in der Asche']},
+ {id:'obs',n:'Altes Observatorium',x:445,y:285,k:'alltag',s:'Session 6',w:['Maxi','Halvard'],l:['Halvards Abendtraining: „Brechen statt Falten“','Lektion 1 geschafft: nur die mittlere von drei Kerzen gelöscht']},
+ {id:'glut',n:'Turm der Glut',x:378,y:330,k:'alltag',s:'ab Session 2',c:C.glut,w:['Marc','Oliwier','Brenna','Pim'],l:['Turm von Marc und Oliwier: Angriffsmagie, Mut, Kampf','Thorne war hier Magister und der Verräter','Marc ruft vor der ganzen Glut-Halle: „Kael sagt die Wahrheit! Thorne ist ein Lügner!“','Pim (15) ist jetzt bei Brenna']},
+ {id:'halle',n:'Große Halle',x:500,y:350,k:'alltag',s:'ab Session 1',w:['Ithriel','alle'],l:['Hier hängt die Rangliste, jede Woche neu','Aufnahmezeremonie und Verteilung auf die Türme','Ithriels Ankündigung und die Rangbelohnungen']},
+ {id:'strom',n:'Turm der Strömung',x:620,y:315,k:'geheim',s:'ab Session 2',c:C.strom,w:['Maxi','Halvard','Ondine','Lord Varnhold'],l:['Maxis Turm: Heilung, Schutz, Wasser und Wind','Im Kerker darunter sitzt Lord Varnhold, bewacht von Ondine und zwei Magistern','Varnhold bietet Timo eine neue Urkunde, wenn er ihn befreit. Timo meldet es Ithriel']},
+ {id:'mauer',n:'Terrassenmauer',x:690,y:288,k:'alltag',s:'Session 6',w:['Maxi'],l:['Maxis Raumriss mit einer natürlichen 20','Seitdem ist hier ein rundes Loch in der Mauer']},
+ {id:'kranken',n:'Krankenstation',x:668,y:372,k:'alltag',s:'ab Session 2',w:['Ondine','Sylwen','Aurelian','Louis'],l:['Ondine hat Maxi Wunden heilen beigebracht','Louis’ Schulter geflickt','Nach dem Labyrinth: Sylwen mit gebrochenem Bein, Aurelian erschöpft']},
+ {id:'biblio',n:'Bibliothek',x:440,y:388,k:'geheim',s:'Session 4 bis 6',w:['Timo','Marc','Maxi'],l:['Timo findet „Über Blutbande und Schattenpakte“, muss es persönlich an Aurelian zurückgeben','Marc liest „Über Pakte, Patrone und ihre Erben“','Maxi findet das Rezept für den Sternentau']},
+ {id:'mensa',n:'Mensa',x:560,y:372,k:'kampf',s:'Session 5',w:['Louis','Timo','Kaels Clique','Ondine'],l:['Die große Mensa-Prügelei','Ondines Strafe: Louis und Timo 3 Tage Küchendienst, die Clique eine Woche']},
+ {id:'laby',n:'Labyrinth & Die Tiefe',x:548,y:418,k:'geheim',s:'Session 1, 3 & 6',w:['Maxi','Timo','Marc','Sylwen','Aurelian','Corvin'],l:['Aufnahmeprüfung: Allianzkrone geholt, Federfall rettet Timo und Pell, Timo besiegt den Schlinger','Corvin flieht zur Tür unter dem Labyrinth','Neumond: Maxi berührt das Herz, die Verlorenen werden zerquetscht','Die Tür: sieben Ketten, fünf Schellen leer. Der Weg nach unten ist einen Mond lang zu']},
+ {id:'wurzel',n:'Turm der Wurzel',x:390,y:435,k:'alltag',s:'ab Session 2',c:C.wurzel,w:['Louis','Magistra Eichel','Orvin'],l:['Louis’ Turm: Natur, Beschwörung, Alchemie','Magistra Eichel tauscht Silberschilf gegen Mondkresse','Orvin forscht mit Louis am Infiniti-Kristall, Maxis Giftprüfung abgebrochen']},
+ {id:'schleier',n:'Turm des Schleiers',x:625,y:438,k:'geheim',s:'ab Session 2',c:C.schleier,w:['Timo','Fennick'],l:['Timos Turm: Illusion, Verzauberung, Wissen, Geheimnisse','Fennick leitet ihn, Timo war ihr Spion gegen Corvin']},
+ {id:'grube',n:'Die Grube (Arena)',x:500,y:458,k:'kampf',s:'ab Session 2',w:['Brenna','alle'],arena:1,l:[]},
+ {id:'steg',n:'Steg der Stimmen & Ufer',x:500,y:560,k:'kampf',s:'Session 1 & 4',w:['Marc','Maxi','Timo','Pell','Kael'],l:['Ankunft über den Steg der Stimmen, Pell aus dem See gerettet','Erste Begegnung mit Kael Varnhold','Namensverlesung am Ufer, die Entführung von Marc wird abgewehrt']},
+ {id:'berg',n:'Dorf Bergenlowe',x:90,y:575,k:'fern',s:'Session 4 bis 6',w:['Timo','Gerrit Kalk','Lady Varnhold'],l:['Timos Heimat, jetzt ist er dort Grundherr (etwa 120 Seelen, Mühle, Felder)','7 Reiter unter Hauptmann Gerrit Kalk halten das Dorf als Pfand','Timo will Varnhold gegen das Dorf tauschen, mit Eidbann als Garantie']},
+ {id:'sichel',n:'Sichelhain am Mondsee',x:915,y:575,k:'fern',s:'vor 17 Jahren',w:['Maxi','Halvard','Liora'],l:['Lunari-Siedlung, Maxis Herkunft','Halvard war vor 17 Jahren bei den Jägern dort und hat Maxi als Baby gerettet','Liora ließ sich freiwillig an die Kette binden']},
+ {id:'fn',n:'Die Fn-Zone',x:915,y:45,k:'fern',s:'Louis’ Heimat',w:['Louis','Tobias'],l:['Louis kommt von hier','Er sucht ein Heilmittel für seinen kranken Bruder Tobias']}
+];
+const OUT=['ruine','schilf','bucht','see','steg','berg','sichel','fn'],IC=[520,365],IS=1.22;
+MP.forEach((p,i)=>{p.i=i+1;p.isl=!OUT.includes(p.id);if(p.isl){p.x=Math.round(IC[0]+(p.x-IC[0])*IS);p.y=Math.round(IC[1]+(p.y-IC[1])*IS)}});
+const ip=id=>{const p=MP.find(x=>x.id===id);return p.x+','+p.y};
+const grube=MP.find(p=>p.id==='grube');
+grube.l=[`${arenaF.length} Arena-Kämpfe fanden hier statt, die neuesten:`,...arenaF.slice().sort((a,b)=>b.s-a.s).slice(0,6).map(f=>`S${f.s}: ${f.t} (${RT[f.r]})`)];
+const ROUTES={
+ marc:{c:C.glut,get d(){return `M${ip('buero')} Q 560,250 ${ip('boot')} Q 400,250 ${ip('glut')}`},t:'Marcs Neumond-Nacht: Arbeitszimmer → Treppe zum Bootshaus (Thorne) → Glut-Halle, wo er Thorne entlarvt.'},
+ timo:{c:C.schleier,get d(){return `M${ip('schilf')} Q 380,120 ${ip('see')} T ${ip('ruine')}`},t:'Timos Neumond-Nacht: Schilf (Wache) → raus auf den See (Seeschlacht, Fennick gerettet) → Ruine am Nordufer.'},
+ maxi:{c:C.strom,get d(){return `M${ip('laby')} Q 640,440 ${ip('kranken')} Q 700,220 ${ip('see')}`},t:'Maxis Neumond-Nacht: Labyrinth → Krankenstation (Sylwen & Aurelian) → übers Wasser gefaltet zur Seeschlacht.'}
+};
+const svg=document.getElementById('islandMap');
+const mtn=(x,b,w,hh)=>`<path d="M${x-w},${b} L${x},${b-hh} L${x+w},${b}Z" fill="#1b2435"/><path d="M${x},${b-hh} L${x+w*.35},${b-hh*.65} L${x+w*.12},${b-hh*.7} L${x-w*.1},${b-hh*.62}Z" fill="#cfd8e6" opacity=".45"/>`;
+let base=`<defs><radialGradient id="lakeG" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#16324f"/><stop offset="1" stop-color="#0d1e33"/></radialGradient><linearGradient id="isl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a2e"/><stop offset="1" stop-color="#1c2a22"/></linearGradient></defs>
+<rect width="1000" height="620" fill="#121a26"/>`;
+[[60,620,80,140],[170,620,70,110],[830,620,90,150],[950,620,70,120],[40,150,60,110],[960,200,60,130],[150,40,70,90],[860,60,60,80]].forEach(a=>base+=mtn(...a));
+for(let i=0;i<40;i++)base+=`<circle class="twin" style="animation-delay:${(i*0.37%3).toFixed(2)}s" cx="${(i*97)%1000}" cy="${(i*53)%40+4}" r="${i%3?1:1.6}" fill="#cfd8e6" opacity=".7"/>`;
+base+=`<path d="M60,150 C 80,90 220,100 340,110 C 460,120 560,95 700,110 C 840,125 950,170 940,300 C 930,430 900,520 760,545 C 620,570 380,575 240,550 C 110,525 40,420 50,300 C 52,230 50,190 60,150Z" fill="url(#lakeG)" stroke="#2d4a6b" stroke-width="3"/>`;
+for(let i=0;i<9;i++){const y=150+i*45,x=90+(i%3)*25;base+=`<path class="wave${i%2?' b':''}" d="M${x},${y} q 40,-8 80,0 t 80,0 t 80,0" fill="none" stroke="#4fb3ff" stroke-opacity=".22" stroke-width="2"/>`;base+=`<path class="wave${i%2?'':' b'}" d="M${x+520},${y+10} q 40,-8 80,0 t 80,0" fill="none" stroke="#4fb3ff" stroke-opacity=".18" stroke-width="2"/>`}
+// Schilf
+for(let i=0;i<14;i++){const x=270+i*5;base+=`<path d="M${x},122 q ${i%2?3:-3},-14 ${i%2?1:-1},-26" stroke="#5fd08a" stroke-opacity=".6" stroke-width="2" fill="none"/>`}
+// Insel
+base+=`<g transform="translate(${IC[0]},${IC[1]}) scale(${IS}) translate(${-IC[0]},${-IC[1]})">`;
+base+=`<path d="M340,330 C 330,270 420,240 500,245 C 590,240 690,260 715,320 C 735,385 700,455 625,475 C 560,492 440,492 380,468 C 325,445 345,380 340,330Z" fill="url(#isl)" stroke="#3d5544" stroke-width="3"/>`;
+// Steg
+base+=`<path d="M500,515 L500,578" stroke="#8a6a4a" stroke-width="10"/><path d="M500,515 L500,578" stroke="#b08a60" stroke-width="10" stroke-dasharray="3 9"/>`;
+// Ruine
+base+=`<g fill="#3a4458"><rect x="535" y="40" width="10" height="28"/><rect x="552" y="48" width="10" height="20"/><rect x="570" y="36" width="10" height="32"/><rect x="530" y="66" width="56" height="6"/></g>`;
+// Türme & Halle
+const tower=(x,y,c)=>`<rect x="${x-9}" y="${y-44}" width="18" height="44" fill="#2a3347"/><path d="M${x-12},${y-44} L${x},${y-66} L${x+12},${y-44}Z" fill="${c}" opacity=".85"/><rect class="glow" x="${x-3}" y="${y-34}" width="6" height="8" fill="${c}"/>`;
+base+=`<rect x="470" y="320" width="60" height="34" fill="#2a3347"/><path d="M464,320 L500,296 L536,320Z" fill="#3a4560"/><rect class="glow" x="494" y="332" width="12" height="14" fill="#f2c14e"/>`;
+base+=tower(378,322,C.glut)+tower(620,307,C.strom)+tower(390,427,C.wurzel)+tower(625,430,C.schleier);
+base+=`<ellipse cx="500" cy="450" rx="30" ry="12" fill="none" stroke="#5a4a3a" stroke-width="5"/></g>`;
+base+=`<g class="mist" opacity=".14"><ellipse cx="240" cy="260" rx="160" ry="22" fill="#cfd8e6"/><ellipse cx="760" cy="420" rx="150" ry="18" fill="#cfd8e6"/></g>`;
+base+=`<text x="210" y="300" fill="#4fb3ff" fill-opacity=".45" font-family="Cinzel,serif" font-size="26" letter-spacing="6">SILBERSEE</text>`;
+let routes='<g id="mRoutes">'+Object.entries(ROUTES).map(([k,r])=>`<path class="route" data-r="${k}" pathLength="1" d="${r.d}" stroke="${r.c}" opacity="0"/><circle id="rd-${k}" r="8" fill="${r.c}" stroke="#fff" stroke-width="2" opacity="0"><animateMotion id="am-${k}" dur="3.2s" begin="indefinite" fill="freeze" keyTimes="0;1" keyPoints="0;1" calcMode="spline" keySplines=".45 0 .55 1" path="${r.d}"/></circle>`).join('')+'</g>';
+const pinsSvg=()=>MP.map(p=>{const col=p.c||MK[p.k][1];return`<g class="mpin${p.isl?' isl':''}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}" transform="translate(${p.x},${p.y})" style="transition-delay:${(p.i*0.05).toFixed(2)}s"><circle class="pr" r="14" stroke="${col}"/><circle r="28" fill="transparent"/><g class="pb"><path class="hl" d="M0,0 C -11,-14 -14,-20 -14,-27 A 14 14 0 1 1 14,-27 C 14,-20 11,-14 0,0Z" fill="${col}" stroke="#0a0f19" stroke-width="2"/><text y="-21" text-anchor="middle" fill="#0a0f19" style="stroke:none;font-size:15px">${p.i}</text></g><text class="nm" x="${p.x>800?-18:18}" y="-22" text-anchor="${p.x>800?'end':'start'}" fill="#e8ecf3">${esc(p.n)}</text></g>`}).join('');
+let filt='alle',selId=null;
+function drawMap(){svg.innerHTML=base+routes+'<g id="mPins">'+pinsSvg()+'</g>';applyFilter();markSel()}
+function applyFilter(){svg.querySelectorAll('.mpin').forEach(g=>{const p=MP.find(x=>x.id===g.dataset.id);g.classList.toggle('off',filt!=='alle'&&p.k!==filt&&p.k!=='fern')});document.querySelectorAll('#plist button').forEach(b=>{const p=MP.find(x=>x.id===b.dataset.id);b.classList.toggle('off',filt!=='alle'&&p.k!==filt&&p.k!=='fern')})}
+function markSel(){svg.querySelectorAll('.mpin').forEach(g=>g.classList.toggle('sel',g.dataset.id===selId));document.querySelectorAll('#plist button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===selId));const g=svg.querySelector(`.mpin[data-id="${selId}"]`);if(g)g.parentNode.appendChild(g)}
+// Namen nur auf großen Bildschirmen
+
+document.getElementById('plist').innerHTML=MP.map(p=>`<button data-id="${p.id}"><b>${p.i}</b>${esc(p.n)}</button>`).join('');
+const PC={Marc:C.glut,Maxi:C.strom,Timo:C.schleier,Louis:C.wurzel,Oliwier:C.npc};
+function showPlace(id,anim=true){
+ selId=id;const p=MP.find(x=>x.id===id),box=document.getElementById('mapInfo');
+ box.innerHTML=`<div class="mt" style="color:${p.c||MK[p.k][1]}">${MK[p.k][0]} · ${esc(p.s)}</div><h3>${p.i}. ${esc(p.n)}</h3><ul style="margin-top:10px">${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="who">${p.w.map(n=>`<span${PC[n]?` style="border-color:${PC[n]};color:${PC[n]}"`:''}>${esc(n)}</span>`).join('')}</div>`;
+ if(anim){box.classList.remove('swap');void box.offsetWidth;box.classList.add('swap')}
+ markSel();
+}
+svg.addEventListener('click',e=>{const g=e.target.closest('.mpin');if(g){showPlace(g.dataset.id);if(innerWidth<900)document.getElementById('mapInfo').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.mpin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showPlace(g.dataset.id)}});
+document.getElementById('plist').onclick=e=>{const b=e.target.closest('button');if(b)showPlace(b.dataset.id)};
+document.querySelectorAll('.mf').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.mf').forEach(x=>x.setAttribute('aria-pressed',x===b));applyFilter()});
+function playRoute(k){
+ const ks=k==='alle'?Object.keys(ROUTES):[k];
+ svg.querySelectorAll('.route').forEach(r=>{r.classList.remove('go');r.style.opacity=0});
+ svg.querySelectorAll('[id^="rd-"]').forEach(c=>c.setAttribute('opacity',0));
+ void svg.getBoundingClientRect();
+ ks.forEach(x=>{const r=svg.querySelector(`.route[data-r="${x}"]`);r.style.opacity=.9;r.classList.add('go');const c=document.getElementById('rd-'+x);c.setAttribute('opacity',1);try{document.getElementById('am-'+x).beginElement()}catch(_){}});
+ const box=document.getElementById('mapInfo');box.innerHTML=`<div class="mt">🌑 Neumond-Nacht · Session 6</div><h3>${k==='alle'?'Alle drei Wege':esc(P[k].name)+'s Weg'}</h3><ul style="margin-top:10px">${ks.map(x=>`<li style="color:${ROUTES[x].c}"><span style="color:var(--ink)">${esc(ROUTES[x].t)}</span></li>`).join('')}</ul><p class="mt" style="margin-top:12px">Die Wege sind ungefähr eingezeichnet. Drück auf einen Ort für die Details.</p>`;
+ box.classList.remove('swap');void box.offsetWidth;box.classList.add('swap');selId=null;markSel();
+}
+document.querySelectorAll('.rt').forEach(b=>b.onclick=()=>playRoute(b.dataset.r));
+drawMap();showPlace('see',false);
+{const mb=document.getElementById('mapBox');if(mb.scrollWidth>mb.clientWidth)mb.scrollLeft=(mb.scrollWidth-mb.clientWidth)/2}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){setTimeout(()=>svg.classList.remove('pre'),150);o.disconnect()}},{threshold:.25}).observe(svg);
+}
 
 // Alle Charaktere: [Name, Gruppe, Volk/Rolle, Turm, Rang, Verhältnis, Status, Beschreibung, erste Session]
 const REL={Gang:C.gold,Verbündet:C.wurzel,Feind:'#ff7a7a',Neutral:C.npc,Unklar:C.schleier,Tot:'#6b7895'};
