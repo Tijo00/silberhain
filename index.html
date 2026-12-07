@@ -360,6 +360,8 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 @keyframes fbreath{50%{transform:scale(1.006,1.014)}}
 .figsvg .cloak{animation:fsway 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
 .figsvg .hairb{animation:fsway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.figsvg .hairf{animation:hairf 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes hairf{50%{transform:skewX(1.2deg) scaleY(1.01)}}
 @keyframes fsway{50%{transform:skewX(2.2deg)}}
 .figsvg .tail{animation:ftail 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
 @keyframes ftail{50%{transform:rotate(-7deg)}}
@@ -1430,7 +1432,15 @@ const FIGDEF={
   armR:'down', fx:`<g class="orb"><circle cx="70" cy="196" r="15" fill="url(#og-ID)"/><circle cx="70" cy="196" r="6" fill="#0a0612"/></g>`+[0,1,2,3].map(i=>`<path class="tend" style="animation-delay:${-i*.7}s" d="M${70+i*30},382 C${60+i*30},350 ${86+i*30},336 ${72+i*30},${300-i*6}" fill="none" stroke="#2a1a3a" stroke-width="6" stroke-linecap="round" opacity=".85"/>`).join(''),
   armL:'cast'},
  maxi:{c:'#4fb3ff',skin:'#a3abbb',skinD:'#737b8c',robe:'#4a4f5a',robeL:'#666b76',robeD:'#33363e',trim:'#4fb3ff',pants:'#2f5fb8',boot:'#5fb8e8',cloak:'none',belt:'#1e1e24',scale:1,head:'h',ears:'tief',eyes:'#f4f8ff',bigEyes:1,pupil:'#c8d4ea',jacket:1,
-  hair:`<path d="M96,76 C88,50 100,32 120,31 C140,32 152,50 144,76 C142,64 138,56 132,52 C128,48 124,44 120,40 C116,44 112,48 108,52 C102,56 98,64 96,76Z" fill="#bcb39b"/><path d="M120,40 C114,46 106,52 100,62 M120,40 C126,46 134,52 140,62 M120,40 C112,48 104,58 98,70 M120,40 C128,48 136,58 142,70" stroke="#948b74" stroke-width="1.6" fill="none"/><path d="M120,33 v8" stroke="#8a816a" stroke-width="1.5"/><path d="M96,70 C94,78 96,84 98,88 M144,70 C146,78 144,84 142,88" stroke="#bcb39b" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+  hairBack:`<g class="hairb"><path d="M95,58 C84,80 82,106 86,124 C90,130 95,126 99,132 C103,126 108,131 112,126 L128,126 C132,131 137,126 141,132 C145,126 150,130 154,124 C158,106 156,80 145,58Z" fill="#a89f86"/><path d="M90,90 C88,104 90,116 92,124 M150,90 C152,104 150,116 148,124" stroke="#8a816a" stroke-width="1.5" fill="none"/></g>`,
+  hair:`<g class="hairf"><circle cx="103" cy="44" r="8" fill="#bcb39b"/><circle cx="111" cy="36" r="8" fill="#bcb39b"/><circle cx="129" cy="36" r="8" fill="#bcb39b"/><circle cx="137" cy="44" r="8" fill="#bcb39b"/><circle cx="120" cy="34" r="7" fill="#bcb39b"/>
+  <path d="M120,34 C104,33 93,44 93,62 C91,78 94,94 90,108 C95,112 99,107 102,112 C105,104 102,92 104,80 C106,66 112,52 120,42Z" fill="#bcb39b"/>
+  <path d="M120,34 C136,33 147,44 147,62 C149,78 146,94 150,108 C145,112 141,107 138,112 C135,104 138,92 136,80 C134,66 128,52 120,42Z" fill="#bcb39b"/>
+  <path d="M120,31 v12" stroke="#857c66" stroke-width="1.8"/>
+  <path d="M118,42 C110,54 104,68 101,92 M114,40 C104,52 97,70 95,98 M122,42 C130,54 136,68 139,92 M126,40 C136,52 143,70 145,98" stroke="#9a917a" stroke-width="1.4" fill="none"/>
+  <path d="M116,38 C108,46 103,56 100,70 M124,38 C132,46 137,56 140,70" stroke="#ddd6c0" stroke-width="1.6" fill="none" opacity=".8"/>
+  <path d="M91,74 q-7,4 -2,11 M149,74 q7,4 2,11 M92,104 q-5,7 2,10 M148,104 q5,7 -2,10" stroke="#bcb39b" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
+
 
 
   horns:'',tail:'',back:'',item:'',front:'',
