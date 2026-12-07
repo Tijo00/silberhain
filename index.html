@@ -61,12 +61,53 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 .scene{width:100%;height:auto;display:block;margin-top:10px}
 .glow{animation:flick 4s ease-in-out infinite}
 @keyframes flick{50%{opacity:.55}}
+
+.hero3d .h3-cam{position:absolute;inset:0;animation:kenburns 26s ease-in-out infinite alternate;transform-origin:52% 60%}
+.hero3d .h3-cam img{animation:none}
+.hero3d{cursor:pointer}
+.h3-aura{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;overflow:visible}
+.au-circ{transform-box:fill-box;transform-origin:center;animation:auSpin 40s linear infinite;opacity:.6}
+@keyframes auSpin{to{transform:rotate(360deg)}}
+.au-wave{transform-box:fill-box;transform-origin:center;animation:auWave 4s ease-out infinite;opacity:0}
+@keyframes auWave{0%{transform:scale(.3);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.au-pil{animation:auPil 3s ease-in-out infinite;animation-delay:var(--k);transform-box:fill-box;transform-origin:bottom}
+@keyframes auPil{0%,100%{opacity:.25;transform:scaleX(.6)}50%{opacity:.85;transform:scaleX(1.4)}}
+.au-halo{animation:auHalo 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes auHalo{50%{transform:scale(1.18);opacity:.6}}
+.au-moon{animation:auBob 9s ease-in-out infinite}
+@keyframes auBob{50%{transform:translateY(8px)}}
+.au-fl{stroke-linejoin:round;stroke-linecap:round}
+.au-p{animation:auRise var(--d) linear infinite;animation-delay:var(--k)}
+@keyframes auRise{0%{transform:translate(0,0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-340px) rotate(180deg);opacity:0}}
+.au-txt{font:700 54px Cinzel,serif;fill:#fff3c4;filter:drop-shadow(0 0 10px #f2c14e);animation:auTxt 1.3s ease-out forwards}
+@keyframes auTxt{0%{transform:translateY(0) scale(.4);opacity:0}20%{transform:translateY(-20px) scale(1.15);opacity:1}100%{transform:translateY(-150px) scale(1);opacity:0}}
+.au-burst{transform-box:fill-box;transform-origin:center;animation:auBurst .9s ease-out forwards}
+@keyframes auBurst{from{transform:scale(.1);opacity:1}to{transform:scale(3);opacity:0}}
+.hero3d.flare .h3-aura{filter:brightness(1.25)}
+.hero3d.flare{animation:auShake .45s}
+@keyframes auShake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,0)}}
+.h3-hint{position:absolute;left:max(5vw,16px);bottom:14%;font-size:12px;letter-spacing:.08em;color:#ffe9a6;background:rgba(8,12,20,.55);border:1px solid rgba(242,193,78,.35);border-radius:999px;padding:4px 10px;animation:flick 3s ease-in-out infinite}
+.hero h1{animation:auH1 4s ease-in-out infinite}
+@keyframes auH1{0%,100%{text-shadow:0 0 18px rgba(242,193,78,.35),0 0 2px rgba(242,193,78,.5)}50%{text-shadow:0 0 34px rgba(242,193,78,.75),0 0 70px rgba(180,140,255,.45),0 0 3px #fff}}
+@media (max-width:640px){.hero3d{aspect-ratio:4/3!important}.hero3d .h3-cam img{object-position:50% 50%}.h3-hint{display:none}.h3-tag{font-size:10px;bottom:16%}}
+@media (prefers-reduced-motion:reduce){.hero3d .h3-cam,.au-circ,.au-wave,.au-pil,.au-halo,.au-moon,.au-p,.hero h1{animation:none}}
 </style>
 <header class="hero" id="start"><div class="wrap">
 <h1>Die Akademie von Silberhain</h1>
 <p class="sub">Die Chronik der Gang: Storyline, Charaktere, Werte und die Frage, wer von euch wirklich der Beste ist.</p>
 <div class="meta"><span class="tag">Stand: nach Session 6</span><span class="tag">Marc, Maxi & Timo jetzt Stufe 3</span><span class="tag">Neumond überstanden</span><span class="tag">Spielleiter: Claude</span></div>
-<div class="hero3d"><img src="img/akademie.webp" alt="3D-Render: Die Akademie von Silberhain bei Nacht, vier leuchtende Türme auf einer Insel im Silbersee, davor der Steg der Stimmen mit Laternen" width="1920" height="820"><div class="h3-tw" aria-hidden="true"></div><span class="h3-tag">3D · gebaut in Blender</span></div>
+<div class="hero3d" id="h3"><div class="h3-cam"><img src="img/akademie_ink.webp" alt="Die Akademie von Silberhain bei Nacht: 3D-Render in Blender mit gezeichneten Umrisslinien, vier leuchtende Türme mit gezeichneter Aura, ein Magiekreis auf dem See" width="1920" height="820">
+<svg class="h3-aura" viewBox="0 0 1920 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="auMoon"><stop offset=".35" stop-color="#f6e7b0" stop-opacity=".55"/><stop offset="1" stop-color="#f6e7b0" stop-opacity="0"/></radialGradient>
+<path id="auRing" d="M0,-470 A470,470 0 1 1 -.1,-470"/></defs>
+<g class="au-moon"><circle cx="300" cy="150" r="120" fill="url(#auMoon)" class="au-halo"/><path d="M330,95 A62,62 0 1 0 330,205 A48,48 0 1 1 330,95Z" fill="#f4ecd0" stroke="#1a2440" stroke-width="3" stroke-linejoin="round"/><path d="M262,128 l14,4 M258,152 l16,1 M266,176 l13,-4" stroke="#c9b98a" stroke-width="2.5" stroke-linecap="round"/></g>
+<g transform="translate(946,672) scale(1,.2)"><g class="au-circ">
+<circle r="520" fill="none" stroke="#f2c14e" stroke-width="5"/><circle r="500" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="4 14"/><circle r="430" fill="none" stroke="#f2c14e" stroke-width="3"/>
+<text font-family="Cinzel,serif" font-size="44" fill="#f2c14e" letter-spacing="10"><textPath href="#auRing">SILBERHAIN ✦ GLUT ✦ STRÖMUNG ✦ WURZEL ✦ SCHLEIER ✦ SILBERHAIN ✦ GLUT ✦ STRÖMUNG ✦ WURZEL ✦ SCHLEIER ✦</textPath></text>
+<path d="M0,-430 L372,215 L-372,215Z M0,430 L372,-215 L-372,-215Z" fill="none" stroke="#f2c14e" stroke-width="2.5"/></g>
+<circle class="au-wave" r="520" fill="none" stroke="#f2c14e" stroke-width="10"/><circle class="au-wave" r="520" fill="none" stroke="#f2c14e" stroke-width="10" style="animation-delay:-2s"/></g>
+<rect class="au-pil" x="728" y="-40" width="10" height="258" fill="url(#auPil0)" style="--k:0.0s"/><linearGradient id="auPil0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".9"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></linearGradient><rect class="au-pil" x="813" y="-40" width="10" height="318" fill="url(#auPil1)" style="--k:0.7s"/><linearGradient id="auPil1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5fd08a" stop-opacity=".9"/><stop offset="1" stop-color="#5fd08a" stop-opacity="0"/></linearGradient><rect class="au-pil" x="1095" y="-40" width="10" height="235" fill="url(#auPil2)" style="--k:1.4s"/><linearGradient id="auPil2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b48cff" stop-opacity=".9"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></linearGradient><rect class="au-pil" x="1155" y="-40" width="10" height="223" fill="url(#auPil3)" style="--k:2.0999999999999996s"/><linearGradient id="auPil3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4fb3ff" stop-opacity=".9"/><stop offset="1" stop-color="#4fb3ff" stop-opacity="0"/></linearGradient><g id="auFl"></g><g id="auPt"></g><g id="auPop"></g>
+</svg></div><div class="h3-tw" aria-hidden="true"></div><span class="h3-tag">2D × 3D · Blender + gezeichnete Aura</span><span class="h3-hint">Tippe aufs Bild für Aura ✦</span></div>
 </div></header>
 
 <style>
@@ -2357,9 +2398,25 @@ const st=document.getElementById('drStage'),say=document.getElementById('drSay')
 document.getElementById('drBtn').onclick=()=>{say.textContent=SAY[si++%SAY.length];say.classList.remove('on');void say.offsetWidth;say.classList.add('on');st.classList.remove('roar');void st.offsetWidth;st.classList.add('roar')};
 // Ripple
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.pill');if(!b||RMq)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='rip';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),650)});
+
+// Aura im Titelbild (2D-Zeichentrick-Flackern)
+{const TW=[[733, 228, 50, "#ff6a3d"], [818, 288, 42, "#5fd08a"], [1100, 205, 30, "#b48cff"], [1160, 193, 50, "#4fb3ff"]],fl=document.getElementById('auFl'),pt=document.getElementById('auPt'),pop=document.getElementById('auPop'),h3=document.getElementById('h3'),NS='http://www.w3.org/2000/svg',RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let boost=0;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function flame(x,tip,hw,s){const base=668,top=tip-150*s-rnd(0,50)*s,N=11,L=[],Rr=[];for(let i=0;i<=N;i++){const t=i/N,y=base-(base-top)*t,w=(hw+26*s)*(1-Math.pow(t,1.8)*.92),sp=i%2?rnd(12,40)*s:0,dy=i%2?-rnd(8,26):0;L.push([x-w-sp,y+dy]);Rr.unshift([x+w+(i%2?rnd(12,40)*s:0),y+(i%2?-rnd(8,26):0)])}L.push([x+rnd(-12,12),top-rnd(10,50)*s]);return'M'+L.concat(Rr).map(p=>p[0].toFixed(0)+','+p[1].toFixed(0)).join('L')+'Z'}
+const P=[];TW.forEach(([x,t,w,c])=>{[[1.25,.05,.45,4],[1,.08,.8,3],[.6,.28,.9,2]].forEach(([s,fo,so,sw],j)=>{const e=document.createElementNS(NS,'path');e.setAttribute('class','au-fl');e.setAttribute('fill',j==2?'#fff':c);e.setAttribute('fill-opacity',j==2?.05:fo);e.setAttribute('stroke',j==2?'#fff':c);e.setAttribute('stroke-opacity',so);e.setAttribute('stroke-width',sw);fl.appendChild(e);P.push([e,x,t,w,s])})});
+function draw(){P.forEach(([e,x,t,w,s])=>e.setAttribute('d',flame(x,t,w,s*(1+boost))))}
+draw();
+if(!RM){let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(h3);setInterval(()=>{if(vis&&!document.hidden){draw();if(boost>0)boost=Math.max(0,boost-.08)}},110);
+ TW.forEach(([x,t,w,c])=>{for(let k=0;k<7;k++){const d=document.createElementNS(NS,'path');d.setAttribute('d','M0,-9L6,0L0,9L-6,0Z');d.setAttribute('fill',c);d.setAttribute('class','au-p');d.setAttribute('transform',`translate(${(x+rnd(-w-20,w+20)).toFixed(0)},${rnd(420,650).toFixed(0)})`);const g=document.createElementNS(NS,'g');g.setAttribute('transform',d.getAttribute('transform'));d.removeAttribute('transform');d.style.cssText=`--d:${rnd(3,6).toFixed(1)}s;--k:-${rnd(0,6).toFixed(1)}s;--x:${rnd(-40,40).toFixed(0)}px`;g.appendChild(d);pt.appendChild(g)}});
+ const SAY=['+1000 AURA','AURA MAX','+∞ AURA','SILBERHAIN AURA','+500 AURA'];
+ h3.addEventListener('click',e=>{const r=h3.getBoundingClientRect(),sc=Math.max(r.width/1920,r.height/820),ox=(r.width-1920*sc)/2,oy=(r.height-820*sc)/2,x=(e.clientX-r.left-ox)/sc,y=(e.clientY-r.top-oy)/sc;boost=.9;draw();
+  const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('class','au-txt');t.textContent=SAY[Math.floor(Math.random()*SAY.length)];pop.appendChild(t);
+  const b=document.createElementNS(NS,'circle');b.setAttribute('cx',x);b.setAttribute('cy',y);b.setAttribute('r',60);b.setAttribute('fill','none');b.setAttribute('stroke','#f2c14e');b.setAttribute('stroke-width',8);b.setAttribute('class','au-burst');pop.appendChild(b);
+  h3.classList.remove('flare');void h3.offsetWidth;h3.classList.add('flare');setTimeout(()=>{t.remove();b.remove()},1400);setTimeout(()=>h3.classList.remove('flare'),900)})}
+}
 // Hero Parallax
-if(!RMq){const h1=document.querySelector('.hero h1'),sub=document.querySelector('.hero .sub'),meta=document.querySelector('.hero .meta'),img=document.querySelector('.hero3d img');let tk=false;
-addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,900);h1.style.transform=`translateY(${y*.35}px)`;h1.style.opacity=1-y/600;sub.style.transform=`translateY(${y*.25}px)`;sub.style.opacity=1-y/500;meta.style.transform=`translateY(${y*.18}px)`;if(img)img.parentElement.style.transform=`translateY(${y*.12}px)`;tk=false})},{passive:true})}
+if(!RMq){const h1=document.querySelector('.hero h1'),sub=document.querySelector('.hero .sub'),meta=document.querySelector('.hero .meta'),img=document.querySelector('.hero3d .h3-cam');let tk=false;
+addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,900);h1.style.transform=`translateY(${y*.35}px)`;h1.style.opacity=1-y/600;sub.style.transform=`translateY(${y*.25}px)`;sub.style.opacity=1-y/500;meta.style.transform=`translateY(${y*.18}px)`;if(img)img.parentElement.style.translate=`0 ${y*.12}px`;if(0)img.parentElement.style.transform=`translateY(${y*.12}px)`;tk=false})},{passive:true})}
 }
 // ---------- Animationen ab Kampfarchiv ----------
 {
