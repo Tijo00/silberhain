@@ -308,15 +308,48 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.card .head{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
-.card .head h3{margin:0;font-size:22px}
+.card{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,var(--bg2)),var(--bg2) 260px);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:20px;overflow:hidden;box-shadow:0 0 0 rgba(0,0,0,0)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.9}
+.card:hover{box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.card.npc{filter:saturate(.75)}
+.card .head{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center}
+.pwrap{position:relative}
+.portrait{width:132px;height:132px;display:block;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c) 45%,transparent))}
+.portrait .ring{stroke-dasharray:6 5;animation:ringspin 30s linear infinite;transform-origin:80px 80px}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+.portrait .breathe{animation:breathe2 5s ease-in-out infinite;transform-origin:80px 160px}
+@keyframes breathe2{50%{transform:translateY(-2px) scale(1.012)}}
+.portrait .eg{animation:eyeglow 3s ease-in-out infinite,blink 6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes eyeglow{50%{filter:drop-shadow(0 0 4px currentColor) brightness(1.4)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.portrait .pt{animation:rise 5s linear infinite;animation-delay:calc(var(--d)*-1);opacity:0}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--x),-150px);opacity:0}}
+.portrait .wisp{fill:none;stroke-width:5;stroke-linecap:round;opacity:.35;animation:wisp 6s ease-in-out infinite}
+@keyframes wisp{50%{transform:translateY(-8px);opacity:.6}}
+.portrait .raven{animation:bob 4s ease-in-out infinite;transform-origin:126px 120px}
+@keyframes bob{50%{transform:rotate(-4deg) translateY(-1px)}}
+.portrait .moonglow{animation:flick 4s ease-in-out infinite}
+.portrait .amu{filter:drop-shadow(0 0 4px #4fb3ff)}
+.portrait .tongue{animation:tongue 4s infinite}
+@keyframes tongue{0%,80%,100%{opacity:0}85%,95%{opacity:1}}
+.pclass{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--c);font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.badges span{font-size:13px;color:var(--silver);background:color-mix(in srgb,var(--c) 12%,var(--bg3));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-radius:999px;padding:3px 10px}
+.statrow{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:14px;align-items:center}
+@media(max-width:560px){.statrow{grid-template-columns:minmax(0,1fr)}.radar{max-width:220px;margin:0 auto}.card .head{grid-template-columns:96px minmax(0,1fr);gap:12px}.portrait{width:96px;height:96px}}
+.radar{width:100%;height:auto}
+.radar .rpoly{transform:scale(0);transition:transform 1s cubic-bezier(.2,1.5,.4,1) .2s}
+.card.on .radar .rpoly{transform:scale(1)}
+.vitals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vit{display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.vit .vi{width:26px;height:26px;flex:none;fill:var(--c);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 60%,transparent))}
+.vit b{display:block;font-family:Cinzel,serif;font-size:20px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vit span{font-size:12px;color:var(--mute)}
+.card.on .vit{animation:fadeup .5s ease both}.card.on .vit:nth-child(2){animation-delay:.08s}.card.on .vit:nth-child(3){animation-delay:.16s}.card.on .vit:nth-child(4){animation-delay:.24s}
+.card .head{padding:20px 20px 16px;border-bottom:1px solid var(--line);background:radial-gradient(90% 120% at 0% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.card .head h3{margin:2px 0 0;font-size:24px;line-height:1.15}
 .card .head p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .card .body{padding:16px 20px 20px;display:grid;gap:14px}
-.vitals{display:flex;flex-wrap:wrap;gap:10px}
-.vit{background:var(--bg3);border-radius:10px;padding:8px 12px;min-width:84px}
-.vit b{display:block;font-family:Cinzel,serif;font-size:24px;line-height:1.1}
-.vit span{font-size:13px;color:var(--mute)}
 .attrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px}
 .attr{font-size:14px}.attr .row{display:flex;justify-content:space-between}
 .bar{height:6px;border-radius:4px;background:var(--bg3);margin-top:3px}.bar i{display:block;height:100%;border-radius:4px;background:var(--c)}
@@ -492,6 +525,26 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 .mo.L::after{content:"";position:absolute;inset:0;border-radius:16px;background:conic-gradient(from var(--ang,0deg),transparent 0 80%,rgba(242,193,78,.55) 90%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;animation:spin 4s linear infinite;pointer-events:none}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes spin{to{--ang:360deg}}
+.ic{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ic path{stroke-dasharray:1;stroke-dashoffset:0}
+.moments.in .mo .ic path{animation:icdraw 1.1s cubic-bezier(.5,0,.2,1) both;animation-delay:calc(.35s + var(--i)*.12s)}
+@keyframes icdraw{from{stroke-dashoffset:1}}
+.mo .mtop{display:flex;align-items:center;gap:14px}
+.mo .mtop .tier{flex-direction:column;gap:2px}
+.mo .emb{position:relative;flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:radial-gradient(circle,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%);border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);padding:16px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c) 60%,transparent));transition:transform .4s cubic-bezier(.2,1.6,.4,1)}
+.mo:hover .emb{transform:scale(1.12) rotate(-6deg)}
+.mo .emb .rays{position:absolute;inset:-14px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--t) 35%,transparent) 0 6deg,transparent 6deg 30deg);-webkit-mask:radial-gradient(circle,transparent 42%,#000 46%,transparent 72%);mask:radial-gradient(circle,transparent 42%,#000 46%,transparent 72%);animation:rays 14s linear infinite;pointer-events:none}
+@keyframes rays{to{transform:rotate(360deg)}}
+.mo.E .emb::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--t);box-shadow:0 0 8px var(--t);top:50%;left:50%;animation:orbit 3.2s linear infinite;offset-path:none}
+@keyframes orbit{from{transform:rotate(0) translateX(36px)}to{transform:rotate(360deg) translateX(36px)}}
+.mo .big,.mo h3,.mo p{position:relative;padding-right:0}
+.mo .big{margin-top:14px}
+.mo .big.long{font-size:32px}
+.mo h3{max-width:calc(100% - 20px)}
+.mo{background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%),linear-gradient(160deg,#182136,#0e1422 70%)}
+.rp-icon{width:150px;height:150px;color:var(--t);filter:drop-shadow(0 0 22px var(--t))}
+.rp-icon.on .ic path{animation:icdraw 1.1s cubic-bezier(.5,0,.2,1) both;animation-delay:calc(var(--i)*.13s)}
+.rp-icon.on{animation:iconin .9s cubic-bezier(.2,1.4,.4,1)}
 .mo .tier{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t);font-weight:700;display:flex;justify-content:space-between;gap:8px}
 .mo .tier span:last-child{color:var(--mute);letter-spacing:.04em;text-transform:none;font-weight:400}
 .mo .big{font-family:Cinzel,serif;font-size:46px;font-weight:700;line-height:1;margin:12px 0 4px;color:var(--c);text-shadow:0 0 18px color-mix(in srgb,var(--c) 60%,transparent)}
@@ -523,9 +576,9 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 .d20.land text{animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes slam{from{font-size:70px;opacity:0}}
 .d20.nat1 polygon{stroke:#ff5a5a}.d20.nat1{filter:drop-shadow(0 0 22px #ff3b3b)}
-.rp-icon{position:absolute;font-size:84px;line-height:1;display:none}
+.rp-icon{position:absolute;display:none}
 .rp-icon.on{display:block;animation:iconin .7s cubic-bezier(.2,1.6,.4,1)}
-@keyframes iconin{from{transform:scale(3) rotate(-20deg);opacity:0}}
+@keyframes iconin{from{transform:scale(.3) rotate(-30deg);opacity:0}}
 .sparks{position:absolute;inset:0;pointer-events:none}
 .sparks i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--t);box-shadow:0 0 8px var(--t);animation:spark .9s ease-out forwards}
 @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
@@ -1111,6 +1164,57 @@ const SPELLS={
   ['Klingenmagie (6/10)',AU,'Training bei Brenna: 1× pro Tag +2 auf einen Angriff, wenn du im selben Zug einen Zaubertrick wirkst. Bei 10 Trainingstagen: Abzeichen der Messingwacht.']]
 };
 const ARTEN=[ZT,S1,S2,FA,AU];
+
+// ---------- Porträts (eigene Zeichnungen) ----------
+const BUST=(robe,trim)=>`<path d="M24,162 C28,124 52,110 80,110 C108,110 132,124 136,162Z" fill="${robe}"/><path d="M62,111 L80,140 L98,111" fill="none" stroke="${trim}" stroke-width="3"/>`;
+const EYES=(col,y=74,dx=9,rx=4.2,ry=2.6)=>`<g class="eyes"><ellipse class="eg" cx="${80-dx}" cy="${y}" rx="${rx}" ry="${ry}" fill="${col}"/><ellipse class="eg" cx="${80+dx}" cy="${y}" rx="${rx}" ry="${ry}" fill="${col}"/></g>`;
+const PTS=(col,shape='c',n=9)=>{let s='';for(let i=0;i<n;i++){const x=20+((i*37)%120),d=(i*0.7)%5,sz=2+(i%3);s+=shape==='leaf'?`<path class="pt" style="--d:${d}s;--x:${(i%2?1:-1)*12}px" d="M${x},150 q5,-6 0,-12 q-5,6 0,12Z" fill="${col}"/>`:shape==='star'?`<path class="pt" style="--d:${d}s;--x:${(i%2?1:-1)*8}px" d="M${x},150 l1.5,3.5 3.5,1.5 -3.5,1.5 -1.5,3.5 -1.5,-3.5 -3.5,-1.5 3.5,-1.5Z" fill="${col}"/>`:`<circle class="pt" style="--d:${d}s;--x:${(i%2?1:-1)*10}px" cx="${x}" cy="150" r="${sz}" fill="${col}"/>`}return s};
+const PORTRAIT={
+ timo:c=>`${PTS('#7a4fb0','c',10)}<path class="wisp" d="M26,150 C14,112 46,100 34,66" stroke="${c}"/><path class="wisp" style="animation-delay:-2s" d="M134,150 C146,112 114,100 126,66" stroke="${c}"/>
+  ${BUST('#22182f',c)}<rect x="72" y="94" width="16" height="22" fill="#8c62b4"/>
+  <path d="M62,50 C50,40 48,24 58,14 C58,28 64,38 72,44Z" fill="#3b2c4d"/><path d="M98,50 C110,40 112,24 102,14 C102,28 96,38 88,44Z" fill="#3b2c4d"/>
+  <ellipse cx="80" cy="72" rx="24" ry="28" fill="#a57bcf"/><path d="M56,72 L50,64 L58,68Z M104,72 L110,64 L102,68Z" fill="#a57bcf"/>
+  <path d="M55,66 C55,42 70,38 80,38 C93,38 105,44 105,66 C100,55 92,50 84,52 C78,48 66,52 55,66Z" fill="#1b1326"/>
+  ${EYES('#ffd36b')}<path d="M70,68 l8,2 M90,68 l-8,2" stroke="#1b1326" stroke-width="2"/><path d="M72,87 C78,90 85,89 89,84" fill="none" stroke="#3a2650" stroke-width="2.2" stroke-linecap="round"/>`,
+ maxi:c=>`${PTS('#dfe8ff','star',10)}<circle class="moonglow" cx="128" cy="34" r="14" fill="none" stroke="#dfe8ff" stroke-width="2"/><path d="M122,24 a12,12 0 1 0 12,18 a9,9 0 1 1 -12,-18Z" fill="#dfe8ff" opacity=".85"/>
+  ${BUST('#16263f',c)}<path d="M80,124 a7,7 0 1 0 6,10 a5,5 0 1 1 -6,-10Z" fill="#cfd8e6" class="amu"/>
+  <rect x="73" y="96" width="14" height="20" fill="#bcc6da"/>
+  <ellipse cx="80" cy="76" rx="23" ry="25" fill="#c8d2e6"/>
+  <path d="M56,74 C52,46 70,40 82,42 C98,40 110,52 104,74 C102,62 96,56 90,58 C92,50 84,48 80,54 C76,48 66,52 68,60 C62,58 58,64 56,74Z" fill="#eef2fa"/><path d="M60,60 l-8,-8 M100,58 l8,-9 M80,44 l2,-10" stroke="#eef2fa" stroke-width="5" stroke-linecap="round"/>
+  ${EYES('#eaf4ff',78,9,5.2,4.4)}<circle cx="70" cy="77" r="1.6" fill="#33405a"/><circle cx="88" cy="77" r="1.6" fill="#33405a"/><path d="M74,90 C78,93 83,93 86,90" fill="none" stroke="#5d6a84" stroke-width="2" stroke-linecap="round"/>`,
+ marc:c=>`${PTS('#ff8a3d','c',11)}
+  <path d="M54,62 C46,90 48,120 58,132 L66,112Z M106,62 C114,90 112,120 102,132 L94,112Z" fill="#a8301c"/>
+  ${BUST('#2a1212',c)}<rect x="72" y="94" width="16" height="22" fill="#dcc3ad"/>
+  <path d="M57,70 L36,56 L58,78Z M103,70 L124,56 L102,78Z" fill="#e3cbb6"/>
+  <ellipse cx="80" cy="72" rx="23" ry="28" fill="#e8d3bf"/>
+  <path d="M56,70 C54,44 68,38 80,38 C94,38 106,46 104,70 C98,56 88,50 76,52 C70,54 62,60 56,70Z" fill="#b8321e"/><path d="M76,40 C70,50 66,54 60,58" stroke="#d9472c" stroke-width="3" fill="none"/>
+  ${EYES('#ff3b1f')}<path d="M73,88 C78,90 83,90 87,88" fill="none" stroke="#7a4a3a" stroke-width="2" stroke-linecap="round"/>
+  <g class="raven"><path d="M112,116 C114,104 124,98 132,100 L142,96 L136,104 C140,110 138,120 128,124 C122,128 114,126 112,116Z" fill="#0a0a10"/><path d="M128,124 L148,132 L130,128Z" fill="#0a0a10"/><circle cx="134" cy="102" r="1.6" fill="#ff3b1f"/></g>`,
+ louis:c=>`${PTS('#5fd08a','leaf',9)}
+  ${BUST('#1c3324','#c9a25a')}<rect x="71" y="94" width="18" height="22" fill="#3c8a57"/>
+  <path d="M98,48 L122,30 L106,56Z M92,42 L108,20 L100,46Z" fill="#2c6a42"/>
+  <path d="M56,62 C56,40 100,36 106,58 L116,80 C116,92 98,100 80,100 C64,100 54,92 54,80Z" fill="#46a066"/>
+  <path d="M60,82 C74,90 98,90 114,82" fill="none" stroke="#2f7347" stroke-width="2"/><path d="M64,56 l6,4 M74,52 l6,4 M86,50 l6,4" stroke="#2f7347" stroke-width="2"/>
+  <ellipse class="eg" cx="74" cy="68" rx="5" ry="3.6" fill="#f5d04a"/><ellipse class="eg" cx="96" cy="66" rx="5" ry="3.6" fill="#f5d04a"/><path d="M74,65 v6 M96,63 v6" stroke="#1c3324" stroke-width="1.6"/>
+  <circle cx="110" cy="80" r="1.6" fill="#1c3324"/><circle cx="104" cy="82" r="1.6" fill="#1c3324"/>
+  <path class="tongue" d="M114,86 L124,88 L128,84 M124,88 L128,92" stroke="#c94f6d" stroke-width="2" fill="none"/>`,
+ oliwier:c=>`${PTS('#f2c14e','c',8)}
+  ${BUST('#3a404c','#c9a25a')}<path d="M40,140 h80 M36,150 h88 M44,130 h72" stroke="#5a6170" stroke-width="2" stroke-dasharray="3 3"/>
+  <rect x="71" y="94" width="18" height="22" fill="#a8843f"/>
+  <path d="M60,48 L46,28 L66,44Z M100,48 L114,28 L94,44Z" fill="#7a5c26"/>
+  <path d="M56,62 C56,40 104,40 104,62 L106,84 C106,96 94,102 80,102 C66,102 54,96 54,84Z" fill="#c9a25a"/>
+  <path d="M64,90 C72,96 88,96 96,90" fill="none" stroke="#8a6a2a" stroke-width="2"/>
+  ${EYES('#ff9a3d',70,11,4.6,3)}<circle cx="74" cy="86" r="1.5" fill="#6b4f1c"/><circle cx="86" cy="86" r="1.5" fill="#6b4f1c"/>`
+};
+const PID_OF={'Timo Joel Bergenlowe':'timo','Maxi Sternweber':'maxi','Marc Eggerhard':'marc','Louis':'louis','Oliwier':'oliwier'};
+const portrait=(id,c)=>`<svg class="portrait" viewBox="0 0 160 160" role="img" aria-label="Porträt"><defs><radialGradient id="pg-${id}" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset=".7" stop-color="${c}" stop-opacity=".08"/><stop offset="1" stop-color="#0c111c" stop-opacity="0"/></radialGradient><clipPath id="pc-${id}"><circle cx="80" cy="80" r="78"/></clipPath></defs><circle cx="80" cy="80" r="78" fill="#0e1422"/><circle cx="80" cy="80" r="78" fill="url(#pg-${id})"/><g clip-path="url(#pc-${id})"><g class="breathe">${PORTRAIT[id](c)}</g></g><circle class="ring" cx="80" cy="80" r="77" fill="none" stroke="${c}" stroke-width="2.5"/></svg>`;
+const VI={tp:'<path d="M12 21C4 15 2 10 5 6.5 7.5 4 10.5 5 12 7.5 13.5 5 16.5 4 19 6.5 22 10 20 15 12 21Z"/>',rk:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5Z"/>',rank:'<path d="M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.3l7.1-.7Z"/>',gold:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" fill="none" stroke="#0c111c" stroke-width="1.5"/>'};
+const AX=['STR','GES','KON','INT','WEI','CHA'];
+function radar(attrs,c){const m=Object.fromEntries(attrs),cx=90,cy=86,R0=58,pt=(i,r)=>[cx+r*Math.sin(i*Math.PI/3),cy-r*Math.cos(i*Math.PI/3)];
+ let g='';for(const k of [.25,.5,.75,1])g+=`<polygon points="${AX.map((_,i)=>pt(i,R0*k).join(',')).join(' ')}" fill="none" stroke="#26314a"/>`;
+ AX.forEach((a,i)=>{const [x,y]=pt(i,R0),[lx,ly]=pt(i,R0+16);g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#26314a"/><text x="${lx}" y="${ly+4}" text-anchor="middle" font-size="11" fill="#9aa6ba">${a} ${a in m?(m[a]>=0?'+':'')+m[a]:'?'}</text>`});
+ const poly=AX.map((a,i)=>pt(i,R0*Math.max(.08,((m[a]??-1)+1)/4)).join(',')).join(' ');
+ return `<svg class="radar" viewBox="0 0 180 172" role="img" aria-label="Attribute: ${attrs.map(([a,v])=>a+' '+v).join(', ')}">${g}<g class="rpoly" style="transform-origin:${cx}px ${cy}px"><polygon points="${poly}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${AX.map((a,i)=>a in m?`<circle cx="${pt(i,R0*Math.max(.08,(m[a]+1)/4))[0]}" cy="${pt(i,R0*Math.max(.08,(m[a]+1)/4))[1]}" r="3.5" fill="${c}"/>`:'').join('')}</g></svg>`}
 const sheets=[
  {name:'Timo Joel Bergenlowe',sub:'Tiefling · Magier (Schatten) Stufe 3 · Turm des Schleiers · 17 J. · Grundherr von Bergenlowe',c:C.schleier,tp:'17',rk:12,rank:'★2 · 0/5',gold:'58 GM',
   attrs:[['INT',3],['GES',2],['KON',1],['WEI',0],['STR',0],['CHA',0]],
@@ -1143,14 +1247,14 @@ const sheets=[
   items:'Kettenhemd, Langschwert, trägt bei Neumond die Glutzunge',
   threads:['Spieler hat aufgehört, Oliwier spielt jetzt als NSC weiter','Geht mit Ithriel zur Ruine: „Die Wacht steht.“'],npc:true}
 ];
-document.getElementById('cards').innerHTML=sheets.map(s=>`<article class="card" style="--c:${s.c}"><div class="head"><h3>${esc(s.name)}</h3><p>${esc(s.sub)}</p></div><div class="body">
-<div class="vitals"><div class="vit"><b>${esc(s.tp)}</b><span>Trefferpunkte</span></div><div class="vit"><b>${s.rk}</b><span>Rüstungsklasse</span></div><div class="vit"><b>${esc(s.rank)}</b><span>Rang</span></div><div class="vit"><b>${esc(s.gold)}</b><span>Gold</span></div></div>
-<div class="attrs">${s.attrs.map(([a,m])=>`<div class="attr"><div class="row"><span>${a}</span><b>${m>=0?'+':''}${m}</b></div><div class="bar"><i style="width:${Math.max(8,(m+1)/4*100)}%"></i></div></div>`).join('')}</div>
+document.getElementById('cards').innerHTML=sheets.map(s=>{const id=PID_OF[s.name],bits=s.sub.split(' · ');return `<article class="card${s.npc?' npc':''}" style="--c:${s.c}"><div class="head"><div class="pwrap">${portrait(id,s.c)}</div><div class="htxt"><div class="pclass">${esc(bits[1]||'')}</div><h3>${esc(s.name)}</h3><div class="badges">${bits.filter((_,i)=>i!==1).map(b=>`<span>${esc(b)}</span>`).join('')}</div></div></div><div class="body">
+<div class="statrow"><div class="vitals">${[['tp',s.tp,'Trefferpunkte'],['rk',s.rk,'Rüstungsklasse'],['rank',s.rank,'Rang'],['gold',s.gold,'Gold']].map(([k,v,l])=>`<div class="vit"><svg viewBox="0 0 24 24" class="vi">${VI[k]}</svg><div><b>${esc(String(v))}</b><span>${l}</span></div></div>`).join('')}</div>${radar(s.attrs,s.c)}</div>
 <div><h4>Angriffe</h4>${esc(s.atk)}</div>
 <div class="spells"><h4>Zauber &amp; Fähigkeiten <span class="hint">· antippen für die Erklärung</span></h4>${ARTEN.map(a=>{const l=(SPELLS[s.name]||[]).filter(x=>x[1]===a);return l.length?`<div class="sgrp"><div class="sart">${a}</div><div class="chips">${l.map(x=>`<button class="sp${a===AU?' learn':''}" data-s="${esc(s.name)}" data-n="${esc(x[0])}" aria-expanded="false">${esc(x[0])}</button>`).join('')}</div></div>`:''}).join('')}<div class="sdesc" hidden></div></div>
 <div><h4>Wichtiges im Gepäck</h4>${esc(s.items)}</div>
 <div><h4>Offene Fäden</h4><ul>${s.threads.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
-</div></article>`).join('');
+</div></article>`}).join('');
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('#cards .card').forEach(c=>io.observe(c))}
 document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('button.sp');if(!b)return;const box=b.closest('.spells'),d=box.querySelector('.sdesc'),open=b.getAttribute('aria-expanded')==='true';box.querySelectorAll('button.sp').forEach(x=>x.setAttribute('aria-expanded','false'));if(open){d.hidden=true;return}const sp=SPELLS[b.dataset.s].find(x=>x[0]===b.dataset.n);b.setAttribute('aria-expanded','true');d.hidden=false;const st=SPST[sp[0]];d.innerHTML=`<b>${esc(sp[0])}</b> <span class="tag">${esc(sp[1])}</span>${st?`<div class="sstat"><div><b>⏱ Zeit</b>${esc(st[0])}</div><div><b>📏 Reichweite</b>${esc(st[1])}</div><div class="wide"><b>💥 Schaden / Wirkung</b>${esc(st[2])}</div><div class="wide roll"><b>🎲 Was man würfelt</b>${esc(st[3])}</div></div>${st[4]?'<div class="std">* Reichweite oder Wurf nach den normalen D&D-Regeln, im Spiel noch nicht genannt.</div>':''}`:''}<p>${esc(sp[2])}</p>`;});
 
 const tl=[
@@ -1397,29 +1501,31 @@ const GROUPS=['Alle','Die Gang','Lehrer & Akademie','Schüler','Feinde','Verschw
  CS.addEventListener('input',rc);rc();
 }
 
+const ICN={"hand": ["M17 44V27", "M17 27V11a3 3 0 0 1 6 0v13", "M23 22V7a3 3 0 0 1 6 0v17", "M29 23V10a3 3 0 0 1 6 0v15", "M35 25v-8a3 3 0 0 1 6 0v13c0 8-6 14-14 14h-4c-4 0-7-3-9-6L8 29a3 3 0 0 1 5-3l4 5", "M6 12c3-2 5-1 7 1", "M40 8c-2 1-3 3-2 5"], "door": ["M12 44V14a12 12 0 0 1 24 0v30Z", "M24 2v42", "M6 18l36 18", "M6 32l36-14", "M28 30h0"], "chain": ["M14 6a5 8 0 1 0 0.1 0", "M20 18a8 5 0 1 0 0.1 0", "M26 22a5 8 0 1 0 0.1 0", "M30 34v4a6 6 0 1 1-12 0v-2", "M30 34l4-4"], "bolt": ["M28 4L12 26h12l-4 18 16-24H24Z", "M6 10l4 3", "M42 30l-4 3"], "tea": ["M8 20h26v8a13 13 0 0 1-26 0Z", "M34 22h4a5 5 0 0 1 0 10h-5", "M6 44h30", "M16 6c-3 4 3 6 0 10", "M25 4c-3 4 3 6 0 10"], "heart": ["M24 42C6 30 4 18 12 12c5-4 10-2 12 3 2-5 7-7 12-3 8 6 6 18-12 30Z", "M24 15l-3 7 5 4-3 8"], "sword": ["M24 3l4 6v23h-8V9Z", "M13 32h22", "M24 32v8", "M20 44h8", "M24 12v16"], "rift": ["M24 4c10 4 13 14 7 19s-14 1-12-5 10-4 8 2", "M24 44c-10-4-13-14-7-19", "M8 10l3 3", "M40 38l-3-3", "M40 10l-2 2", "M8 38l2-2"], "ghost": ["M12 42V20a12 12 0 0 1 24 0v22l-4-4-4 4-4-4-4 4-4-4Z", "M19 21v2", "M29 21v2", "M20 31c2 2 6 2 8 0"], "flame": ["M24 44c-9 0-14-6-14-13 0-8 6-11 8-18 4 4 4 8 3 11 3-2 5-7 4-14 8 6 13 14 13 21 0 7-5 13-14 13Z", "M24 44c-4 0-6-3-6-6 0-4 4-6 5-9 4 3 7 6 7 9 0 3-2 6-6 6Z"], "feather": ["M40 6C24 8 12 20 10 38l-2 6", "M10 38c14-2 26-14 30-32", "M15 31h10", "M19 25h10", "M25 17h9"], "candle": ["M18 20h12v24H18Z", "M24 20v-5", "M24 3c4 4 4 8 0 11-4-3-4-7 0-11", "M12 8l2 2", "M36 8l-2 2"], "bone": ["M15 33l18-18", "M11 29a4 4 0 1 1 4 4a4 4 0 1 1-4-4", "M37 19a4 4 0 1 1-4-4a4 4 0 1 1 4 4", "M20 22c3 3 6 3 8 0", "M18 27c3 3 6 3 8 0"], "wallspear": ["M4 6h14v36H4", "M4 15h14", "M4 24h14", "M4 33h14", "M11 6v9", "M8 15v9", "M13 24v9", "M9 33v9", "M18 24l9-4v8Z", "M27 24h18"], "handrift": ["M14 44V26l-6-6a3 3 0 0 1 4-4l4 4V10a3 3 0 0 1 6 0v12", "M22 20V8a3 3 0 0 1 6 0v14", "M28 22v-9a3 3 0 0 1 6 0v17c0 8-6 14-12 14", "M34 6l4 6-4 4 6 6"], "spear": ["M8 40L34 14", "M34 14l6-8-2 10Z", "M14 40a14 14 0 0 0 26-14", "M40 26l-1 6-5-3"], "crown": ["M8 36L6 14l10 10 8-14 8 14 10-10-2 22Z", "M8 42h32", "M24 26v0"], "bubble": ["M6 10h36v22H22l-10 8v-8H6Z", "M24 15l2 4 4 1-4 2-2 4-2-4-4-2 4-1Z"], "mensa": ["M14 6v14", "M10 6v10a4 4 0 0 0 8 0V6", "M14 20v24", "M34 6c-5 0-7 8-7 14h7v24"], "frog": ["M10 30c0-8 6-12 14-12s14 4 14 12c0 7-6 12-14 12s-14-5-14-12Z", "M16 20a5 5 0 1 1 0.1 0", "M32 20a5 5 0 1 1 0.1 0", "M18 33c3 3 9 3 12 0"], "scroll": ["M12 8h24a4 4 0 0 1 0 8H16v24a4 4 0 0 1-8 0V12a4 4 0 0 1 4-4Z", "M16 40h24a4 4 0 0 0 0-8H16", "M21 21h11", "M21 27h8", "M34 26a3 3 0 1 1 0.1 0"]};
+const icon=(k,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 48 48" aria-hidden="true">${(ICN[k]||[]).map((d,i)=>`<path pathLength="1" style="--i:${i}" d="${d}"/>`).join("")}</svg>`;
 const TIER={L:'Legendär',E:'Episch',S:'Selten'};
 const moments=[
- {r:'L',p:'timo',s:6,b:'20',roll:20,dmg:'11',ic:'🌑',t:'Die Kalte Hand',k:'Kritische Kalte Hand über 30 Meter. Thornes Auge erlischt, der Verräter geht auf 0 TP.',d:'Erst kentert Timos Schattengriff Thornes Boot, Eidbrecher sinkt in den See. Dann die natürliche 20: 11 nekrotischer Schaden. Später trinkt Corvin den geschlagenen Thorne an der Ruine aus.'},
- {r:'L',p:'maxi',s:6,b:'7 Ketten',roll:17,ic:'🚪',t:'Das Herz des Labyrinths',k:'Maxi berührt das Herz, die Wände zerquetschen alle Verlorenen. Dann sieht er die Tür.',d:'Mit 3 TP, ohne Zauberplätze. Sieben Ketten, an Kette 1 hängt Liora und atmet. Fünf Schellen sind leer, hinter der Tür drückt etwas dagegen. Maxi lässt los, der Weg nach unten ist einen Mond lang zu.',q:['„Du hast losgelassen. Das war richtig.“','Liora, im Halbschlaf']},
- {r:'L',p:'louis',s:5,b:'20',roll:20,ic:'⛓️',t:'Der Haken aus der Kette',k:'Louis reißt mit einer natürlichen 20 einen Haken aus der Kette des Messingdrachen Solvarys.',d:'Am Nordufer, mit Kater, nach zwei Stunden durchs Schilf. Unter Varnholds Floß stöhnt Solvarys in der Tiefe. Louis packt zu und reißt.',q:['„Noch sechs Ketten.“','']},
- {r:'L',p:'marc',s:6,b:'23',roll:17,dmg:'23',ic:'⚡',t:'Die Revanche',k:'Höllische Rüge, dann Hexenpfeil auf Grad 2: 23 Blitzschaden. Kestra (★3) geht K.O.',d:'Einen Tag zuvor hatte Kestra Marc in der Grube besiegt. Jetzt brennt ihr die Rüge die Haare an, und der Hexenpfeil beendet es. Kael klatscht.',q:['„…Okay. Das ist neu.“','Kestra']},
- {r:'L',p:'gang',s:3,b:'☕',roll:18,ic:'☕',t:'Der Tee',k:'Corvin wird enttarnt. Maxi versetzt Krähenasche in Mirelles Tasse, Marc holt die Rektorin.',d:'Maxi sitzt im Rucksack in Corvins Büro, Timo spielt den Assistenten. Marc überzeugt Ithriel vor dem ganzen Kollegium mit 21 gegen SG 15. Der Namenstrank wird unschädlich, Corvin flieht zur Tür unter dem Labyrinth.',q:['„Wenn du recht hast, Marc … dann habe ich zwanzig Jahre lang einem Dämon vertraut.“','Ithriel']},
- {r:'E',p:'marc',s:6,b:'1 TP',ic:'🩸',t:'Mit einem Lebenspunkt',k:'Thornes Glutfaust trifft Marc in den Rücken. Er flieht die Treppe hoch, mit 1 TP.',d:'Thorne lockt Marc zum Bootshaus, Marcs Schwerthieb geht daneben. Thorne reißt ihm Eidbrecher weg. Oben im Gang fängt Kael ihn ab und bringt ihn in Sicherheit.'},
- {r:'E',p:'marc',s:6,b:'Eidbrecher',ic:'🗡️',t:'„…Meins.“',k:'Aldrics Schwert hing 200 Jahre an Ithriels Wand. Marc nimmt es, und Aldric flüstert.',d:'Im brennenden Arbeitszimmer greift Marc nach dem Schwert. Thorne nimmt es ihm ab, Timo kentert sein Boot, und jetzt liegt Eidbrecher auf dem Seegrund. Eine Schülerin mit Brandnarbe taucht schon danach.',q:['„…Meins.“','Aldric']},
- {r:'E',p:'maxi',s:6,b:'20',roll:20,ic:'🌀',t:'Der Raumriss',k:'Raumriss mit einer natürlichen 20: Die Flasche ist weg, in der Terrassenmauer klafft ein rundes Loch.',d:'Am Tag vorher hatte der Raumriss Maxi noch 7 Schaden gekostet. Jetzt reißt der Raum genau da, wo er soll.'},
- {r:'E',p:'timo',s:6,b:'Geist',roll:null,ic:'👻',t:'„Das war eine dumme Entscheidung.“',k:'Eine Wache schleicht Timo im Schilf nach. Schattenschritt, Kalte Hand, ein Flüstern ins Ohr.',d:'Die Wache lässt den Dolch fallen und rennt schreiend zu den Feuern zurück. Bei der Ruine fahren alle Köpfe herum.',q:['„HEXEREI! Der Junge, er ist ein Geist!“','Varnholds Wache']},
- {r:'E',p:'marc',s:2,b:'15',roll:null,dmg:'15',ic:'🔥',t:'Höllische Rüge',k:'Brann trifft Marc, und das Höllenfeuer schlägt zurück: 15 Feuerschaden, Brann bricht zusammen.',d:'Kurz danach bringt Garrow Marc mit der Feuerpeitsche auf 4 TP und nennt ihn Feigling. Die Rüge für 8, und Garrow kippt um wie ein gefällter Baum.',q:['„Feigling, hm? Ich glaube nicht.“','Brenna']},
- {r:'E',p:'maxi',s:1,b:'Federfall',ic:'🪶',t:'Der Boden bricht ein',k:'Im Labyrinth stürzen Timo und Pell in die Tiefe. Maxi fängt beide mit Federfall.',d:'Die Allianzkrone ist geholt, dann gibt der Boden nach. Ohne Maxi wäre die Aufnahmeprüfung für zwei vorbei gewesen.'},
- {r:'E',p:'timo',s:1,b:'Elin',ic:'🕯️',t:'Elin erlöst',k:'Timo befreit die verfluchte Elin mit Schattenmagie und besiegt danach den Schlinger.',d:'Elin löst sich in Licht auf. In Session 4 wird ihr Name bei der Namensverlesung am Ufer vorgelesen: Elin Haverbrook aus Mühlheim.'},
- {r:'E',p:'timo',s:1,b:'20',roll:20,ic:'🦴',t:'Die Schattenschiene',k:'Natürliche 20: Timo schient Pells gebrochenen Finger mit Schatten. Seitdem ist Pell loyal.',d:'Aus einem Küchenjungen wird ein Verbündeter, der Timo später vor roten Mänteln in der Bucht warnt.'},
- {r:'S',p:'maxi',s:6,b:'1',roll:1,ic:'🔱',t:'Der Speer in der Wand',k:'Natürliche 1 beim ersten Speerstoß gegen die Verlorenen. Maxi liegt am Boden, der Speer steckt in der Wand.',d:'Das Schild hält einen Treffer ab, Sylwen verbrennt die Verlorenen. Gerettet hat ihn am Ende das Herz des Labyrinths.'},
- {r:'S',p:'maxi',s:5,b:'1',roll:1,ic:'✋',t:'Der Raum reißt zurück',k:'Raumriss-Übung mit natürlicher 1: Der Raum reißt an der eigenen Hand.',d:'Einen Tag später gelingt derselbe Zauber mit einer 20.'},
- {r:'S',p:'maxi',s:3,b:'20',roll:20,ic:'🔱',t:'Speer der Rückkehr',k:'Natürliche 20 bei der Rufrune: Der Speer kommt jetzt zurück, wenn Maxi ihn ruft.'},
- {r:'S',p:'maxi',s:1,b:'„Gang?“',ic:'😎',t:'„Ich und meine Gang …“',k:'Maxi verspricht Mirelle Schutz durch „seine Gang“. Timo starrt ihn an, Pell prustet los.',d:'Der Name ist geblieben.'},
- {r:'S',p:'maxi',s:3,b:'Girl',ic:'💅',t:'„Naaahhh, Girl.“',k:'Maxi warnt Mirelle vor Corvin: „Der ist ein Dämon. Geh lieber zur Rektorin.“',d:'Mirelle sagt den Termin bei Corvin ab. Zwei Tage später ist Corvin enttarnt.'},
- {r:'S',p:'timo',s:5,b:'3 Tage',ic:'🍽️',t:'Die Mensa-Prügelei',k:'Küchendienst für Louis und Timo, eine ganze Woche für Kaels Clique.',d:'Ondine verteilt die Strafen. Der Big Baba Bubu Fight wird trotzdem ein Erfolg.'},
- {r:'S',p:'maxi',s:5,b:'Frosch',ic:'🐸',t:'Frosch',k:'Aurelian (★7) nennt Maxi so, weil er springt statt faltet.',d:'Halvard sagt dasselbe, nur netter: „Brechen statt Falten.“'},
- {r:'S',p:'timo',s:6,b:'Grundherr',ic:'📜',t:'Herr über Bergenlowe',k:'Timo bekommt die Urkunde über sein Heimatdorf. Ithriel: gültig, bis jemand Zwang beweist.',d:'Etwa 120 Seelen, eine Mühle, Felder. Und sieben Reiter, die das Dorf als Pfand halten.'}
+ {r:'L',p:'timo',s:6,b:'20',roll:20,dmg:'11',ic:'hand',t:'Die Kalte Hand',k:'Kritische Kalte Hand über 30 Meter. Thornes Auge erlischt, der Verräter geht auf 0 TP.',d:'Erst kentert Timos Schattengriff Thornes Boot, Eidbrecher sinkt in den See. Dann die natürliche 20: 11 nekrotischer Schaden. Später trinkt Corvin den geschlagenen Thorne an der Ruine aus.'},
+ {r:'L',p:'maxi',s:6,b:'7 Ketten',roll:17,ic:'door',t:'Das Herz des Labyrinths',k:'Maxi berührt das Herz, die Wände zerquetschen alle Verlorenen. Dann sieht er die Tür.',d:'Mit 3 TP, ohne Zauberplätze. Sieben Ketten, an Kette 1 hängt Liora und atmet. Fünf Schellen sind leer, hinter der Tür drückt etwas dagegen. Maxi lässt los, der Weg nach unten ist einen Mond lang zu.',q:['„Du hast losgelassen. Das war richtig.“','Liora, im Halbschlaf']},
+ {r:'L',p:'louis',s:5,b:'20',roll:20,ic:'chain',t:'Der Haken aus der Kette',k:'Louis reißt mit einer natürlichen 20 einen Haken aus der Kette des Messingdrachen Solvarys.',d:'Am Nordufer, mit Kater, nach zwei Stunden durchs Schilf. Unter Varnholds Floß stöhnt Solvarys in der Tiefe. Louis packt zu und reißt.',q:['„Noch sechs Ketten.“','']},
+ {r:'L',p:'marc',s:6,b:'23',roll:17,dmg:'23',ic:'bolt',t:'Die Revanche',k:'Höllische Rüge, dann Hexenpfeil auf Grad 2: 23 Blitzschaden. Kestra (★3) geht K.O.',d:'Einen Tag zuvor hatte Kestra Marc in der Grube besiegt. Jetzt brennt ihr die Rüge die Haare an, und der Hexenpfeil beendet es. Kael klatscht.',q:['„…Okay. Das ist neu.“','Kestra']},
+ {r:'L',p:'gang',s:3,b:'21',roll:18,ic:'tea',t:'Der Tee',k:'Corvin wird enttarnt. Maxi versetzt Krähenasche in Mirelles Tasse, Marc holt die Rektorin.',d:'Maxi sitzt im Rucksack in Corvins Büro, Timo spielt den Assistenten. Marc überzeugt Ithriel vor dem ganzen Kollegium mit 21 gegen SG 15. Der Namenstrank wird unschädlich, Corvin flieht zur Tür unter dem Labyrinth.',q:['„Wenn du recht hast, Marc … dann habe ich zwanzig Jahre lang einem Dämon vertraut.“','Ithriel']},
+ {r:'E',p:'marc',s:6,b:'1 TP',ic:'heart',t:'Mit einem Lebenspunkt',k:'Thornes Glutfaust trifft Marc in den Rücken. Er flieht die Treppe hoch, mit 1 TP.',d:'Thorne lockt Marc zum Bootshaus, Marcs Schwerthieb geht daneben. Thorne reißt ihm Eidbrecher weg. Oben im Gang fängt Kael ihn ab und bringt ihn in Sicherheit.'},
+ {r:'E',p:'marc',s:6,b:'Eidbrecher',ic:'sword',t:'„…Meins.“',k:'Aldrics Schwert hing 200 Jahre an Ithriels Wand. Marc nimmt es, und Aldric flüstert.',d:'Im brennenden Arbeitszimmer greift Marc nach dem Schwert. Thorne nimmt es ihm ab, Timo kentert sein Boot, und jetzt liegt Eidbrecher auf dem Seegrund. Eine Schülerin mit Brandnarbe taucht schon danach.',q:['„…Meins.“','Aldric']},
+ {r:'E',p:'maxi',s:6,b:'20',roll:20,ic:'rift',t:'Der Raumriss',k:'Raumriss mit einer natürlichen 20: Die Flasche ist weg, in der Terrassenmauer klafft ein rundes Loch.',d:'Am Tag vorher hatte der Raumriss Maxi noch 7 Schaden gekostet. Jetzt reißt der Raum genau da, wo er soll.'},
+ {r:'E',p:'timo',s:6,b:'Geist',roll:null,ic:'ghost',t:'„Das war eine dumme Entscheidung.“',k:'Eine Wache schleicht Timo im Schilf nach. Schattenschritt, Kalte Hand, ein Flüstern ins Ohr.',d:'Die Wache lässt den Dolch fallen und rennt schreiend zu den Feuern zurück. Bei der Ruine fahren alle Köpfe herum.',q:['„HEXEREI! Der Junge, er ist ein Geist!“','Varnholds Wache']},
+ {r:'E',p:'marc',s:2,b:'15',roll:null,dmg:'15',ic:'flame',t:'Höllische Rüge',k:'Brann trifft Marc, und das Höllenfeuer schlägt zurück: 15 Feuerschaden, Brann bricht zusammen.',d:'Kurz danach bringt Garrow Marc mit der Feuerpeitsche auf 4 TP und nennt ihn Feigling. Die Rüge für 8, und Garrow kippt um wie ein gefällter Baum.',q:['„Feigling, hm? Ich glaube nicht.“','Brenna']},
+ {r:'E',p:'maxi',s:1,b:'Federfall',ic:'feather',t:'Der Boden bricht ein',k:'Im Labyrinth stürzen Timo und Pell in die Tiefe. Maxi fängt beide mit Federfall.',d:'Die Allianzkrone ist geholt, dann gibt der Boden nach. Ohne Maxi wäre die Aufnahmeprüfung für zwei vorbei gewesen.'},
+ {r:'E',p:'timo',s:1,b:'Elin',ic:'candle',t:'Elin erlöst',k:'Timo befreit die verfluchte Elin mit Schattenmagie und besiegt danach den Schlinger.',d:'Elin löst sich in Licht auf. In Session 4 wird ihr Name bei der Namensverlesung am Ufer vorgelesen: Elin Haverbrook aus Mühlheim.'},
+ {r:'E',p:'timo',s:1,b:'20',roll:20,ic:'bone',t:'Die Schattenschiene',k:'Natürliche 20: Timo schient Pells gebrochenen Finger mit Schatten. Seitdem ist Pell loyal.',d:'Aus einem Küchenjungen wird ein Verbündeter, der Timo später vor roten Mänteln in der Bucht warnt.'},
+ {r:'S',p:'maxi',s:6,b:'1',roll:1,ic:'wallspear',t:'Der Speer in der Wand',k:'Natürliche 1 beim ersten Speerstoß gegen die Verlorenen. Maxi liegt am Boden, der Speer steckt in der Wand.',d:'Das Schild hält einen Treffer ab, Sylwen verbrennt die Verlorenen. Gerettet hat ihn am Ende das Herz des Labyrinths.'},
+ {r:'S',p:'maxi',s:5,b:'1',roll:1,ic:'handrift',t:'Der Raum reißt zurück',k:'Raumriss-Übung mit natürlicher 1: Der Raum reißt an der eigenen Hand.',d:'Einen Tag später gelingt derselbe Zauber mit einer 20.'},
+ {r:'S',p:'maxi',s:3,b:'20',roll:20,ic:'spear',t:'Speer der Rückkehr',k:'Natürliche 20 bei der Rufrune: Der Speer kommt jetzt zurück, wenn Maxi ihn ruft.'},
+ {r:'S',p:'maxi',s:1,b:'„Gang?“',ic:'crown',t:'„Ich und meine Gang …“',k:'Maxi verspricht Mirelle Schutz durch „seine Gang“. Timo starrt ihn an, Pell prustet los.',d:'Der Name ist geblieben.'},
+ {r:'S',p:'maxi',s:3,b:'Girl',ic:'bubble',t:'„Naaahhh, Girl.“',k:'Maxi warnt Mirelle vor Corvin: „Der ist ein Dämon. Geh lieber zur Rektorin.“',d:'Mirelle sagt den Termin bei Corvin ab. Zwei Tage später ist Corvin enttarnt.'},
+ {r:'S',p:'timo',s:5,b:'3 Tage',ic:'mensa',t:'Die Mensa-Prügelei',k:'Küchendienst für Louis und Timo, eine ganze Woche für Kaels Clique.',d:'Ondine verteilt die Strafen. Der Big Baba Bubu Fight wird trotzdem ein Erfolg.'},
+ {r:'S',p:'maxi',s:5,b:'Frosch',ic:'frog',t:'Frosch',k:'Aurelian (★7) nennt Maxi so, weil er springt statt faltet.',d:'Halvard sagt dasselbe, nur netter: „Brechen statt Falten.“'},
+ {r:'S',p:'timo',s:6,b:'Grundherr',ic:'scroll',t:'Herr über Bergenlowe',k:'Timo bekommt die Urkunde über sein Heimatdorf. Ithriel: gültig, bis jemand Zwang beweist.',d:'Etwa 120 Seelen, eine Mühle, Felder. Und sieben Reiter, die das Dorf als Pfand halten.'}
 ];
 const momP=['alle','L','gang','marc','maxi','timo','louis'];
 let momF='alle';
@@ -1428,7 +1534,7 @@ const pName=p=>p==='gang'?'Die Gang':P[p].name,pCol=p=>p==='gang'?C.gold:P[p].c;
 function renderMoments(){
  document.getElementById('momFilter').innerHTML=momP.map(f=>`<button class="pill mf2" data-f="${f}" aria-pressed="${f===momF}">${f==='alle'?'Alle':f==='L'?'★ Nur Legendär':f==='gang'?'Gang':P[f].name}</button>`).join('');
  const ms=momOf(),el=document.getElementById('moments');
- el.innerHTML=ms.map((m,i)=>`<button class="mo ${m.r}" data-i="${moments.indexOf(m)}" style="--c:${pCol(m.p)};transition-delay:${(i*0.05).toFixed(2)}s"><div class="tier"><span>${TIER[m.r]}</span><span>Session ${m.s}</span></div><div class="big">${esc(m.b)}</div><h3>${esc(m.t)}</h3><p>${esc(m.k)}</p><div class="who"><span class="dot" style="background:${pCol(m.p)}"></span>${esc(pName(m.p))}<span class="play">▶ Replay</span></div></button>`).join('');
+ el.innerHTML=ms.map((m,i)=>`<button class="mo ${m.r}" data-i="${moments.indexOf(m)}" style="--c:${pCol(m.p)};transition-delay:${(i*0.05).toFixed(2)}s"><div class="mtop"><div class="emb">${m.r==='L'?'<i class="rays"></i>':''}${icon(m.ic)}</div><div class="tier"><span>${TIER[m.r]}</span><span>Session ${m.s}</span></div></div><div class="big${m.b.length>7?' long':''}">${esc(m.b)}</div><h3>${esc(m.t)}</h3><p>${esc(m.k)}</p><div class="who"><span class="dot" style="background:${pCol(m.p)}"></span>${esc(pName(m.p))}<span class="play">▶ Replay</span></div></button>`).join('');
  if(!document.documentElement.classList.contains('js-anim')||el.dataset.seen)el.classList.add('in');
 }
 renderMoments();
@@ -1451,7 +1557,7 @@ function playMoment(i){
  ['rpTitle','rpMeta','rpText'].forEach(id=>document.getElementById(id).textContent='');
  const q=document.getElementById('rpQuote');q.classList.remove('on');q.innerHTML='';
  const dm=document.getElementById('rpDmg');dm.className='rp-dmg';dm.textContent='';
- const ic=document.getElementById('rpIcon');ic.className='rp-icon';ic.textContent=m.ic;
+ const ic=document.getElementById('rpIcon');ic.className='rp-icon';ic.innerHTML=icon(m.ic,'big');
  document.getElementById('rpSparks').innerHTML='';
  rc.classList.remove('shake');void rc.offsetWidth;rc.style.animation='none';void rc.offsetWidth;rc.style.animation='';
  let t=200;
@@ -1460,9 +1566,9 @@ function playMoment(i){
   const fl=setInterval(()=>num.textContent=1+Math.floor(Math.random()*20),70);rpTimers.push(fl);
   later(()=>{clearInterval(fl);num.textContent=m.roll;die.classList.add('land');if(m.roll===20||m.roll===1){rc.classList.add('shake');sparks(m.roll===20?34:14);if(m.roll===20&&!RM){const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),500)}}else sparks(16)},1300);
   t=1500;
- }else{die.style.display='none';ic.classList.add('on');later(()=>sparks(18),300);t=700}
+ }else{die.style.display='none';ic.classList.add('on');later(()=>sparks(18),900);t=1300}
  if(m.dmg)later(()=>{dm.textContent=m.dmg+' Schaden';dm.classList.add('on');rc.classList.remove('shake');void rc.offsetWidth;rc.classList.add('shake')},t),t+=500;
- later(()=>{document.getElementById('rpTitle').textContent=m.t;document.getElementById('rpMeta').innerHTML=`<span class="dot" style="background:${pCol(m.p)}"></span>${esc(pName(m.p))}${m.roll!=null?` · natürliche ${m.roll===20||m.roll===1?m.roll:'Wurf '+m.roll}`:''}`},t);
+ later(()=>{document.getElementById('rpTitle').textContent=m.t;document.getElementById('rpMeta').innerHTML=`<span class="dot" style="background:${pCol(m.p)}"></span>${esc(pName(m.p))}${m.roll!=null?(m.roll===20||m.roll===1?` · natürliche ${m.roll}`:` · Wurf ${m.roll}`):''}`},t);
  later(()=>typeText(document.getElementById('rpText'),m.k+(m.d?' '+m.d:'')),t+250);
  if(m.q)later(()=>{q.innerHTML=`${esc(m.q[0])}${m.q[1]?`<br><span style="font-style:normal;color:var(--mute);font-size:14px">– ${esc(m.q[1])}</span>`:''}`;q.classList.add('on')},t+250+((m.k+(m.d||'')).length*14));
 }
