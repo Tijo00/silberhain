@@ -329,7 +329,13 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 .chips button.sp.learn{border:1px dashed var(--line)}
 .sgrp{margin-bottom:8px}.sart{font-size:12px;color:var(--mute);margin-bottom:4px}
 .hint{font-weight:400;color:var(--mute)}
-.sdesc{background:var(--bg3);border-left:3px solid var(--c);border-radius:8px;padding:10px 14px;margin-top:6px}.sdesc p{margin:6px 0 0}
+.sdesc{background:var(--bg3);border-left:3px solid var(--c);border-radius:8px;padding:10px 14px;margin-top:6px;animation:fadeup .3s ease}.sdesc p{margin:6px 0 0}
+.sstat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 0}
+.sstat div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:14px}
+.sstat div.wide{grid-column:1/-1}
+.sstat b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.sstat .roll{border-color:var(--c)}
+.std{font-size:12px;color:var(--mute);margin-top:6px}
 .npcnote{color:var(--mute);font-size:14px}
 </style>
 <section class="band" id="gang"><div class="wrap">
@@ -372,6 +378,7 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 .mtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .mtools .lab{color:var(--mute);font-size:14px;align-self:center;margin-right:4px}
 .mf[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.mf2[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .mpin{cursor:pointer;outline:none}
 .mpin .pb{transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%}
 .mpin:hover .pb,.mpin:focus-visible .pb{transform:scale(1.25)}
@@ -476,15 +483,84 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 </div></section>
 
 <style>
-.moments{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.mo{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
-.mo .big{font-family:Cinzel,serif;font-size:36px;font-weight:700;line-height:1;color:var(--c,var(--gold))}
-.mo p{margin:8px 0 0}
+.moments{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;perspective:1000px}
+.mo{--t:#9aa6ba;position:relative;text-align:left;font:inherit;color:var(--ink);background:linear-gradient(160deg,#182136,#0e1422 70%);border:2px solid color-mix(in srgb,var(--t) 70%,transparent);border-radius:18px;padding:18px 18px 16px;cursor:pointer;overflow:hidden;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;box-shadow:0 0 0 rgba(0,0,0,0);min-height:230px;display:flex;flex-direction:column}
+.mo.L{--t:#f2c14e;box-shadow:0 0 22px rgba(242,193,78,.25)}.mo.E{--t:#b48cff;box-shadow:0 0 16px rgba(180,140,255,.18)}.mo.S{--t:#4fb3ff}
+.mo:hover,.mo:focus-visible{box-shadow:0 14px 36px rgba(0,0,0,.5),0 0 28px color-mix(in srgb,var(--t) 45%,transparent);outline:none}
+.mo::before{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 48%,color-mix(in srgb,var(--t) 35%,transparent) 52%,transparent 60%);transform:translateX(-60%);transition:transform .9s;pointer-events:none}
+.mo:hover::before{transform:translateX(60%)}
+.mo.L::after{content:"";position:absolute;inset:0;border-radius:16px;background:conic-gradient(from var(--ang,0deg),transparent 0 80%,rgba(242,193,78,.55) 90%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:2px;animation:spin 4s linear infinite;pointer-events:none}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.mo .tier{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--t);font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.mo .tier span:last-child{color:var(--mute);letter-spacing:.04em;text-transform:none;font-weight:400}
+.mo .big{font-family:Cinzel,serif;font-size:46px;font-weight:700;line-height:1;margin:12px 0 4px;color:var(--c);text-shadow:0 0 18px color-mix(in srgb,var(--c) 60%,transparent)}
+.mo.L .big{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{text-shadow:0 0 34px var(--c);transform:scale(1.04)}}
+.mo h3{margin:4px 0 6px;font-size:19px}
+.mo p{margin:0;color:var(--silver);font-size:15px;flex:1}
+.mo .who{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:var(--mute)}
+.mo .play{margin-left:auto;color:var(--t);font-weight:700}
+.js-anim .moments .mo{opacity:0;transform:translateY(30px) rotateX(12deg)}
+.moments.in .mo{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,1.2,.4,1)}
+.replay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
+.replay[hidden]{display:none}
+.rp-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--t,#f2c14e) 22%,transparent),rgba(4,6,12,.94) 60%);animation:fadein .3s}
+@keyframes fadein{from{opacity:0}}
+.rp-card{--t:#f2c14e;position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:linear-gradient(170deg,#1a2338,#0c111c);border:2px solid var(--t);border-radius:22px;padding:22px 22px 18px;text-align:center;box-shadow:0 0 60px color-mix(in srgb,var(--t) 40%,transparent);animation:cardin .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes cardin{from{opacity:0;transform:scale(.7) rotateX(30deg)}}
+.rp-card.shake{animation:shake .5s}
+@keyframes shake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(4px,-2px)}30%,50%,70%{transform:translate(-7px,3px)}40%,60%{transform:translate(7px,-3px)}}
+.rp-x{position:absolute;top:10px;right:12px;font:inherit;font-size:20px;background:none;border:0;color:var(--mute);cursor:pointer;padding:8px}
+.rp-tier{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--t);font-weight:700}
+.rp-stage{position:relative;height:170px;display:grid;place-items:center;margin:6px 0}
+.d20{width:140px;height:140px;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--t) 70%,transparent))}
+.d20 polygon{stroke:var(--t);stroke-width:2;stroke-linejoin:round}
+.d20 .f0{fill:#1d2740}.d20 .f1{fill:#26334f}.d20 .f2{fill:#202b45}.d20 .f3{fill:#2e3d5e}
+.d20 text{font:700 30px Cinzel,serif;fill:#fff}
+.d20.roll{animation:dieroll 1.3s cubic-bezier(.3,.1,.2,1)}
+@keyframes dieroll{0%{transform:translate(-160px,-40px) rotate(-540deg) scale(.5)}60%{transform:translate(20px,8px) rotate(30deg) scale(1.1)}80%{transform:translate(-6px,0) rotate(-8deg)}100%{transform:none}}
+.d20.land text{animation:slam .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{from{font-size:70px;opacity:0}}
+.d20.nat1 polygon{stroke:#ff5a5a}.d20.nat1{filter:drop-shadow(0 0 22px #ff3b3b)}
+.rp-icon{position:absolute;font-size:84px;line-height:1;display:none}
+.rp-icon.on{display:block;animation:iconin .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes iconin{from{transform:scale(3) rotate(-20deg);opacity:0}}
+.sparks{position:absolute;inset:0;pointer-events:none}
+.sparks i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--t);box-shadow:0 0 8px var(--t);animation:spark .9s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.rp-dmg{font-family:Cinzel,serif;font-weight:700;font-size:34px;color:#ff7a3d;min-height:40px;opacity:0}
+.rp-dmg.on{animation:dmg .8s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes dmg{from{opacity:0;transform:translateY(20px) scale(2.2)}to{opacity:1;transform:none}}
+.rp-card h3{margin:4px 0 2px;font-size:26px}
+.rp-meta{color:var(--mute);font-size:14px}
+.rp-card p{margin:12px 0 0;font-size:17px;color:var(--silver);text-align:left;min-height:3em}
+.rp-card blockquote{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--t);text-align:left;font-style:italic;color:var(--ink);opacity:0;transition:opacity .6s}
+.rp-card blockquote.on{opacity:1}
+.rp-card blockquote:empty{display:none}
+.rp-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.flash{position:fixed;inset:0;z-index:60;background:#fff;pointer-events:none;animation:flash .45s ease-out forwards}
+@keyframes flash{from{opacity:.55}to{opacity:0}}
 </style>
 <section class="band" id="momente" style="background:var(--bg2)"><div class="wrap">
 <h2>Legendäre Momente</h2>
-<p class="lede">Kritische Würfe, Strafen und Sätze, die man nicht vergisst.</p>
+<p class="lede">Kritische Würfe, knappe Rettungen und Sätze, die man nicht vergisst. Drück auf eine Karte für das Replay.</p>
+<div class="mtools" id="momFilter"></div>
 <div class="moments" id="moments"></div>
+<div class="replay" id="momReplay" role="dialog" aria-modal="true" aria-label="Moment-Replay" hidden>
+ <div class="rp-bg"></div>
+ <div class="rp-card" id="rpCard">
+  <button class="rp-x" id="rpClose" aria-label="Schließen">✕</button>
+  <div class="rp-tier" id="rpTier"></div>
+  <div class="rp-stage"><svg class="d20" id="rpDie" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,4 110,32 110,88 60,116 10,88 10,32" class="f0"/><polygon points="60,4 110,32 60,40 10,32" class="f1"/><polygon points="10,32 60,40 34,82 10,88" class="f2"/><polygon points="110,32 60,40 86,82 110,88" class="f2"/><polygon points="60,40 86,82 34,82" class="f3"/><polygon points="34,82 86,82 60,116 10,88 110,88" class="f1" style="opacity:.5"/><text x="60" y="72" text-anchor="middle" id="rpNum">20</text></svg><div class="rp-icon" id="rpIcon"></div><div class="sparks" id="rpSparks"></div></div>
+  <div class="rp-dmg" id="rpDmg"></div>
+  <h3 id="rpTitle"></h3>
+  <div class="rp-meta" id="rpMeta"></div>
+  <p id="rpText"></p>
+  <blockquote id="rpQuote"></blockquote>
+  <div class="rp-nav"><button class="pill" id="rpPrev">◀ Vorheriger</button><button class="pill" id="rpAgain">↻ Nochmal</button><button class="pill" id="rpNext">Nächster ▶</button></div>
+ </div>
+</div>
 </div></section>
 
 <style>
@@ -954,6 +1030,7 @@ document.querySelector('#tBets tbody').innerHTML=bets.map(([s,p,w,g])=>`<tr><td>
 
 // Zauber & Fähigkeiten: [Name, Art, Erklärung]
 const ZT='Zaubertrick',S1='Stufe-1-Zauber',S2='Stufe-2-Zauber',FA='Fähigkeit',AU='In Ausbildung';
+const SPST={"Kalte Hand": ["Aktion", "36 m", "1W8 nekrotisch, Ziel kann nicht geheilt werden", "Du: Angriffswurf W20+5 gegen die RK des Ziels. Treffer: 1W8 Schaden"], "Thaumaturgie": ["Aktion", "9 m", "Kein Schaden, nur Show", "Nichts. Zum Einschüchtern kann das Ziel einen Weisheitswurf machen (die Wache im Schilf hatte 6)"], "Schattenbote (verloren)": ["Aktion", "30 m", "Kein Schaden, spioniert 1 Minute", "Nichts"], "Magisches Geschoss": ["Aktion", "36 m", "3 × (1W4+1) Energie, zusammen 6 bis 15", "Nichts für den Treffer, die Pfeile treffen immer. Du würfelst nur 3 × 1W4 für den Schaden"], "Furcht verursachen": ["Aktion", "18 m", "Kein Schaden, das Ziel bekommt Angst", "Das Ziel: Weisheitsrettungswurf gegen SG 13", 1], "Schattenklinge": ["Bonusaktion", "Nahkampf, geworfen 6 m", "2W8 psychisch", "Du: Angriffswurf W20+5, im Dämmerlicht oder Dunkeln mit Vorteil (2 × W20, der höhere zählt)"], "Hexenfeuer": ["Aktion", "18 m", "2W10 Feuer", "Das Ziel: Geschicklichkeitsrettungswurf gegen SG 13. Geschafft = halber Schaden"], "Lautloses Bild": ["Aktion", "18 m", "Kein Schaden, Illusion", "Nichts. Wer es genau untersucht: Intelligenzprobe gegen SG 13", 1], "Strahl der Krankheit": ["Aktion", "18 m", "2W8 Gift, eventuell vergiftet", "Du: Angriffswurf W20+5. Bei Treffer das Ziel: Konstitutionsrettungswurf gegen SG 13, sonst vergiftet", 1], "Schattengriff": ["Aktion", "Ein Schatten in Sichtweite", "Kein Schaden, Ziel eine Runde festgehalten", "Das Ziel: Stärkerettungswurf gegen SG 13. In der Neumond-Nacht hat Timo selbst gewürfelt (W20+3 gegen SG 12 bzw. 15)"], "Schattenhunger": ["Passiv (immer aktiv)", "–", "Du bekommst TP zurück", "Nichts, passiert automatisch"], "Schattenblick": ["Einen Herzschlag", "9 m", "Kein Schaden, du siehst durch einen Schatten", "Nichts"], "Schattenschritt": ["Bonusaktion", "9 m", "Kein Schaden, Sprung von Schatten zu Schatten", "Nichts"], "Arkane Erholung": ["Kurze Rast", "–", "1 Zauberplatz zurück", "Nichts"], "Natürliche Erholung": ["Kurze Rast", "–", "1 Zauberplatz zurück", "Nichts"], "Dunkelsicht": ["Passiv (immer aktiv)", "18 m", "Im Dunkeln sehen wie im Dämmerlicht", "Nichts"], "Feuerresistenz": ["Passiv (immer aktiv)", "–", "Feuerschaden wird halbiert", "Nichts"], "Giftresistenz": ["Passiv (immer aktiv)", "–", "Giftschaden wird halbiert", "Nichts"], "Dornenpeitsche": ["Aktion", "9 m", "1W6 Stich, Ziel wird 3 m herangezogen", "Du: Zauberangriff W20 + dein Zauberbonus gegen RK"], "Leitlicht": ["Aktion", "Berührung", "+1W4 auf eine Probe", "Der Verbündete würfelt bei seiner Probe 1W4 dazu"], "Giftspritzer": ["Aktion", "3 m", "1W12 Gift", "Das Ziel: Konstitutionsrettungswurf. Geschafft = kein Schaden"], "Giftspritzer (4/5)": ["Aktion", "3 m", "1W12 Gift", "Das Ziel: Konstitutionsrettungswurf. Geschafft = kein Schaden"], "Wunden heilen": ["Aktion", "Berührung", "Heilt 1W8+3 TP", "Du würfelst 1W8 und rechnest +3"], "Verstricken": ["Aktion", "27 m, Fläche 6 × 6 m", "Kein Schaden, Ziele gefesselt", "Jeder im Bereich: Stärkerettungswurf gegen deinen Zauber-SG", 1], "Feenfeuer": ["Aktion", "18 m, Würfel 6 m", "Kein Schaden, Angriffe gegen die Ziele mit Vorteil", "Jeder im Bereich: Geschicklichkeitsrettungswurf gegen deinen Zauber-SG", 1], "Gutbeeren": ["Aktion", "Berührung", "10 Beeren, je 1 TP Heilung", "Nichts"], "Donnerwelle": ["Aktion", "Um dich herum (3 m)", "2W8 Donner, 3 m weggestoßen", "Alle Ziele: Konstitutionsrettungswurf gegen SG 13. Geschafft = halber Schaden, kein Wegstoßen"], "Giftodem": ["Aktion", "Kegel 4,5 m", "2W6 Gift", "Alle Ziele: Konstitutionsrettungswurf. Geschafft = halber Schaden"], "Tiergestalt": ["Aktion", "Selbst", "Angriffe des Tiers (Biss, Klauen)", "Du benutzt die Werte des Tiers für Angriffe und Schaden"], "Magierhand": ["Aktion", "9 m", "Kein Schaden, trägt bis 5 kg", "Nichts"], "Schockgriff": ["Aktion", "Berührung", "1W8 Blitz, Ziel ohne Reaktion", "Du: Angriffswurf W20+5 gegen RK"], "Kleine Illusion": ["Aktion", "9 m", "Kein Schaden, Bild oder Geräusch", "Nichts. Wer es untersucht: Intelligenzprobe gegen SG 13", 1], "Versetzen": ["Aktion", "9 m", "Kein Schaden, Gegenstand bis 2,5 kg in deine Hand", "Nichts, du musst ihn nur sehen"], "Schild": ["Reaktion", "Selbst", "+5 RK bis zu deinem nächsten Zug", "Nichts"], "Federfall": ["Reaktion", "18 m", "Bis 5 Leute fallen sanft", "Nichts", 1], "Chromatische Kugel": ["Aktion", "27 m", "3W8, Element frei wählbar", "Du: Angriffswurf W20+5 gegen RK", 1], "Schweben": ["Aktion", "18 m", "Kein Schaden, schwebt bis 6 m hoch", "Nichts. Wer nicht will: Konstitutionsrettungswurf", 1], "Ausdehnung": ["Aktion", "Berührung", "Behälter innen 10× größer, 8 Stunden", "Nichts"], "Magierrüstung": ["Aktion", "Berührung", "RK wird 15, hält 8 Stunden", "Nichts"], "Raumfalte": ["Bonusaktion", "12 m", "Teleport oder Platztausch", "Nichts bis 12 m. Weiter (20 m) war ein Wurf gegen SG 15 nötig"], "Reaktions-Raumfalte": ["Reaktion", "12 m", "Ausweichen im letzten Moment", "Nichts"], "Gemeinsame Falte": ["Bonusaktion", "12 m", "Eine berührte Person kommt mit", "Nichts"], "Gefaltetes Geschoss": ["Aktion", "Startpunkt bis 9 m entfernt", "Wie Magisches Geschoss, 3 × (1W4+1)", "Nichts, trifft immer"], "Raumriss": ["Aktion", "Was du siehst", "Loch im Raum. Geht er schief, trifft es dich selbst (4 bzw. 7 Schaden)", "Du: W20+3 gegen SG 15. Natürliche 1 = der Riss reißt an dir"], "Mondlied der Klarheit": ["Aktion", "9 m", "Illusionen und Verkleidungen werden sichtbar", "Nichts"], "Brechen statt Falten": ["Training", "–", "Lektion 1 von Halvard geschafft", "Übungswürfe bei Halvard (Lektion 1: 22 gegen SG 14)"], "Fessellied (2/3)": ["Aktion", "9 m", "Kein Schaden, Ziel gefesselt", "Das Ziel: Weisheitsrettungswurf gegen SG 13, Dämonen mit Nachteil"], "Speertraining (5/10)": ["Aktion", "Nahkampf, Wurf 6 m", "1W6 Stich (Speer)", "Du: Angriffswurf W20+0, nach dem Training W20+2"], "Nebelschritt": ["Bonusaktion", "9 m", "Teleport", "Nichts"], "Schauriger Strahl": ["Aktion", "36 m", "1W10+3 Energie", "Du: Angriffswurf W20+5 gegen RK"], "Hexenfluch": ["Bonusaktion", "27 m", "+1W6 nekrotisch bei jedem Treffer", "Nichts. Bei jedem Treffer würfelst du 1W6 extra", 1], "Höllische Rüge": ["Reaktion", "18 m", "2W10 Feuer, mit Grad 2: 3W10", "Der Angreifer: Geschicklichkeitsrettungswurf gegen SG 13. Geschafft = halber Schaden"], "Hexenpfeil": ["Aktion", "9 m", "1W12 Blitz (Grad 2: 2W12), danach 1W6 pro Runde", "Du: Angriffswurf W20+5 gegen RK. Die 1W6 danach treffen automatisch", 1], "Spiegelbilder": ["Aktion", "Selbst", "3 Doppelgänger, 1 Minute", "Bei jedem Angriff auf dich wird gewürfelt, ob ein Spiegelbild getroffen wird", 1], "Qualvoller Strahl": ["Passiv (immer aktiv)", "–", "+3 Schaden auf jeden Schaurigen Strahl", "Nichts"], "Maske der vielen Gesichter": ["Aktion", "Selbst", "Aussehen ändern, 1 Stunde", "Nichts"], "Paktmagie": ["Kurze Rast", "–", "Beide Zauberplätze zurück", "Nichts"], "Rabe Mortis": ["Immer da", "Fliegt 30 m weit", "Späht, überbringt Berührungszauber", "Nichts"], "Flammenklinge": ["Aktion", "Nahkampf, Feuer springt 1,5 m", "Schwertschaden plus Feuer (9 gegen Brisa)", "Du: Nahkampfangriff mit dem Schwert"], "Brennende Hände": ["Aktion", "Kegel 4,5 m", "3W6 Feuer", "Alle Ziele: Geschicklichkeitsrettungswurf. Geschafft = halber Schaden"], "Drachenodem": ["Aktion", "Linie 1,5 × 9 m", "2W6 Feuer", "Alle Ziele: Geschicklichkeitsrettungswurf. Geschafft = halber Schaden", 1], "Zweiter Wind": ["Bonusaktion", "Selbst", "Heilt 1W10+2 TP", "Du würfelst 1W10 und rechnest +2"], "Tatendrang": ["Einmal pro Rast", "Selbst", "Eine Aktion extra", "Nichts"], "Glutwacht": ["Reaktion", "Selbst", "+3 RK, bei Verfehlen 1W6 Feuer für den Angreifer", "Verfehlt er: du würfelst 1W6 Feuer"], "Klingenmagie (6/10)": ["Training", "–", "+2 auf einen Angriff pro Tag", "Übungswürfe bei Brenna"]};
 const SPELLS={
  'Timo Joel Bergenlowe':[
   ['Kalte Hand',ZT,'Eine geisterhafte Totenhand packt das Ziel. 36 m Reichweite, Angriff W20+5, 1W8 nekrotischer Schaden. Bis zu deinem nächsten Zug kann das Ziel nicht geheilt werden. Berühmt für den K.O. mit genau 1 Schaden gegen Brann.'],
@@ -1074,7 +1151,7 @@ document.getElementById('cards').innerHTML=sheets.map(s=>`<article class="card" 
 <div><h4>Wichtiges im Gepäck</h4>${esc(s.items)}</div>
 <div><h4>Offene Fäden</h4><ul>${s.threads.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
 </div></article>`).join('');
-document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('button.sp');if(!b)return;const box=b.closest('.spells'),d=box.querySelector('.sdesc'),open=b.getAttribute('aria-expanded')==='true';box.querySelectorAll('button.sp').forEach(x=>x.setAttribute('aria-expanded','false'));if(open){d.hidden=true;return}const sp=SPELLS[b.dataset.s].find(x=>x[0]===b.dataset.n);b.setAttribute('aria-expanded','true');d.hidden=false;d.innerHTML=`<b>${esc(sp[0])}</b> <span class="tag">${esc(sp[1])}</span><p>${esc(sp[2])}</p>`;});
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('button.sp');if(!b)return;const box=b.closest('.spells'),d=box.querySelector('.sdesc'),open=b.getAttribute('aria-expanded')==='true';box.querySelectorAll('button.sp').forEach(x=>x.setAttribute('aria-expanded','false'));if(open){d.hidden=true;return}const sp=SPELLS[b.dataset.s].find(x=>x[0]===b.dataset.n);b.setAttribute('aria-expanded','true');d.hidden=false;const st=SPST[sp[0]];d.innerHTML=`<b>${esc(sp[0])}</b> <span class="tag">${esc(sp[1])}</span>${st?`<div class="sstat"><div><b>⏱ Zeit</b>${esc(st[0])}</div><div><b>📏 Reichweite</b>${esc(st[1])}</div><div class="wide"><b>💥 Schaden / Wirkung</b>${esc(st[2])}</div><div class="wide roll"><b>🎲 Was man würfelt</b>${esc(st[3])}</div></div>${st[4]?'<div class="std">* Reichweite oder Wurf nach den normalen D&D-Regeln, im Spiel noch nicht genannt.</div>':''}`:''}<p>${esc(sp[2])}</p>`;});
 
 const tl=[
  {t:'Session 1 · Die Aufnahmeprüfung',w:'Steg der Stimmen, Kristall der Resonanz, Labyrinth',l:['Über den Steg der Stimmen, Pell aus dem See gerettet, erste Begegnung mit Kael Varnhold','Im Labyrinth: Allianzkrone geholt, der Boden bricht ein, Maxi rettet Timo & Pell mit Federfall','Timo erlöst Elin und besiegt den Schlinger. Die Halle mit der schwarzen Tür, hinter der etwas atmet','Tomas tot aufgefunden. Hinterhalt am Ausgang: Kael besiegt, Dorn gestoppt, beide Teams aufgenommen','Corvin gratuliert, riecht nach Lavendel und summt dasselbe Lied wie hinter der Tür. Maxi: „Ich und meine Gang …“']},
@@ -1320,21 +1397,82 @@ const GROUPS=['Alle','Die Gang','Lehrer & Akademie','Schüler','Feinde','Verschw
  CS.addEventListener('input',rc);rc();
 }
 
+const TIER={L:'Legendär',E:'Episch',S:'Selten'};
 const moments=[
- {b:'Eidbrecher',c:C.glut,t:'Aldrics Schwert hing 200 Jahre an Ithriels Wand. Marc nimmt es, Aldric flüstert: „…Meins.“ Jetzt liegt es auf dem Seegrund.'},
- {b:'0 TP',c:C.schleier,t:'Timo kentert Thornes Boot und fällt den Verräter mit einer kritischen Kalten Hand.'},
- {b:'20',c:C.strom,t:'Einen Tag nach der natürlichen 1 gelingt Maxis Raumriss mit einer 20: ein rundes Loch in der Terrassenmauer.'},
- {b:'23',c:C.glut,t:'Marcs Revanche gegen Kestra: Höllische Rüge und Hexenpfeil für 23 Schaden. Kael klatscht.'},
- {b:'20',c:C.wurzel,t:'Louis reißt mit einer natürlichen 20 einen Haken aus der Kette von Solvarys. „Noch sechs Ketten.“'},
- {b:'1',c:C.glut,t:'Maxis Raumriss-Übung endet mit einer natürlichen 1.'},
- {b:'„Gang?“',c:C.strom,t:'Maxi verspricht Mirelle Schutz durch „seine Gang“. Timo starrt ihn an, Pell prustet los.'},
- {b:'★3',c:C.glut,t:'Marc verliert gegen Kestra (★3) und beleidigt sie danach: „Komm wieder, wenn du ★3 bist.“'},
- {b:'3 Tage',c:C.schleier,t:'Mensa-Prügelei. Küchendienst für Louis und Timo, eine Woche für die Clique.'},
- {b:'Frosch',c:C.strom,t:'Aurelian nennt Maxi so, weil er springt statt faltet.'},
- {b:'3 Tropfen',c:C.schleier,t:'Marcs Blut im Silberfläschchen. Nur Timo kann es öffnen, und Corvin riecht es, sobald er es tut.'},
- {b:'12 GM',c:C.gold,t:'Turnierkasse des Sigma-Turniers. Neu angemeldet: Brann, Kestra und noch drei.'}
+ {r:'L',p:'timo',s:6,b:'20',roll:20,dmg:'11',ic:'🌑',t:'Die Kalte Hand',k:'Kritische Kalte Hand über 30 Meter. Thornes Auge erlischt, der Verräter geht auf 0 TP.',d:'Erst kentert Timos Schattengriff Thornes Boot, Eidbrecher sinkt in den See. Dann die natürliche 20: 11 nekrotischer Schaden. Später trinkt Corvin den geschlagenen Thorne an der Ruine aus.'},
+ {r:'L',p:'maxi',s:6,b:'7 Ketten',roll:17,ic:'🚪',t:'Das Herz des Labyrinths',k:'Maxi berührt das Herz, die Wände zerquetschen alle Verlorenen. Dann sieht er die Tür.',d:'Mit 3 TP, ohne Zauberplätze. Sieben Ketten, an Kette 1 hängt Liora und atmet. Fünf Schellen sind leer, hinter der Tür drückt etwas dagegen. Maxi lässt los, der Weg nach unten ist einen Mond lang zu.',q:['„Du hast losgelassen. Das war richtig.“','Liora, im Halbschlaf']},
+ {r:'L',p:'louis',s:5,b:'20',roll:20,ic:'⛓️',t:'Der Haken aus der Kette',k:'Louis reißt mit einer natürlichen 20 einen Haken aus der Kette des Messingdrachen Solvarys.',d:'Am Nordufer, mit Kater, nach zwei Stunden durchs Schilf. Unter Varnholds Floß stöhnt Solvarys in der Tiefe. Louis packt zu und reißt.',q:['„Noch sechs Ketten.“','']},
+ {r:'L',p:'marc',s:6,b:'23',roll:17,dmg:'23',ic:'⚡',t:'Die Revanche',k:'Höllische Rüge, dann Hexenpfeil auf Grad 2: 23 Blitzschaden. Kestra (★3) geht K.O.',d:'Einen Tag zuvor hatte Kestra Marc in der Grube besiegt. Jetzt brennt ihr die Rüge die Haare an, und der Hexenpfeil beendet es. Kael klatscht.',q:['„…Okay. Das ist neu.“','Kestra']},
+ {r:'L',p:'gang',s:3,b:'☕',roll:18,ic:'☕',t:'Der Tee',k:'Corvin wird enttarnt. Maxi versetzt Krähenasche in Mirelles Tasse, Marc holt die Rektorin.',d:'Maxi sitzt im Rucksack in Corvins Büro, Timo spielt den Assistenten. Marc überzeugt Ithriel vor dem ganzen Kollegium mit 21 gegen SG 15. Der Namenstrank wird unschädlich, Corvin flieht zur Tür unter dem Labyrinth.',q:['„Wenn du recht hast, Marc … dann habe ich zwanzig Jahre lang einem Dämon vertraut.“','Ithriel']},
+ {r:'E',p:'marc',s:6,b:'1 TP',ic:'🩸',t:'Mit einem Lebenspunkt',k:'Thornes Glutfaust trifft Marc in den Rücken. Er flieht die Treppe hoch, mit 1 TP.',d:'Thorne lockt Marc zum Bootshaus, Marcs Schwerthieb geht daneben. Thorne reißt ihm Eidbrecher weg. Oben im Gang fängt Kael ihn ab und bringt ihn in Sicherheit.'},
+ {r:'E',p:'marc',s:6,b:'Eidbrecher',ic:'🗡️',t:'„…Meins.“',k:'Aldrics Schwert hing 200 Jahre an Ithriels Wand. Marc nimmt es, und Aldric flüstert.',d:'Im brennenden Arbeitszimmer greift Marc nach dem Schwert. Thorne nimmt es ihm ab, Timo kentert sein Boot, und jetzt liegt Eidbrecher auf dem Seegrund. Eine Schülerin mit Brandnarbe taucht schon danach.',q:['„…Meins.“','Aldric']},
+ {r:'E',p:'maxi',s:6,b:'20',roll:20,ic:'🌀',t:'Der Raumriss',k:'Raumriss mit einer natürlichen 20: Die Flasche ist weg, in der Terrassenmauer klafft ein rundes Loch.',d:'Am Tag vorher hatte der Raumriss Maxi noch 7 Schaden gekostet. Jetzt reißt der Raum genau da, wo er soll.'},
+ {r:'E',p:'timo',s:6,b:'Geist',roll:null,ic:'👻',t:'„Das war eine dumme Entscheidung.“',k:'Eine Wache schleicht Timo im Schilf nach. Schattenschritt, Kalte Hand, ein Flüstern ins Ohr.',d:'Die Wache lässt den Dolch fallen und rennt schreiend zu den Feuern zurück. Bei der Ruine fahren alle Köpfe herum.',q:['„HEXEREI! Der Junge, er ist ein Geist!“','Varnholds Wache']},
+ {r:'E',p:'marc',s:2,b:'15',roll:null,dmg:'15',ic:'🔥',t:'Höllische Rüge',k:'Brann trifft Marc, und das Höllenfeuer schlägt zurück: 15 Feuerschaden, Brann bricht zusammen.',d:'Kurz danach bringt Garrow Marc mit der Feuerpeitsche auf 4 TP und nennt ihn Feigling. Die Rüge für 8, und Garrow kippt um wie ein gefällter Baum.',q:['„Feigling, hm? Ich glaube nicht.“','Brenna']},
+ {r:'E',p:'maxi',s:1,b:'Federfall',ic:'🪶',t:'Der Boden bricht ein',k:'Im Labyrinth stürzen Timo und Pell in die Tiefe. Maxi fängt beide mit Federfall.',d:'Die Allianzkrone ist geholt, dann gibt der Boden nach. Ohne Maxi wäre die Aufnahmeprüfung für zwei vorbei gewesen.'},
+ {r:'E',p:'timo',s:1,b:'Elin',ic:'🕯️',t:'Elin erlöst',k:'Timo befreit die verfluchte Elin mit Schattenmagie und besiegt danach den Schlinger.',d:'Elin löst sich in Licht auf. In Session 4 wird ihr Name bei der Namensverlesung am Ufer vorgelesen: Elin Haverbrook aus Mühlheim.'},
+ {r:'E',p:'timo',s:1,b:'20',roll:20,ic:'🦴',t:'Die Schattenschiene',k:'Natürliche 20: Timo schient Pells gebrochenen Finger mit Schatten. Seitdem ist Pell loyal.',d:'Aus einem Küchenjungen wird ein Verbündeter, der Timo später vor roten Mänteln in der Bucht warnt.'},
+ {r:'S',p:'maxi',s:6,b:'1',roll:1,ic:'🔱',t:'Der Speer in der Wand',k:'Natürliche 1 beim ersten Speerstoß gegen die Verlorenen. Maxi liegt am Boden, der Speer steckt in der Wand.',d:'Das Schild hält einen Treffer ab, Sylwen verbrennt die Verlorenen. Gerettet hat ihn am Ende das Herz des Labyrinths.'},
+ {r:'S',p:'maxi',s:5,b:'1',roll:1,ic:'✋',t:'Der Raum reißt zurück',k:'Raumriss-Übung mit natürlicher 1: Der Raum reißt an der eigenen Hand.',d:'Einen Tag später gelingt derselbe Zauber mit einer 20.'},
+ {r:'S',p:'maxi',s:3,b:'20',roll:20,ic:'🔱',t:'Speer der Rückkehr',k:'Natürliche 20 bei der Rufrune: Der Speer kommt jetzt zurück, wenn Maxi ihn ruft.'},
+ {r:'S',p:'maxi',s:1,b:'„Gang?“',ic:'😎',t:'„Ich und meine Gang …“',k:'Maxi verspricht Mirelle Schutz durch „seine Gang“. Timo starrt ihn an, Pell prustet los.',d:'Der Name ist geblieben.'},
+ {r:'S',p:'maxi',s:3,b:'Girl',ic:'💅',t:'„Naaahhh, Girl.“',k:'Maxi warnt Mirelle vor Corvin: „Der ist ein Dämon. Geh lieber zur Rektorin.“',d:'Mirelle sagt den Termin bei Corvin ab. Zwei Tage später ist Corvin enttarnt.'},
+ {r:'S',p:'timo',s:5,b:'3 Tage',ic:'🍽️',t:'Die Mensa-Prügelei',k:'Küchendienst für Louis und Timo, eine ganze Woche für Kaels Clique.',d:'Ondine verteilt die Strafen. Der Big Baba Bubu Fight wird trotzdem ein Erfolg.'},
+ {r:'S',p:'maxi',s:5,b:'Frosch',ic:'🐸',t:'Frosch',k:'Aurelian (★7) nennt Maxi so, weil er springt statt faltet.',d:'Halvard sagt dasselbe, nur netter: „Brechen statt Falten.“'},
+ {r:'S',p:'timo',s:6,b:'Grundherr',ic:'📜',t:'Herr über Bergenlowe',k:'Timo bekommt die Urkunde über sein Heimatdorf. Ithriel: gültig, bis jemand Zwang beweist.',d:'Etwa 120 Seelen, eine Mühle, Felder. Und sieben Reiter, die das Dorf als Pfand halten.'}
 ];
-document.getElementById('moments').innerHTML=moments.map(m=>`<div class="mo" style="--c:${m.c}"><div class="big">${esc(m.b)}</div><p>${esc(m.t)}</p></div>`).join('');
+const momP=['alle','L','gang','marc','maxi','timo','louis'];
+let momF='alle';
+const momOf=()=>moments.filter(m=>momF==='alle'||m.r===momF||m.p===momF||(m.p==='gang'&&momF!=='L'&&['marc','maxi','timo'].includes(momF)));
+const pName=p=>p==='gang'?'Die Gang':P[p].name,pCol=p=>p==='gang'?C.gold:P[p].c;
+function renderMoments(){
+ document.getElementById('momFilter').innerHTML=momP.map(f=>`<button class="pill mf2" data-f="${f}" aria-pressed="${f===momF}">${f==='alle'?'Alle':f==='L'?'★ Nur Legendär':f==='gang'?'Gang':P[f].name}</button>`).join('');
+ const ms=momOf(),el=document.getElementById('moments');
+ el.innerHTML=ms.map((m,i)=>`<button class="mo ${m.r}" data-i="${moments.indexOf(m)}" style="--c:${pCol(m.p)};transition-delay:${(i*0.05).toFixed(2)}s"><div class="tier"><span>${TIER[m.r]}</span><span>Session ${m.s}</span></div><div class="big">${esc(m.b)}</div><h3>${esc(m.t)}</h3><p>${esc(m.k)}</p><div class="who"><span class="dot" style="background:${pCol(m.p)}"></span>${esc(pName(m.p))}<span class="play">▶ Replay</span></div></button>`).join('');
+ if(!document.documentElement.classList.contains('js-anim')||el.dataset.seen)el.classList.add('in');
+}
+renderMoments();
+document.getElementById('momFilter').onclick=e=>{const b=e.target.closest('.mf2');if(b){momF=b.dataset.f;renderMoments()}};
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){const el=document.getElementById('moments');el.dataset.seen=1;el.classList.add('in');o.disconnect()}},{threshold:.1}).observe(document.getElementById('moments'));
+// 3D-Kippen
+const momEl=document.getElementById('moments');
+momEl.addEventListener('pointermove',e=>{const c=e.target.closest('.mo');if(!c||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transitionDelay='0s';c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`});
+momEl.addEventListener('pointerout',e=>{const c=e.target.closest('.mo');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+// Replay
+const rp=document.getElementById('momReplay'),rc=document.getElementById('rpCard'),die=document.getElementById('rpDie'),num=document.getElementById('rpNum'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rpI=0,rpTimers=[],lastFocus=null;
+const later=(f,ms)=>rpTimers.push(setTimeout(f,RM?0:ms));
+function typeText(el,txt,ms=14){el.textContent='';if(RM){el.textContent=txt;return}let i=0;const step=()=>{el.textContent=txt.slice(0,++i);if(i<txt.length)rpTimers.push(setTimeout(step,ms))};step()}
+function sparks(n=26){const s=document.getElementById('rpSparks');s.innerHTML='';if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,d=70+Math.random()*120;s.innerHTML+=`<i style="--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;animation-delay:${Math.random()*.1}s"></i>`}}
+function playMoment(i){
+ rpTimers.forEach(clearTimeout);rpTimers=[];rpI=i;const m=moments[i],tc={L:'#f2c14e',E:'#b48cff',S:'#4fb3ff'}[m.r];
+ rp.style.setProperty('--t',m.roll===1?'#ff5a5a':tc);rc.style.setProperty('--t',m.roll===1?'#ff5a5a':tc);
+ document.getElementById('rpTier').textContent=`${TIER[m.r]} · Session ${m.s}`;
+ ['rpTitle','rpMeta','rpText'].forEach(id=>document.getElementById(id).textContent='');
+ const q=document.getElementById('rpQuote');q.classList.remove('on');q.innerHTML='';
+ const dm=document.getElementById('rpDmg');dm.className='rp-dmg';dm.textContent='';
+ const ic=document.getElementById('rpIcon');ic.className='rp-icon';ic.textContent=m.ic;
+ document.getElementById('rpSparks').innerHTML='';
+ rc.classList.remove('shake');void rc.offsetWidth;rc.style.animation='none';void rc.offsetWidth;rc.style.animation='';
+ let t=200;
+ if(m.roll!=null){
+  die.style.display='';die.setAttribute('class','d20'+(m.roll===1?' nat1':''));void die.getBoundingClientRect();die.classList.add('roll');
+  const fl=setInterval(()=>num.textContent=1+Math.floor(Math.random()*20),70);rpTimers.push(fl);
+  later(()=>{clearInterval(fl);num.textContent=m.roll;die.classList.add('land');if(m.roll===20||m.roll===1){rc.classList.add('shake');sparks(m.roll===20?34:14);if(m.roll===20&&!RM){const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),500)}}else sparks(16)},1300);
+  t=1500;
+ }else{die.style.display='none';ic.classList.add('on');later(()=>sparks(18),300);t=700}
+ if(m.dmg)later(()=>{dm.textContent=m.dmg+' Schaden';dm.classList.add('on');rc.classList.remove('shake');void rc.offsetWidth;rc.classList.add('shake')},t),t+=500;
+ later(()=>{document.getElementById('rpTitle').textContent=m.t;document.getElementById('rpMeta').innerHTML=`<span class="dot" style="background:${pCol(m.p)}"></span>${esc(pName(m.p))}${m.roll!=null?` · natürliche ${m.roll===20||m.roll===1?m.roll:'Wurf '+m.roll}`:''}`},t);
+ later(()=>typeText(document.getElementById('rpText'),m.k+(m.d?' '+m.d:'')),t+250);
+ if(m.q)later(()=>{q.innerHTML=`${esc(m.q[0])}${m.q[1]?`<br><span style="font-style:normal;color:var(--mute);font-size:14px">– ${esc(m.q[1])}</span>`:''}`;q.classList.add('on')},t+250+((m.k+(m.d||'')).length*14));
+}
+function openRp(i){lastFocus=document.activeElement;rp.hidden=false;document.body.style.overflow='hidden';playMoment(i);document.getElementById('rpClose').focus()}
+function closeRp(){rpTimers.forEach(clearTimeout);rp.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+momEl.onclick=e=>{const c=e.target.closest('.mo');if(c)openRp(+c.dataset.i)};
+const stepRp=d=>{const ms=momOf().map(m=>moments.indexOf(m));const k=ms.indexOf(rpI);playMoment(ms[(k+d+ms.length)%ms.length])};
+document.getElementById('rpClose').onclick=closeRp;rp.querySelector('.rp-bg').onclick=closeRp;
+document.getElementById('rpNext').onclick=()=>stepRp(1);document.getElementById('rpPrev').onclick=()=>stepRp(-1);document.getElementById('rpAgain').onclick=()=>playMoment(rpI);
+document.addEventListener('keydown',e=>{if(rp.hidden)return;if(e.key==='Escape')closeRp();if(e.key==='ArrowRight')stepRp(1);if(e.key==='ArrowLeft')stepRp(-1)});
 
 const towers=[['Turm der Glut',C.glut,'Angriffsmagie, Mut, Kampf','Marc, Oliwier'],['Turm der Strömung',C.strom,'Heilung, Schutz, Wasser & Wind','Maxi'],['Turm der Wurzel',C.wurzel,'Natur, Beschwörung, Alchemie','Louis'],['Turm des Schleiers',C.schleier,'Illusion, Verzauberung, Geheimnisse','Timo']];
 document.getElementById('towers').innerHTML=towers.map(([n,c,d,m])=>`<div class="tower" style="--c:${c}"><b style="color:${c}">${esc(n)}</b><p>${esc(d)}</p><div class="m">${esc(m)}</div></div>`).join('');
