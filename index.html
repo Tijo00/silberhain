@@ -1431,16 +1431,16 @@ const FIGDEF={
   back:'', item:`<g class="itm"><path d="M178,172 l4,-46 6,0 2,46Z" fill="#cfd8e6"/><path d="M181,160 l2,-24 M185,150 l1,-14" stroke="#b48cff" stroke-width="1.5" class="runeglow"/><rect x="174" y="172" width="20" height="5" rx="2" fill="#3a2a4a"/><rect x="180" y="177" width="7" height="16" rx="2" fill="#241a30"/></g>`,
   armR:'down', fx:`<g class="orb"><circle cx="70" cy="196" r="15" fill="url(#og-ID)"/><circle cx="70" cy="196" r="6" fill="#0a0612"/></g>`+[0,1,2,3].map(i=>`<path class="tend" style="animation-delay:${-i*.7}s" d="M${70+i*30},382 C${60+i*30},350 ${86+i*30},336 ${72+i*30},${300-i*6}" fill="none" stroke="#2a1a3a" stroke-width="6" stroke-linecap="round" opacity=".85"/>`).join(''),
   armL:'cast'},
- maxi:{c:'#4fb3ff',skin:'#a3abbb',skinD:'#737b8c',robe:'#4a4f5a',robeL:'#666b76',robeD:'#33363e',trim:'#4fb3ff',pants:'#2f5fb8',boot:'#5fb8e8',cloak:'none',belt:'#1e1e24',scale:1,head:'h',ears:'tief',eyes:'#f4f8ff',bigEyes:1,pupil:'#c8d4ea',jacket:1,
-  hairBack:`<path d="M96,56 C90,70 92,84 96,90 C100,86 104,91 108,87 L132,87 C136,91 140,86 144,90 C148,84 150,70 144,56Z" fill="#a89f86"/>`,
-  hair:`<g class="hairf"><circle cx="103" cy="44" r="8" fill="#bcb39b"/><circle cx="111" cy="36" r="8" fill="#bcb39b"/><circle cx="129" cy="36" r="8" fill="#bcb39b"/><circle cx="137" cy="44" r="8" fill="#bcb39b"/><circle cx="120" cy="34" r="7" fill="#bcb39b"/>
-  <path d="M120,34 C104,33 93,44 93,60 C92,68 93,74 92,80 C96,84 99,79 102,83 C104,76 103,70 105,64 C107,56 112,48 120,42Z" fill="#bcb39b"/>
-  <path d="M120,34 C136,33 147,44 147,60 C148,68 147,74 148,80 C144,84 141,79 138,83 C136,76 137,70 135,64 C133,56 128,48 120,42Z" fill="#bcb39b"/>
-  <circle cx="92" cy="66" r="5" fill="#bcb39b"/><circle cx="148" cy="66" r="5" fill="#bcb39b"/><circle cx="95" cy="80" r="5" fill="#bcb39b"/><circle cx="145" cy="80" r="5" fill="#bcb39b"/><circle cx="101" cy="81" r="4" fill="#bcb39b"/><circle cx="139" cy="81" r="4" fill="#bcb39b"/>
-  <path d="M120,31 v12" stroke="#857c66" stroke-width="1.8"/>
-  <path d="M118,42 C110,52 105,62 103,76 M114,40 C104,50 98,62 96,78 M122,42 C130,52 135,62 137,76 M126,40 C136,50 142,62 144,78" stroke="#9a917a" stroke-width="1.4" fill="none"/>
-  <path d="M116,38 C108,46 103,54 101,66 M124,38 C132,46 137,54 139,66" stroke="#ddd6c0" stroke-width="1.6" fill="none" opacity=".8"/>
-  <path d="M88,60 q-6,3 -2,9 M152,60 q6,3 2,9 M93,88 q-3,5 2,7 M147,88 q3,5 -2,7 M100,36 q-6,-2 -6,4 M140,36 q6,-2 6,4" stroke="#bcb39b" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
+ maxi:{c:'#4fb3ff',skin:'#c3cad6',skinD:'#939bab',headScale:.88,robe:'#4a4f5a',robeL:'#666b76',robeD:'#33363e',trim:'#4fb3ff',pants:'#2f5fb8',boot:'#5fb8e8',cloak:'none',belt:'#1e1e24',scale:1,head:'h',ears:'tief',eyes:'#f4f8ff',bigEyes:1,pupil:'#c8d4ea',jacket:1,
+  hairBack:`<path d="M97,56 C92,66 93,76 97,82 C101,79 105,83 109,80 L131,80 C135,83 139,79 143,82 C147,76 148,66 143,56Z" fill="#b9c1cf"/>`,
+  hair:`<g class="hairf"><circle cx="103" cy="44" r="8" fill="#d6dde8"/><circle cx="111" cy="36" r="8" fill="#d6dde8"/><circle cx="129" cy="36" r="8" fill="#d6dde8"/><circle cx="137" cy="44" r="8" fill="#d6dde8"/><circle cx="120" cy="34" r="7" fill="#d6dde8"/>
+  <path d="M120,34 C104,33 94,44 94,58 C93,63 94,67 93,71 C97,74 100,70 103,73 C104,67 104,63 106,58 C108,52 113,46 120,42Z" fill="#d6dde8"/>
+  <path d="M120,34 C136,33 146,44 146,58 C147,63 146,67 147,71 C143,74 140,70 137,73 C136,67 136,63 134,58 C132,52 127,46 120,42Z" fill="#d6dde8"/>
+  <circle cx="93" cy="60" r="5" fill="#d6dde8"/><circle cx="147" cy="60" r="5" fill="#d6dde8"/><circle cx="96" cy="71" r="4.5" fill="#d6dde8"/><circle cx="144" cy="71" r="4.5" fill="#d6dde8"/>
+  <path d="M120,31 v12" stroke="#97a1b2" stroke-width="1.8"/>
+  <path d="M118,42 C111,50 107,58 105,68 M114,40 C105,48 100,58 98,70 M122,42 C129,50 133,58 135,68 M126,40 C135,48 140,58 142,70" stroke="#a6b0c0" stroke-width="1.4" fill="none"/>
+  <path d="M116,38 C109,45 105,52 103,60 M124,38 C131,45 135,52 137,60" stroke="#f6f8fc" stroke-width="1.8" fill="none"/>
+  <path d="M89,56 q-6,3 -2,8 M151,56 q6,3 2,8 M100,36 q-6,-2 -6,4 M140,36 q6,-2 6,4" stroke="#d6dde8" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
 
 
 
@@ -1512,7 +1512,7 @@ ${d.jacket?jacket:` <path class="cloak" d="M88,114 C70,170 60,260 54,376 C90,370
  <path d="M98,108 L120,134 L142,108" stroke="${d.trim}" stroke-width="3" fill="none"/>
  <path d="M86,114 C80,150 78,200 80,190 M154,114 C160,150 162,200 160,190" stroke="${d.c}" stroke-opacity=".35" stroke-width="1.5" fill="none"/>
  ${armLeft}${armRight}${d.front||''}`}
- <g class="headg">${head}</g>
+ <g class="headg"${d.headScale?` transform="translate(120,104) scale(${d.headScale}) translate(-120,-104)"`:''}>${head}</g>
  ${d.item||''}${d.fx||''}
  </g></g>`;
  return defs+body.replace(/ID/g,ID);
