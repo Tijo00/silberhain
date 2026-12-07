@@ -578,6 +578,23 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 @keyframes lxMIn{from{transform:scale(.25) rotate(20deg);opacity:0;filter:brightness(3) drop-shadow(0 0 30px #5fd08a)}}
 @media(max-width:520px){.lx-forms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.lx-st div,.lx-a{animation:none}}
+
+.figsvg .coinflip{transform-box:fill-box;transform-origin:center;animation:coinFlip 1.8s cubic-bezier(.3,0,.7,1) infinite}
+@keyframes coinFlip{0%,100%{transform:translateY(16px) scaleX(1)}25%{transform:translateY(-14px) scaleX(-1)}50%{transform:translateY(-26px) scaleX(1)}75%{transform:translateY(-12px) scaleX(-1)}}
+.figsvg .gorb{offset-path:path("M120,250 C200,250 200,300 120,300 C40,300 40,250 120,250");animation:gOrb 6s linear infinite}
+@keyframes gOrb{to{offset-distance:100%}}
+.figsvg .gspin{animation:gSpin 1s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes gSpin{50%{transform:scaleX(.15)}}
+.figsvg .pouch{animation:pouchB 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes pouchB{50%{transform:rotate(-5deg)}}
+.figsvg .gmed{animation:fglow 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+.figsvg .gchain{animation:gChain 3s linear infinite}
+@keyframes gChain{to{stroke-dashoffset:-20}}
+.figsvg .tsmoke circle{animation:tSmoke 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tSmoke{50%{transform:translateY(-6px) scale(1.25);opacity:.25}}
+.stage.pow .figsvg .coinflip{animation-duration:.6s}
+.stage.pow .figsvg .gorb{animation-duration:1.5s}
+@media (prefers-reduced-motion:reduce){.figsvg .coinflip,.figsvg .gorb,.figsvg .gspin,.figsvg .pouch,.figsvg .gchain,.figsvg .tsmoke circle{animation:none}}
 </style>
 <section class="band" id="gang"><div class="wrap">
 <h2>Die Gang</h2>
@@ -1692,12 +1709,21 @@ const SPELLS={
 const ARTEN=[ZT,S1,S2,FA,AU];
 // ---------- Ganzkörper-Figuren (eigene Zeichnungen) ----------
 const FIGDEF={
- timo:{c:'#b48cff',skin:'#a57bcf',skinD:'#7d559f',robe:'#2b1d3d',robeL:'#46305f',robeD:'#170f22',trim:'#b48cff',pants:'#1a1426',boot:'#120d18',cloak:'#1e1430',belt:'#3a2a4a',scale:1,head:'h',ears:'tief',eyes:'#ffd36b',
-  hair:`<path d="M99,66 C97,40 110,34 121,34 C134,34 145,42 142,66 C138,54 131,49 124,51 C119,46 108,50 99,66Z" fill="#1b1326"/><path d="M104,52 C108,46 114,44 118,46 M126,46 C132,46 136,50 138,56" stroke="#2e2140" stroke-width="2" fill="none"/>`,
-  horns:`<path d="M104,50 C92,40 90,22 100,12 C100,26 106,36 113,43Z" fill="url(#hg-ID)"/><path d="M136,50 C148,40 150,22 140,12 C140,26 134,36 127,43Z" fill="url(#hg-ID)"/>`,
-  tail:`<path class="tail" d="M138,300 C176,312 200,300 198,268 C196,250 184,246 180,256" fill="none" stroke="#7d559f" stroke-width="7" stroke-linecap="round"/><path class="tail" d="M180,256 l-10,-10 14,2Z" fill="#7d559f"/>`,
-  back:'', item:`<g class="itm"><path d="M178,172 l4,-46 6,0 2,46Z" fill="#cfd8e6"/><path d="M181,160 l2,-24 M185,150 l1,-14" stroke="#b48cff" stroke-width="1.5" class="runeglow"/><rect x="174" y="172" width="20" height="5" rx="2" fill="#3a2a4a"/><rect x="180" y="177" width="7" height="16" rx="2" fill="#241a30"/></g>`,
-  armR:'down', fx:`<g class="orb"><circle cx="70" cy="196" r="15" fill="url(#og-ID)"/><circle cx="70" cy="196" r="6" fill="#0a0612"/></g>`+[0,1,2,3].map(i=>`<path class="tend" style="animation-delay:${-i*.7}s" d="M${70+i*30},382 C${60+i*30},350 ${86+i*30},336 ${72+i*30},${300-i*6}" fill="none" stroke="#2a1a3a" stroke-width="6" stroke-linecap="round" opacity=".85"/>`).join(''),
+ timo:{c:'#b48cff',skin:'#a57bcf',skinD:'#6e4790',robe:'#24183a',robeL:'#3e2a5a',robeD:'#120a1c',trim:'#f2c14e',pants:'#16101f',boot:'#0e0a14',cloak:'#140c20',belt:'#2a1d38',scale:1.02,head:'h',ears:'tief',eyes:'#ffd36b',
+  hair:`<path d="M99,66 C96,38 110,32 122,32 C136,32 146,42 142,64 C139,52 132,46 124,47 C116,44 106,50 99,66Z" fill="#150e20"/><path d="M104,50 C112,40 124,38 136,44 M108,44 C116,37 128,36 138,40" stroke="#2e2140" stroke-width="2" fill="none"/><path d="M132,44 C140,48 144,56 143,62" stroke="#3b2a52" stroke-width="2" fill="none"/>`,
+  horns:`<path d="M103,52 C86,44 78,22 90,4 C92,22 100,34 114,42Z" fill="url(#hg-ID)" stroke="#1a1026" stroke-width="1.2"/><path d="M137,52 C154,44 162,22 150,4 C148,22 140,34 126,42Z" fill="url(#hg-ID)" stroke="#1a1026" stroke-width="1.2"/><path d="M95,24 l5,3 M93,32 l6,2 M145,24 l-5,3 M147,32 l-6,2" stroke="#2a1d38" stroke-width="1.5"/><circle cx="90" cy="5" r="1.6" fill="#f2c14e" class="tw"/><circle cx="150" cy="5" r="1.6" fill="#f2c14e" class="tw"/>`,
+  brow:`<path d="M104,62 Q110,58 116,62" stroke="#3a2250" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M135,65 L124,69" stroke="#3a2250" stroke-width="2.8" stroke-linecap="round"/>`,
+  mouth:`<path d="M111,86 C117,90 125,90 132,82" fill="none" stroke="#3a2250" stroke-width="2.2" stroke-linecap="round"/><path d="M126,88 l1.6,4.2 l1.8,-5Z" fill="#fff"/><path d="M131,82 l2,-1" stroke="#3a2250" stroke-width="2" stroke-linecap="round"/>`,
+  tail:`<path class="tail" d="M138,300 C178,314 206,298 202,262 C200,244 186,240 182,252" fill="none" stroke="#6e4790" stroke-width="7" stroke-linecap="round"/><path class="tail" d="M182,252 l-12,-12 l17,1Z" fill="#6e4790"/>`,
+  back:`<path class="cloak" d="M54,374 l8,16 l8,-12 l9,18 l8,-14 l10,16 l9,-12 l9,15 l8,-13 l10,17 l9,-14 l9,16 l9,-12 l9,15 l8,-13 l9,14 l8,-14 l6,6 L186,374Z" fill="#140c20"/><g class="tsmoke">${[0,1,2,3,4].map(i=>`<circle cx="${66+i*28}" cy="${388-i%2*4}" r="${10+i%3*4}" fill="#2a1a3a" opacity=".55" style="animation-delay:${-i*.6}s"/>`).join('')}</g>`,
+  front:`<path d="M88,114 L80,74 L100,92 L110,104 L120,108 L130,104 L140,92 L160,74 L152,114Z" fill="#1b1129" stroke="#b48cff" stroke-opacity=".55" stroke-width="1.5"/><path d="M84,80 L98,96 M156,80 L142,96" stroke="#f2c14e" stroke-width="1.2" opacity=".7"/>
+   <path class="gchain" d="M96,116 C102,150 138,150 144,116" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-dasharray="3 2"/><g class="gmed"><circle cx="120" cy="148" r="8" fill="#f2c14e" stroke="#9a7020" stroke-width="1.5"/><path d="M116,150 l4,-6 l4,6Z" fill="#9a7020"/><text x="120" y="153" font-size="5" text-anchor="middle" fill="#5a3a08" font-family="Cinzel,serif">GM</text></g>
+   <g transform="translate(104,112)"><path d="M0,0 h14 v8 c0,6 -7,10 -7,10 c0,0 -7,-4 -7,-10Z" fill="#f2c14e" stroke="#7a5410" stroke-width="1.2"/><path d="M2,12 l3,-6 l2,3 l2,-4 l3,7" fill="none" stroke="#5a3a08" stroke-width="1.2"/></g>
+   <g class="pouch"><path d="M134,190 C126,198 126,216 138,220 C150,222 156,212 152,198 C150,192 146,190 144,190Z" fill="#7a4a1e" stroke="#3a2008" stroke-width="1.5"/><path d="M134,192 C140,186 146,186 150,192" stroke="#f2c14e" stroke-width="2" fill="none"/><circle cx="140" cy="186" r="3.2" fill="#f2c14e"/><circle cx="146" cy="185" r="2.6" fill="#ffd96b"/><text x="141" y="210" font-size="8" text-anchor="middle" fill="#f2c14e" font-family="Cinzel,serif" font-weight="700">58</text></g>
+   <g class="deed"><rect x="90" y="186" width="9" height="30" rx="3" fill="#e8d9b0" stroke="#8a7550" stroke-width="1"/><path d="M90,192 h9 M90,210 h9" stroke="#b09a70" stroke-width=".8"/><path d="M94,216 l-4,12 M96,216 l3,12" stroke="#b02a2a" stroke-width="2"/><circle cx="95" cy="214" r="4" fill="#b02a2a" stroke="#6a1010" stroke-width="1"/><path d="M93,213 l2,2 l2,-3" stroke="#f0b0a0" stroke-width=".8" fill="none"/></g>
+   <path d="M174,180 c4,-2 9,-2 12,0" stroke="#d9b8ff" stroke-width="2" fill="none"/><path d="M78,214 c4,2 9,2 12,0" stroke="#f2c14e" stroke-width="2" fill="none"/>`,
+  item:`<g class="itm"><path d="M178,172 l4,-50 6,0 2,50Z" fill="#cfe6ff"/><path d="M181,166 l2,-36" stroke="#4fb3ff" stroke-width="1.6" class="runeglow"/><path d="M178,172 l4,-50 6,0 2,50Z" fill="none" stroke="#4fb3ff" stroke-opacity=".6" stroke-width="1"/><rect x="172" y="172" width="24" height="5" rx="2" fill="#f2c14e"/><rect x="180" y="177" width="7" height="16" rx="2" fill="#241a30"/><circle cx="183.5" cy="195" r="3" fill="#f2c14e"/></g>`,
+  armR:'down', fx:`<g class="orb"><circle cx="70" cy="200" r="13" fill="url(#og-ID)"/><circle cx="70" cy="200" r="5" fill="#0a0612"/></g><g class="coinflip"><ellipse cx="74" cy="168" rx="7" ry="7" fill="#f2c14e" stroke="#9a7020" stroke-width="1.5"/><path d="M72,164 v8 M76,164 v8" stroke="#9a7020" stroke-width="1"/></g>`+[0,1,2,3,4,5].map(i=>`<path class="tend" style="animation-delay:${-i*.55}s" d="M${58+i*25},384 C${46+i*25},348 ${76+i*25},330 ${60+i*25},${290-i%3*14}" fill="none" stroke="#2a1a3a" stroke-width="${7-i%2*2}" stroke-linecap="round" opacity=".9"/>`).join('')+[0,1,2,3].map(i=>`<g class="gorb" style="animation-delay:${-i*1.5}s"><g class="gspin" style="animation-delay:${-i*.3}s"><circle cx="0" cy="0" r="5" fill="#f2c14e" stroke="#9a7020" stroke-width="1.2"/><path d="M-1.5,-2.5 v5 M1.5,-2.5 v5" stroke="#9a7020" stroke-width=".8"/></g></g>`).join(''),
   armL:'cast'},
  maxi:{c:'#4fb3ff',skin:'#c3cad6',skinD:'#939bab',headScale:.88,eyeStyle:'normal',robe:'#4a4f5a',robeL:'#666b76',robeD:'#33363e',trim:'#4fb3ff',pants:'#2f5fb8',boot:'#5fb8e8',cloak:'none',belt:'#1e1e24',scale:1,head:'h',ears:'tief',eyes:'#f4f8ff',bigEyes:0,jacket:1,
   hairBack:`<path d="M97,56 C92,66 93,76 97,82 C101,79 105,83 109,80 L131,80 C135,83 139,79 143,82 C147,76 148,66 143,56Z" fill="#b9c1cf"/>`,
@@ -1748,7 +1774,7 @@ function FIGURE(id,inst='s'){
   ?`<path d="M110,92 h20 v22 h-20Z" fill="${sk}"/>${d.horns}<path d="M98,62 C98,38 142,38 142,62 L146,86 C146,100 134,108 120,108 C106,108 94,100 94,86Z" fill="${sk}"/><path d="M100,60 C108,54 114,56 116,62 M140,60 C132,54 126,56 124,62" stroke="${d.skinD}" stroke-width="3" fill="none"/><path d="M104,88 C112,96 128,96 136,88" stroke="${d.skinD}" stroke-width="2" fill="none"/><path d="M104,48 l6,4 M118,44 v6 M130,46 l-4,5" stroke="${d.skinD}" stroke-width="2"/><g class="eyes"><ellipse class="eg" cx="109" cy="68" rx="5" ry="3.6" fill="${d.eyes}"/><ellipse class="eg" cx="131" cy="68" rx="5" ry="3.6" fill="${d.eyes}"/></g><path d="M109,65 v6 M131,65 v6" stroke="#1a1a12" stroke-width="1.6"/><circle cx="114" cy="84" r="1.6" fill="#1a1a12"/><circle cx="126" cy="84" r="1.6" fill="#1a1a12"/>${d.mail?'':'<path class="tongue" d="M120,104 L120,114 L116,118 M120,114 L124,118" stroke="#c94f6d" stroke-width="2" fill="none"/>'}`
   :`<path d="M112,90 h16 v24 h-16Z" fill="${sk}"/>${d.horns||''}${d.ears==='elf'?`<path d="M100,70 L74,52 L100,80Z M140,70 L166,52 L140,80Z" fill="${sk}"/>`:d.ears==='tief'?`<path d="M100,70 L90,60 L100,78Z M140,70 L150,60 L140,78Z" fill="${sk}"/>`:`<path d="M100,72 L94,66 L100,78Z M140,72 L146,66 L140,78Z" fill="${sk}"/>`}<ellipse cx="120" cy="70" rx="21" ry="25" fill="${sk}"/>${d.hair}
    ${d.eyeStyle==='normal'?`<g class="eyes">${[111,129].map(x=>`<g class="eg"><ellipse cx="${x}" cy="72" rx="5.4" ry="3.8" fill="#f4f7fb"/><circle cx="${x}" cy="72.4" r="3" fill="#9fb2cf"/><circle cx="${x}" cy="72.4" r="1.4" fill="#22283a"/><circle cx="${x+.9}" cy="71.2" r=".6" fill="#fff"/><path d="M${x-5.8},70.4 Q${x},66.6 ${x+5.8},70.4" stroke="#5a6272" stroke-width="1.2" fill="none"/></g>`).join('')}</g>`:`<g class="eyes"><ellipse class="eg" cx="111" cy="${d.bigEyes?74:72}" rx="${d.bigEyes?5.2:4.2}" ry="${d.bigEyes?4.4:2.6}" fill="${d.eyes}"/><ellipse class="eg" cx="129" cy="${d.bigEyes?74:72}" rx="${d.bigEyes?5.2:4.2}" ry="${d.bigEyes?4.4:2.6}" fill="${d.eyes}"/></g>`}${d.bigEyes?`<circle cx="111" cy="74" r="1.6" fill="${d.pupil||'#33405a'}"/><circle cx="129" cy="74" r="1.6" fill="${d.pupil||'#33405a'}"/><ellipse cx="111" cy="74" rx="5.6" ry="4.8" fill="none" stroke="#4a5262" stroke-width="1"/><ellipse cx="129" cy="74" rx="5.6" ry="4.8" fill="none" stroke="#4a5262" stroke-width="1"/>`:''}
-   <path d="M106,${d.bigEyes?66:66} l9,2 M134,66 l-9,2" stroke="${d.skinD}" stroke-width="2"/><path d="M120,76 l-2,8 h4" stroke="${d.skinD}" stroke-width="1.4" fill="none"/><path d="M113,88 C118,91 124,91 128,87" fill="none" stroke="${d.skinD}" stroke-width="2" stroke-linecap="round"/>`;
+   ${d.brow||`<path d="M106,${d.bigEyes?66:66} l9,2 M134,66 l-9,2" stroke="${d.skinD}" stroke-width="2"/>`}<path d="M120,76 l-2,8 h4" stroke="${d.skinD}" stroke-width="1.4" fill="none"/>${d.mouth||`<path d="M113,88 C118,91 124,91 128,87" fill="none" stroke="${d.skinD}" stroke-width="2" stroke-linecap="round"/>`}`;
  const jacket=d.jacket?`
  <g class="pack"><rect x="78" y="104" width="84" height="92" rx="16" fill="#9a4a26"/><rect x="84" y="98" width="72" height="20" rx="9" fill="#b8552e"/><path d="M90,104 h60" stroke="#6a2e16" stroke-width="2"/><rect x="72" y="140" width="10" height="44" rx="4" fill="#8a3e1e"/><rect x="158" y="140" width="10" height="44" rx="4" fill="#8a3e1e"/></g>
  <path d="M90,200 L86,360 L118,360 L120,214 L122,360 L154,360 L150,200Z" fill="url(#pt-${ID})"/><path d="M120,214 L120,356" stroke="#1c3a7a" stroke-width="2"/><path d="M97,232 l-2,58 M146,236 l2,66 M106,300 v48 M134,290 v56" stroke="#7aa6f0" stroke-opacity=".45" stroke-width="2"/>
@@ -1783,7 +1809,7 @@ ${d.jacket?jacket:` <path class="cloak" d="M88,114 C70,170 60,260 54,376 C90,370
  <path d="M86,114 C80,150 78,200 80,190 M154,114 C160,150 162,200 160,190" stroke="${d.c}" stroke-opacity=".35" stroke-width="1.5" fill="none"/>
  ${armLeft}${armRight}${d.front||''}`}
  <g class="headg"${d.headScale?` transform="translate(120,104) scale(${d.headScale}) translate(-120,-104)"`:''}>${head}</g>
- ${d.item||''}${d.fx||''}
+ ${d.over||''}${d.item||''}${d.fx||''}
  </g></g>`;
  return defs+body.replace(/ID/g,ID);
 }
@@ -2713,7 +2739,7 @@ addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{c
 // ---------- Animationen ab Kampfarchiv ----------
 {
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const SECS=['kaempfe','stats','wuerfel','storystats','drache','neumond','akademie','charaktere','welt'].map(id=>document.getElementById(id)).filter(Boolean);
+ const SECS=['bestenliste','verlauf','momente','kaempfe','stats','wuerfel','storystats','drache','neumond','akademie','charaktere','welt'].map(id=>document.getElementById(id)).filter(Boolean);
  const SEL='.fight,.sess,tbody tr,.award,.statbox,.hbar,.dist>div,#talkList>*,#deedList>*,.netgrid>*,.who-list>*,.dsum>*,.roller,.dr-facts>*,#cList>*,.places>*,.rank,.tw-scene,.towers>*,#neumond .wrap>div>*';
  let batch=[],tm=null;
  const flush=()=>{batch.sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1).forEach((el,i)=>{el.style.setProperty('--k',Math.min(i,14));el.classList.add('in');
@@ -2731,6 +2757,68 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const els=[...document.querySelectorAll('section.band > .wrap > *')].filter(e=>e.offsetHeight>0);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
  els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)return;e.classList.add('reveal');io.observe(e)});
+})();
+</script>
+<style>
+/* ===== Globale Animationen ===== */
+#amb{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{position:relative}
+.band{position:relative}
+.band+.band::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(242,193,78,.9),transparent) no-repeat;background-size:28% 100%;animation:bandGlint 7s linear infinite;opacity:.7}
+@keyframes bandGlint{from{background-position:-30% 0}to{background-position:130% 0}}
+.band h2 .w{display:inline-block;white-space:pre}
+.js-anim .band h2.h2a .w{opacity:0;transform:translateY(22px) rotateX(60deg);filter:blur(6px)}
+.js-anim .band h2.h2a.go .w{animation:h2w .7s cubic-bezier(.2,1.2,.4,1) forwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes h2w{to{opacity:1;transform:none;filter:none}}
+nav.top .scroll{position:relative}
+nav.top a.act{color:var(--ink)}
+nav.top .nind{position:absolute;bottom:4px;height:3px;border-radius:3px;background:#f2c14e;box-shadow:0 0 10px #f2c14e;transition:left .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),opacity .3s;opacity:0;pointer-events:none}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:20;width:52px;height:52px;border-radius:50%;border:1px solid rgba(242,193,78,.6);background:radial-gradient(circle at 35% 30%,#2a2340,#0c111c);color:#f2c14e;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5),0 0 18px rgba(242,193,78,.35);transform:translateY(90px) scale(.6);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+#toTop.on{transform:none;opacity:1}
+#toTop svg{width:30px;height:30px;animation:ttSpin 8s linear infinite}
+#toTop:hover svg{animation-duration:1.2s}
+#toTop.fly{animation:ttFly .9s ease-in}
+@keyframes ttSpin{to{transform:rotate(360deg)}}
+@keyframes ttFly{40%{transform:translateY(10px) scale(.9)}100%{transform:translateY(-110vh) scale(1.3)}}
+.tilt{transition:transform .25s ease-out;transform-style:preserve-3d;will-change:transform}
+.tilt .tglare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.14),transparent 55%);opacity:0;transition:opacity .25s}
+.tilt:hover .tglare{opacity:1}
+@media (prefers-reduced-motion:reduce){.band+.band::before,#toTop svg{animation:none}}
+</style>
+<canvas id="amb" aria-hidden="true"></canvas>
+<button id="toTop" aria-label="Nach oben"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 L29 9.5 V22.5 L16 30 L3 22.5 V9.5Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 2 L10 13 L22 13Z M10 13 L3 22.5 M22 13 L29 22.5 M10 13 L16 30 L22 13 M3 9.5 L10 13 M29 9.5 L22 13" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/><text x="16" y="12" font-size="5.5" text-anchor="middle" fill="currentColor" font-family="Cinzel,serif" font-weight="700">20</text></svg></button>
+<script>
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Überschriften Wort für Wort
+document.querySelectorAll('.band h2').forEach(h=>{if(h.querySelector('*'))return;const ws=h.textContent.split(/(\s+)/);h.innerHTML=ws.map((w,i)=>/^\s+$/.test(w)?w:`<span class="w" style="--i:${i/2|0}">${w.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</span>`).join('');h.classList.add('h2a')});
+if(!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.3});document.querySelectorAll('h2.h2a').forEach(h=>{const r=h.getBoundingClientRect();if(r.top<innerHeight*.9){h.classList.add('go')}else io.observe(h)})}
+else document.querySelectorAll('h2.h2a').forEach(h=>h.classList.add('go'));
+// Navigation: aktiver Abschnitt mit gleitender Linie
+const nav=document.querySelector('nav.top .scroll'),ind=document.createElement('i');ind.className='nind';nav.appendChild(ind);
+const links=[...nav.querySelectorAll('a[href^="#"]:not(.brand)')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const setAct=id=>{const a=map.get(id);links.forEach(l=>l.classList.toggle('act',l===a));if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.left=(a.offsetLeft+8)+'px';ind.style.width=(a.offsetWidth-16)+'px';const sc=nav.parentElement.scrollWidth>nav.parentElement.clientWidth?nav.parentElement:nav;const tx=a.offsetLeft-sc.clientWidth/2+a.offsetWidth/2;if(Math.abs(sc.scrollLeft-tx)>40)sc.scrollTo({left:tx,behavior:RM?'auto':'smooth'})};
+const SECT=[...document.querySelectorAll('section.band[id]')];let cur=null,tk=false;
+const pick=()=>{tk=false;let id=null;for(const s of SECT){if(s.getBoundingClientRect().top<=150)id=s.id;else break}if(id!==cur){cur=id;setAct(id)}};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(pick)}},{passive:true});addEventListener('resize',()=>{cur=null;pick()});pick();
+// Nach oben
+const tt=document.getElementById('toTop');addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>900),{passive:true});
+tt.onclick=()=>{if(!RM){tt.classList.remove('fly');void tt.offsetWidth;tt.classList.add('fly');setTimeout(()=>tt.classList.remove('fly'),950)}scrollTo({top:0,behavior:RM?'auto':'smooth'})};
+if(RM)return;
+// 3D-Kippen für Karten
+const TSEL='.statbox,.fight,.award,.dr-facts>div,.mo,.ch,.tower,.rank,.sess,.lx-a';
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest(TSEL);if(!c)return;if(!c.classList.contains('tilt')){c.classList.add('tilt');if(getComputedStyle(c).position==='static')c.style.position='relative';const g=document.createElement('span');g.className='tglare';c.appendChild(g);c.addEventListener('pointerleave',()=>{c.style.transform=''},{passive:true})}const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(900px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*6}deg) translateY(-2px)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')},{passive:true});
+// Hintergrund: schwebende Lichter
+const cv=document.getElementById('amb'),cx=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1);
+const fit=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit);
+const COL=['242,193,78','180,140,255','160,210,255'];
+const P=Array.from({length:Math.round(Math.min(60,innerWidth/22))},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,s:.00004+Math.random()*.00012,ph:Math.random()*6.28,c:COL[Math.random()*3|0],z:.3+Math.random()*.9}));
+let last=0,run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(loop)});
+function loop(t){if(!run)return;const dt=Math.min(50,t-last);last=t;cx.clearRect(0,0,W,H);const sy=scrollY;
+ for(const p of P){p.y-=p.s*dt;p.x+=Math.sin(t/3000+p.ph)*.00008*dt;if(p.y<-.05){p.y=1.05;p.x=Math.random()}
+  const yy=((p.y*H-sy*p.z*.15)%H+H)%H,a=.25+.35*Math.sin(t/900+p.ph);
+  const g=cx.createRadialGradient(p.x*W,yy,0,p.x*W,yy,p.r*5);g.addColorStop(0,`rgba(${p.c},${a})`);g.addColorStop(1,`rgba(${p.c},0)`);cx.fillStyle=g;cx.beginPath();cx.arc(p.x*W,yy,p.r*5,0,6.283);cx.fill()}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
 })();
 </script>
 </body>
