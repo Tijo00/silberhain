@@ -279,11 +279,26 @@ td.first{font-weight:700}
 .dist div.hi{background:var(--gold)}.dist div.lo{background:#ff7a7a}
 .distx{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;font-size:12px;color:var(--mute);text-align:center}
 </style>
+<style>
+.dmglist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:12px}
+.dmg{background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:10px 12px;animation:sc-pop .4s both;animation-delay:var(--k)}
+.dmg-h{font-size:14px;margin-bottom:8px}.dmg-h .tag{margin-right:6px}.dmg-z{color:var(--mute)}
+.dmg-d{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dd{position:relative;min-width:34px;height:34px;padding:0 6px;display:grid;place-items:center;border-radius:8px;background:var(--bg2);border:1px solid color-mix(in srgb,var(--c) 50%,var(--line));font-weight:700;font-size:15px;line-height:1}
+.dd small{position:absolute;bottom:-7px;right:-5px;font-size:9px;font-weight:600;color:var(--mute);background:var(--bg3);border-radius:4px;padding:0 2px}
+.dd.mx{border-color:#f2c14e;color:#f2c14e;box-shadow:0 0 10px rgba(242,193,78,.5)}
+.dd.mn{border-color:#ff5a5a;color:#ff8a8a}
+.dd.plus{background:none;border:1px dashed var(--line);color:var(--mute)}
+.dmg-t{margin-left:auto;font-family:Cinzel,serif;font-size:22px;font-weight:700;color:var(--c);display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.dmg-t small{font-family:inherit;font-size:10px;color:var(--mute);font-weight:400}
+.dmg-n{margin-top:7px;font-size:12.5px;color:var(--mute)}
+.lk{display:inline-block;width:60px;height:6px;border-radius:3px;background:var(--bg3);vertical-align:middle;overflow:hidden}.lk i{display:block;height:100%}
+</style>
 <section class="band" id="wuerfel" style="background:var(--bg2)"><div class="wrap">
 <h2>Würfelprotokoll</h2>
 <div class="roller" id="roller"><button class="rl-die" id="rlBtn" aria-label="W20 würfeln"><span class="d3" aria-hidden="true"></span><span class="rl-num" id="rlNum">20</span></button>
 <div class="rl-txt"><b>Selbst würfeln</b><span id="rlMsg">Tipp auf den W20. Wer schafft eine natürliche 20?</span><span class="rl-hist" id="rlHist"></span></div></div>
-<p class="lede">Alle W20-Würfe, die ich in den Sessions gefunden habe. Gezählt wird die Zahl auf dem Würfel; daneben steht das Ergebnis mit Bonus. Würfe des Spielleiters und Schadenswürfel sind nicht dabei.</p>
+<p class="lede">Alle W20-Würfe, die ich in den Sessions gefunden habe. Gezählt wird die Zahl auf dem Würfel; daneben steht das Ergebnis mit Bonus. Würfe des Spielleiters sind nicht dabei. Die Schadenswürfel der Gang stehen weiter unten.</p>
 <div class="scroll"><table class="dsum stack" id="tDiceSum"><thead><tr><th>Spieler</th><th class="n">Würfe</th><th class="n">Ø Wurf</th><th class="n">Nat-20</th><th class="n">Nat-1</th><th class="n">Geschafft</th><th>Bester Wurf</th></tr></thead><tbody></tbody></table></div>
 <h3 style="margin-top:26px">Welche Zahlen wie oft fielen</h3>
 <div class="dist" id="dist"></div><div class="distx"></div>
@@ -292,6 +307,11 @@ td.first{font-weight:700}
 <div class="filters" id="dKind"></div>
 <div class="fcount" id="dCount"></div>
 <div class="scroll"><table class="stack" id="tDice"><thead><tr><th>Session</th><th>Spieler</th><th class="n">Würfel</th><th class="n">Mit Bonus</th><th>Wofür</th><th>Ergebnis</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:34px">Schadenswürfel</h3>
+<p class="lede">Alle Schadenswürfe der Gang, die ich gefunden habe: W4, W6, W8, W10 und W12. „Würfelglück“ heißt, wie viel vom höchstmöglichen Wurf im Schnitt kam. 100 % wäre jedes Mal die Höchstzahl.</p>
+<div class="scroll"><table class="dsum stack" id="tDmgSum"><thead><tr><th>Spieler</th><th class="n">Schadenswürfe</th><th class="n">Würfel</th><th class="n">Schaden gesamt</th><th class="n">Würfelglück</th><th>Höchster Schaden</th></tr></thead><tbody></tbody></table></div>
+<div class="filters" id="dmgP" style="margin-top:14px"></div>
+<div class="dmglist" id="dmgList"></div>
 </div></section>
 
 <style>
@@ -1285,6 +1305,9 @@ const dice=[
  [5,'maxi',2,4,null,'Initiative gegen Brisa & Jaro',0],
  [5,'timo',2,4,null,'Initiative gegen Brisa & Jaro',0],
  [5,'maxi',1,1,null,'Raumriss-Übung: der Raum reißt an der eigenen Hand',0],
+ [5,'marc',19,21,null,'Initiative gegen Kestra',0],
+ [5,'marc',6,11,15,'Schauriger Strahl auf Kestra',0],
+ [5,'maxi',6,9,null,'Analyse vor dem Duo gegen Brisa & Jaro',0],
  [6,'maxi',16,19,13,'Giftprüfung bei Orvin: Gift abgewehrt (Vorteil, 16 und 9, +2 Amulett)',1],
  [6,'marc',8,8,14,'Weisheitsrettung gegen Aldric bei Neumond: die Tür im Kopf fliegt auf',0],
  [6,'maxi',8,11,15,'Raumriss an der Flasche: 7 Schaden, Silberstaub verloren',0],
@@ -1356,6 +1379,22 @@ const dice=[
  [7,'maxi',13,16,15,'Raumriss geübt: Flasche und rundes Loch im Brett',1],
  [7,'timo',1,3,null,'Initiative gegen Brann',0]
 ].map(([s,p,n,t,sg,w,ok,shown])=>({s,p,n:shown||n,t,sg,w,ok:w.startsWith('Initiative')?null:!!ok}));
+const dmgRolls=[
+ [5,'louis','Panther-Biss','Dorn','1W6+2',[4],2,6,'K.O.'],
+ [5,'marc','Höllische Rüge','Kestra','2W10',[7,10],0,8,'Kestra weicht aus: halber Schaden (17)'],
+ [5,'timo','Magisches Geschoss','Brisa','3× 1W4+1',[3,4,2],3,12,''],
+ [5,'maxi','Magisches Geschoss','Brisa','3× 1W4+1',[4,3,2],3,12,''],
+ [7,'marc','Schauriger Strahl','Brann','1W10+3',[2],3,5,''],
+ [7,'marc','Schauriger Strahl','Brann','1W10+3',[5],3,8,''],
+ [7,'marc','Höllische Rüge (Grad 2)','Brann','3W10',[4,4,9],0,8,'Feuerschutz-Armband: halber Schaden (17)'],
+ [7,'maxi','Chromatische Kugel (Gift)','Ysolde','3W8',[8,4,7],0,0,'Trifft nur ein Trugbild (19)'],
+ [7,'louis','Panther-Biss','Ysolde','1W6',[3],0,0,'Trifft nur ein Trugbild'],
+ [7,'maxi','Chromatische Kugel (Gift)','Ysolde','3W8',[6,4,3],0,0,'Trifft das letzte Trugbild (13)'],
+ [7,'maxi','Chromatische Kugel (Grad 2, Gift)','Dorn','4W8',[5,4,5,6],0,20,''],
+ [7,'maxi','Magisches Geschoss (gefaltet, Grad 2)','Dorn & Ysolde','4× 1W4+1',[2,3,4,1],4,14,'Beide K.O.'],
+ [7,'timo','Magisches Geschoss (Grad 2)','Brann','4× 1W4+1',[3,1,2,3],4,13,''],
+ [7,'timo','Hexenfeuer (Grad 2)','Brann','3W10',[8,5,10],0,23,'Brann K.O.']
+].map(([s,p,w,z,f,r,b,t,n])=>({s,p,w,z,f,r,b,t,n,sides:+(f.match(/W(\d+)/)||[0,6])[1]}));
 const crits=dice.filter(d=>d.n===20||d.n===1).map(d=>({s:d.s,p:d.p,v:d.n,w:d.w}));
 const hits=[
  ['timo','Schattengriff + Hexenfeuer (Grad 2)','Brann',23,7],['marc','Hexenpfeil (Grad 2)','Kestra',23,6],['timo','Magisches Geschoss (Grad 2)','Brann',13,7],['maxi','Chromatische Kugel (Grad 2, Gift)','Dorn',20,7],['maxi','Magisches Geschoss (gefaltet, Grad 2)','Dorn & Ysolde',14,7],['marc','Schauriger Strahl','Brann',8,7],['marc','Höllische Rüge (vom Armband halbiert)','Brann',8,7],['louis','Panther: Anspringen','Ysolde',5,7],['maxi','Magisches Geschoss (gefaltet)','Thorne',14,6],['timo','Kalte Hand, kritisch','Thorne',11,6],['marc','Höllische Rüge (Grad 2, halbiert)','Kestra',10,6],['timo','Kalte Hand','Thorne',6,6],['marc','Schauriger Strahl','Dario',6,6],['marc','Höllische Rüge','Brann',15,2],['marc','Hexenfluch + Schauriger Strahl','Brann',12,2],['maxi','Magisches Geschoss','Fenrel',12,3],['timo','Magisches Geschoss','Brisa',12,5],['timo','Magisches Geschoss','Fenrel',12,5],['marc','Schauriger Strahl','Brisa',11,2],['oliwier','Flammenklinge','Brisa',9,2],['marc','Höllische Rüge (halbiert)','Kestra',8,5],['maxi','Donnerwelle','Fenrel',7,2]
@@ -1642,6 +1681,15 @@ renderFights();
 document.querySelector('#tRecord tbody').innerHTML=[...PIDS].sort((a,b)=>{const x=stat(a),y=stat(b);return (y.w/(y.w+y.l+y.u||1))-(x.w/(x.w+x.l+x.u||1))||y.w-x.w}).map(p=>{const x=stat(p),n=x.w+x.l+x.u;return `<tr><td><span class="dot" style="background:${P[p].c}"></span><b>${P[p].name}</b></td><td class="n">${n}</td><td class="n">${x.w}</td><td class="n">${x.l}</td><td class="n">${x.u}</td><td class="n">${n?Math.round(x.w/n*100):0} %</td></tr>`}).join('');
 document.querySelector('#tHits tbody').innerHTML=[...hits].sort((a,b)=>b[3]-a[3]).slice(0,12).map(([p,a,o,d,s],i)=>`<tr><td>${i+1}</td><td><span class="dot" style="background:${P[p].c}"></span>${P[p].name}</td><td>${esc(a)} <span class="tag">S${s}</span></td><td>${esc(o)}</td><td class="n"><b>${d}</b></td></tr>`).join('')+`<tr><td>★</td><td><span class="dot" style="background:${P.timo.c}"></span>Timo</td><td>Kalte Hand, der berühmteste Treffer <span class="tag">S2</span></td><td>Brann</td><td class="n"><b>1</b></td></tr>`;
 {
+
+{
+ const D=dmgRolls,body=document.querySelector('#tDmgSum tbody');
+ body.innerHTML=[...PIDS].map(p=>{const r=D.filter(d=>d.p===p);if(!r.length)return'';const dice=r.reduce((a,d)=>a+d.r.length,0),luck=r.reduce((a,d)=>a+d.r.reduce((x,v)=>x+v/d.sides,0),0)/dice,tot=r.reduce((a,d)=>a+d.t,0),best=r.reduce((x,d)=>d.t>x.t?d:x);return{p,html:`<tr><td><span class="dot" style="background:${P[p].c}"></span><b>${P[p].name}</b></td><td class="n">${r.length}</td><td class="n">${dice}</td><td class="n"><b>${tot}</b></td><td class="n"><span class="lk"><i style="width:${Math.round(luck*100)}%;background:${P[p].c}"></i></span> ${Math.round(luck*100)} %</td><td>${best.t}: ${esc(best.w)} auf ${esc(best.z)}</td></tr>`,tot}}).filter(Boolean).sort((a,b)=>b.tot-a.tot).map(x=>x.html).join('');
+ let fp='alle';const F=document.getElementById('dmgP'),L=document.getElementById('dmgList');
+ const draw=()=>{F.innerHTML=['alle',...PIDS.filter(p=>D.some(d=>d.p===p))].map(p=>`<button data-v="${p}" aria-pressed="${p===fp}">${p==='alle'?'Alle Spieler':P[p].name}</button>`).join('');
+  L.innerHTML=D.filter(d=>fp==='alle'||d.p===fp).slice().reverse().map((d,i)=>`<div class="dmg" style="--c:${P[d.p].c};--k:${i*.04}s"><div class="dmg-h"><span class="tag">S${d.s}</span><b>${esc(P[d.p].name)}</b> · ${esc(d.w)} <span class="dmg-z">→ ${esc(d.z)}</span></div><div class="dmg-d">${d.r.map(v=>`<span class="dd${v===d.sides?' mx':v===1?' mn':''}" title="W${d.sides}">${v}<small>W${d.sides}</small></span>`).join('')}${d.b?`<span class="dd plus">+${d.b}</span>`:''}<span class="dmg-t">${d.t}<small>Schaden</small></span></div>${d.n?`<div class="dmg-n">${esc(d.n)}</div>`:''}</div>`).join('')};
+ F.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fp=b.dataset.v;draw()});draw();
+}
  const n20=p=>dice.filter(d=>d.p===p&&d.n===20).length;
  document.querySelector('#tDiceSum tbody').innerHTML=[...PIDS].sort((a,b)=>{const av=p=>{const r=dice.filter(d=>d.p===p);return r.reduce((x,d)=>x+d.n,0)/r.length};return av(b)-av(a)}).map(p=>{const r=dice.filter(d=>d.p===p);if(!r.length)return'';const avg=r.reduce((x,d)=>x+d.n,0)/r.length,ok=r.filter(d=>d.ok).length,rc=r.filter(d=>d.ok!==null).length,best=r.reduce((x,d)=>d.n>x.n?d:x);return `<tr><td><span class="dot" style="background:${P[p].c}"></span><b>${P[p].name}</b></td><td class="n">${r.length}</td><td class="n"><b>${avg.toFixed(1).replace('.',',')}</b></td><td class="n n20">${n20(p)}</td><td class="n n1">${r.filter(d=>d.n===1).length}</td><td class="n">${Math.round(ok/rc*100)} %</td><td>${best.n}: ${esc(best.w)}</td></tr>`}).join('');
  const cnt=Array.from({length:20},(_,i)=>dice.filter(d=>d.n===i+1).length),cm=Math.max(...cnt);
