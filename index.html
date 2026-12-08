@@ -133,7 +133,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .formula{font-size:14px;color:var(--mute);margin-top:14px}
 </style>
 <section class="band" id="bestenliste" style="background:var(--bg2)"><div class="wrap">
-<h2>Bestenliste: Timo führt die Gang an</h2>
+<h2>Bestenliste: Maxi überholt Timo</h2>
 <p class="lede">Ausgewertet aus allen 7 Sessions: Kämpfe, Rangpunkte, kritische Würfe und Gold. Wähle eine Kategorie.</p>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="filters" id="bArena" style="margin-bottom:18px"><button data-v="0" aria-pressed="true">Kämpfe: alle</button><button data-v="1" aria-pressed="false">Kämpfe: nur Arena</button></div>
@@ -206,7 +206,7 @@ td.first{font-weight:700}
 </style>
 <section class="band" id="verlauf"><div class="wrap">
 <h2>So hat sich die Bestenliste verändert</h2>
-<p class="lede">Marc führte von Session 2 bis 4. In Session 5 haben Timo und Maxi überholt, nach Session 7 liegt Timo 4 Punkte vor Maxi, nach dem Sieg gegen Brann. Marcs Linie geht in Session 5 sogar kurz nach unten, wegen zwei Niederlagen. Die Punkte zählen jeweils alles bis zum Ende der Session.</p>
+<p class="lede">Marc führte von Session 2 bis 4. In Session 5 haben Timo und Maxi überholt, nach Session 6 lag Timo noch 3 Punkte vor Maxi. In Session 7 zieht Maxi vorbei: Rangpunkt im Duo, Natürliche 20 beim Sternentau und viele geschaffte Würfe. Marcs Linie geht in Session 5 sogar kurz nach unten, wegen zwei Niederlagen. Die Punkte zählen jeweils alles bis zum Ende der Session.</p>
 <div class="howto">
  <div class="howhead"><h3>So liest du den Graphen</h3><button class="pill" id="tourBtn">▶ Erklärung abspielen</button></div>
  <div class="steps" role="tablist" aria-label="Erklärung in vier Schritten">
@@ -1207,7 +1207,7 @@ const PIDS=['timo','maxi','marc','louis','oliwier'];
 const ACTIVE=['timo','maxi','marc','louis'];
 const SES=[1,2,3,4,5,6,7];const LAST=SES.length;
 // Rangfortschritt am Ende jeder Session: (Stern-1)*5 + Rangpunkte
-const RF={marc:[0,4,4,5,5,6,7],maxi:[0,1,2,3,5,5,5],timo:[0,2,2,3,5,5,6],louis:[null,null,null,null,6,6,6],oliwier:[null,2,2,3,null,null,null]};
+const RF={marc:[0,4,4,5,5,6,7],maxi:[0,1,2,3,5,5,6],timo:[0,2,2,3,5,5,6],louis:[null,null,null,null,6,6,7],oliwier:[null,2,2,3,null,null,null]};
 const fights=[
  {s:1,t:'Timo gegen den Schlinger',side:['timo'],opp:['Schlinger'],r:'S',d:'Tief im Labyrinth, nachdem Timo Elin erlöst hat, bringt er auch den Schlinger zu Fall.'},
  {s:1,t:'Hinterhalt am Ausgang',side:['marc','maxi','timo'],opp:['Kael','Dorn','Ysolde'],r:'S',d:'Kaels Clique lauert am Ausgang. Die Gang greift zusammen mit Hrodnas Team in zwei Gruppen an: Kael wird besiegt, Dorn gestoppt, drei Flaggen erbeutet.',k:'Grün für die Gang, Gelb für Hrodna, Blau zurück an die Zwerge'},
@@ -1231,8 +1231,8 @@ const fights=[
  {s:6,t:'Timo & Maxi gegen Thorne und die Glut-Schüler',side:['timo','maxi'],opp:['Thorne','Glut-Schüler'],r:'S',a:0,o:'Auf dem See',d:'Timo unter einer Illusion, Überraschungsangriff: Magisches Geschoss in beide Boote und Thorne. Kalte Hand für 6, Schattengriff kentert Thornes Boot, Eidbrecher sinkt. Maxi faltet sich übers Wasser: Magisches Geschoss für 14. Ein falsches Feuer lockt die Schüler weg.',k:'Kritische Kalte Hand über 30 m für 11: Thornes Auge erlischt. Später trinkt Corvin ihn aus'},
  {s:6,t:'Marc gegen Kestra (★3)',side:['marc'],opp:['Kestra'],r:'S',a:1,d:'Die Revanche am Tag nach dem Neumond. Kestra trifft zuerst, Marcs Höllische Rüge (Grad 2) würfelt 20, sie weicht zur Hälfte aus.',k:'Hexenpfeil (Grad 2) für 23 Blitzschaden, Kestra K.O. Kael klatscht'},
  {s:5,t:'Big Baba Bubu Fight: Aurelian gegen Varrok',side:[],opp:['Varrok'],r:'NSC',d:'Der Hauptkampf des Abends in der Grube. Aurelian (★7) besiegt Varrok (★5).'},
- {s:7,t:'Marc gegen Brann (★3)',side:['marc'],opp:['Brann'],r:'S',a:1,d:'Brann trägt in der Grube ein Feuerschutz-Armband, das er nicht angemeldet hat. Gefunden hat es Mortis: Der Rabe hat es ihm geklaut.',k:'Brann wird disqualifiziert, Marc bekommt den Rangpunkt'},
- {s:7,t:'Duo: Maxi & Louiss gegen Dorn & Ysolde',side:['maxi','louis'],opp:['Dorn','Ysolde'],r:'S',a:1,d:'Lunari und Drachenblütiger zum ersten Mal zusammen im Duo. Dorn und Ysolde verlieren.'},
+ {s:7,t:'Marc gegen Brann (★3)',side:['marc'],opp:['Brann'],r:'S',a:1,d:'Drei Runden in der Grube. Branns glühende Fäuste bringen Marc auf 5 TP, die Höllische Rüge prallt an einem versteckten Armband ab. Zwei Schaurige Strahlen treffen, der Hexenpfeil geht daneben.',k:'Mortis reißt Brann das nicht angemeldete Feuerschutz-Armband vom Arm: Brann ist disqualifiziert'},
+ {s:7,t:'Duo: Maxi & Louiss gegen Dorn & Ysolde',side:['maxi','louis'],opp:['Dorn','Ysolde'],r:'S',a:1,d:'Ysolde versteckt sich hinter Spiegelbildern, Maxi fesselt Dorn mit dem Fessellied. Louiss springt als Panther und reißt Ysolde um, bis Dorn den Panther fällt.',k:'Chromatische Kugel (Grad 2) für 20 auf Dorn, dann gefaltete Magische Geschosse: beide K.O.'},
  {s:7,t:'Maxi gegen Nessa',side:['maxi'],opp:['Nessa'],r:'S',a:0,o:'Im Nebel auf dem See',d:'Nessa, eine Glut-Schülerin mit Brandnarbe aus Thornes Leuten, hat Eidbrecher schon am Seil. Sie erwischt Maxi mit dem Messer.',k:'Das Fessellied stoppt sie. Maxi verspricht ihr Schutz, und Nessa tritt ihr Messer über Bord'},
  {s:7,t:'Timo gegen Brann (★3)',side:['timo'],opp:['Brann'],r:'S',a:1,d:'Branns Fäuste brennen, aber Timos Feuerresistenz halbiert den Schaden. Magisches Geschoss (Grad 2) für 13.',k:'Schattengriff, dann Hexenfeuer (Grad 2) für 23. Die Ränge rufen: „COOLER DÄMON!“'}
 ];
@@ -1325,14 +1325,43 @@ const dice=[
  [6,'maxi',2,5,15,'Raumfalte auf 20 m, 1. Versuch: Absturz nach 8 m',0],
  [6,'maxi',12,15,15,'Raumfalte auf 20 m geschafft',1],
  [6,'maxi',20,20,15,'Raumriss: Flasche und ein rundes Loch in der Mauer',1],
- [6,'maxi',19,22,14,'Halvard-Lektion 1: nur die mittlere Kerze löschen',1]
+ [6,'maxi',19,22,14,'Halvard-Lektion 1: nur die mittlere Kerze löschen',1],
+ [7,'marc',9,12,13,'Ithriel-Stunde 1: Charisma-Rettungswurf gegen Aldrics Stimme',0],
+ [7,'maxi',17,18,13,'Giftprüfung bei Orvin: Konstitutions-Rettungswurf',1],
+ [7,'marc',7,9,null,'Initiative gegen Brann',0],
+ [7,'marc',11,16,15,'Schauriger Strahl auf Brann: 5 Schaden',1],
+ [7,'maxi',20,23,12,'Sternentau brauen, Trank 1 (Vorteil 1/20): Strahlender Sternentau',1],
+ [7,'maxi',8,11,12,'Sternentau brauen, Trank 2 (Vorteil 8/3): nur Trüber Tau',0],
+ [7,'maxi',15,18,12,'Sternentau brauen, Trank 3 (Vorteil 15/10)',1],
+ [7,'louis',5,5,15,'Athletik: Haken aus Solvarys’ Kette reißen, mit angehaltener Luft',0],
+ [7,'marc',17,22,15,'Schauriger Strahl auf Brann: 8 Schaden',1],
+ [7,'marc',8,13,15,'Hexenpfeil (Grad 2) auf Brann',0],
+ [7,'maxi',7,9,null,'Initiative im Duo gegen Dorn & Ysolde',0],
+ [7,'louis',7,8,null,'Initiative im Duo gegen Dorn & Ysolde',0],
+ [7,'maxi',15,20,null,'Chromatische Kugel (Gift) auf Ysolde: trifft nur ein Trugbild',1],
+ [7,'louis',18,22,12,'Panther: Anspringen auf Ysolde, sie liegt am Boden',1],
+ [7,'louis',11,15,null,'Panther: Biss auf Ysolde, trifft nur ein Trugbild',1],
+ [7,'maxi',17,22,null,'Chromatische Kugel auf Ysolde: trifft das letzte Trugbild',1],
+ [7,'louis',1,1,null,'Panther: Biss auf Ysolde',0],
+ [7,'maxi',12,17,null,'Chromatische Kugel (Grad 2, Vorteil 10/12) auf den gefesselten Dorn: 20 Giftschaden',1],
+ [7,'louis',9,13,12,'Panther: Anspringen auf Ysolde, 5 Schaden',1],
+ [7,'maxi',6,7,13,'Wahrnehmung im Nebel: das gekenterte Boot suchen',0],
+ [7,'louis',14,15,12,'Heimlichkeit im Moor: am atmenden Wesen vorbeischwimmen',1],
+ [7,'maxi',5,5,14,'Überzeugen (Vorteil 3/5): Nessa soll das Seil hergeben',0],
+ [7,'louis',4,4,15,'Athletik unter Wasser: zweiten Haken herausreißen, 1. Versuch',0],
+ [7,'louis',11,11,15,'Athletik unter Wasser, 2. Versuch: der Haken lockert sich',0],
+ [7,'louis',10,10,12,'Athletik am gelockerten Haken: hängt nur noch an einem Widerhaken',0],
+ [7,'louis',6,6,10,'Athletik am letzten Widerhaken, Kraft aufgebraucht',0],
+ [7,'louis',18,18,10,'Athletik: der zweite Haken reißt heraus, noch fünf Ketten',1],
+ [7,'maxi',13,16,15,'Raumriss geübt: Flasche und rundes Loch im Brett',1],
+ [7,'timo',1,3,null,'Initiative gegen Brann',0]
 ].map(([s,p,n,t,sg,w,ok,shown])=>({s,p,n:shown||n,t,sg,w,ok:w.startsWith('Initiative')?null:!!ok}));
 const crits=dice.filter(d=>d.n===20||d.n===1).map(d=>({s:d.s,p:d.p,v:d.n,w:d.w}));
 const hits=[
- ['timo','Schattengriff + Hexenfeuer (Grad 2)','Brann',23,7],['marc','Hexenpfeil (Grad 2)','Kestra',23,6],['timo','Magisches Geschoss (Grad 2)','Brann',13,7],['maxi','Magisches Geschoss (gefaltet)','Thorne',14,6],['timo','Kalte Hand, kritisch','Thorne',11,6],['marc','Höllische Rüge (Grad 2, halbiert)','Kestra',10,6],['timo','Kalte Hand','Thorne',6,6],['marc','Schauriger Strahl','Dario',6,6],['marc','Höllische Rüge','Brann',15,2],['marc','Hexenfluch + Schauriger Strahl','Brann',12,2],['maxi','Magisches Geschoss','Fenrel',12,3],['timo','Magisches Geschoss','Brisa',12,5],['timo','Magisches Geschoss','Fenrel',12,5],['marc','Schauriger Strahl','Brisa',11,2],['oliwier','Flammenklinge','Brisa',9,2],['marc','Höllische Rüge (halbiert)','Kestra',8,5],['maxi','Donnerwelle','Fenrel',7,2]
+ ['timo','Schattengriff + Hexenfeuer (Grad 2)','Brann',23,7],['marc','Hexenpfeil (Grad 2)','Kestra',23,6],['timo','Magisches Geschoss (Grad 2)','Brann',13,7],['maxi','Chromatische Kugel (Grad 2, Gift)','Dorn',20,7],['maxi','Magisches Geschoss (gefaltet, Grad 2)','Dorn & Ysolde',14,7],['marc','Schauriger Strahl','Brann',8,7],['marc','Höllische Rüge (vom Armband halbiert)','Brann',8,7],['louis','Panther: Anspringen','Ysolde',5,7],['maxi','Magisches Geschoss (gefaltet)','Thorne',14,6],['timo','Kalte Hand, kritisch','Thorne',11,6],['marc','Höllische Rüge (Grad 2, halbiert)','Kestra',10,6],['timo','Kalte Hand','Thorne',6,6],['marc','Schauriger Strahl','Dario',6,6],['marc','Höllische Rüge','Brann',15,2],['marc','Hexenfluch + Schauriger Strahl','Brann',12,2],['maxi','Magisches Geschoss','Fenrel',12,3],['timo','Magisches Geschoss','Brisa',12,5],['timo','Magisches Geschoss','Fenrel',12,5],['marc','Schauriger Strahl','Brisa',11,2],['oliwier','Flammenklinge','Brisa',9,2],['marc','Höllische Rüge (halbiert)','Kestra',8,5],['maxi','Donnerwelle','Fenrel',7,2]
 ];
 const bets=[
- [2,'timo','13 GM auf Marc gegen Mossa (3:1)',39],[5,'timo','10 GM auf Maxi & Timo gegen Fenrel & Mossa (2:1)',20],[5,'maxi','Wette gegen Fenrel',20],[5,'timo','10 GM auf Louiss gegen Dorn (3:1)',30],[5,'timo','Duo gegen Brisa & Jaro: Anteil + Wette',16],[5,'maxi','Duo gegen Brisa & Jaro: Anteil',10],[7,'timo','40 GM auf sich selbst gegen Brann (2:1)',80],[7,'maxi','20 GM auf Timo gegen Brann (2:1)',40],[7,'marc','5 GM auf Timo gegen Brann (2:1)',10]
+ [2,'timo','13 GM auf Marc gegen Mossa (3:1)',39],[5,'timo','10 GM auf Maxi & Timo gegen Fenrel & Mossa (2:1)',20],[5,'maxi','Wette gegen Fenrel',20],[5,'timo','10 GM auf Louiss gegen Dorn (3:1)',30],[5,'timo','Duo gegen Brisa & Jaro: Anteil + Wette',16],[5,'maxi','Duo gegen Brisa & Jaro: Anteil',10],[7,'timo','20 GM auf Marc gegen Brann (3:1)',60],[7,'timo','40 GM auf Maxi & Louiss gegen Dorn & Ysolde (1:1)',80],[7,'louis','50 GM auf sich selbst im Duo (1:1)',100],[7,'maxi','20 GM mit Ysolde gewettet',20],[7,'timo','40 GM auf sich selbst gegen Brann (2:1)',120],[7,'marc','5 GM auf Timo gegen Brann (2:1)',15],[7,'maxi','20 GM auf Timo gegen Brann (2:1)',60]
 ];
 const arena=f=>f.a!==undefined?!!f.a:f.s>1;
 const upTo=(p,s,f,ar)=>fights.filter(x=>x.s<=s&&x.side.includes(p)&&(!ar||arena(x))&&f(x)).length;
@@ -1366,7 +1395,7 @@ const training=[
  ['louis','Infiniti-Forschung','Orvin','0/7 Tage']
 ];
 const close_=[
- [7,'maxi','Nessa erwischt ihn im Nebel mit dem Messer','–'],[7,'marc','Schlafwandelt nachts bis knietief in den See, Brenna findet ihn','–'],[7,'louis','Schleicht im Moor an etwas Riesigem vorbei, das im Wasser atmet','15/21'],
+ [7,'maxi','Nessa erwischt ihn im Nebel mit dem Messer','–'],[7,'marc','Schlafwandelt nachts bis knietief in den See, Brenna findet ihn','–'],[7,'marc','Branns glühende Fäuste treffen zweimal','5/21'],[7,'louis','Dorn haut den Panther um, Louiss ist zurück in eigener Gestalt','11/21'],[7,'louis','Schleicht im Moor an etwas Riesigem vorbei, das im Wasser atmet','15/21'],
  [1,'maxi','Folgt im Nebel der Stimme seiner Mutter, 4 psychischer Schaden','3/7'],
  [2,'maxi','K.O. gegen Fenrel nach der Dornenpeitsche','0/12'],
  [3,'marc','Unentschieden gegen Dorn, gerade so aus der Schockwelle','4/15'],
@@ -1380,9 +1409,9 @@ const close_=[
  [6,'timo','Thornes Glutstrahl auf dem See, nass und unterkühlt','5/12']
 ];
 const pun=[['marc','1 Monat Feuerschalen putzen','Ärger mit der Akademie'],['louis','3 Tage Küchendienst','Mensa-Prügelei'],['timo','3 Tage Küchendienst','Mensa-Prügelei']];
-const nicks={maxi:['Frosch','Mondjunge','übergroßer Mondzwerg','Lunari','Mondkind'],timo:['Tiefling','Dämonenbalg','Partner','Naturtalent','Grundherr','Cooler Dämon'],marc:['Eggerhard','Verräterkind','Glutjunge'],louis:['Grüner','der Neue aus der Wurzel'],oliwier:['der Drache','Messing']};
+const nicks={maxi:['Frosch','Mondjunge','übergroßer Mondzwerg','Lunari','Mondkind'],timo:['Tiefling','Dämonenbalg','Partner','Naturtalent','Grundherr','Cooler Dämon','Schattenbalg'],marc:['Eggerhard','Verräterkind','Glutjunge'],louis:['Grüner','der Neue aus der Wurzel','Grünschuppe','Echse','Drachenblut'],oliwier:['der Drache','Messing']};
 const threadsN={timo:8,maxi:8,marc:6,louis:4,oliwier:2};
-const quotes=[['maxi','„Ich und meine Gang werden dich beschützen.“','Mirelle'],['timo','„Wenn du verlierst, expose ich dich!“','Marc'],['louis','„Das war’s.“','Dorn'],['marc','„Komm wieder, wenn du ★3 bist.“','Kestra'],['timo','„Lom, ich sehe dich und mich ganz oben.“','Lomm'],['maxi','„Nah Girl, ich will den für einen Tausch.“','Seris'],['timo','„Du willst hinter mir herkommen? Das war eine dumme Entscheidung.“','Varnholds Wache'],['marc','„Kael sagt die Wahrheit! Thorne ist ein Lügner!“','Die Glut-Halle'],['maxi','„Wir sollten uns kurz ausruhen.“','Sylwen, mitten im Labyrinth']];
+const quotes=[['timo','„Ich weiß, ich bin ein Dämon, aber ich bin ein cooler Dämon.“','Brann'],['timo','„Feuer gegen einen Tiefling? Das ist wie Wasser gegen einen Fisch werfen!“','Brann'],['maxi','„Ich pass auf dich auf, Girl. Jederzeit, auch in der Nacht.“','Nessa'],['louis','„Einfach mal machen. Warum nicht?“','Orvin'],['maxi','„Ich und meine Gang werden dich beschützen.“','Mirelle'],['timo','„Wenn du verlierst, expose ich dich!“','Marc'],['louis','„Das war’s.“','Dorn'],['marc','„Komm wieder, wenn du ★3 bist.“','Kestra'],['timo','„Lom, ich sehe dich und mich ganz oben.“','Lomm'],['maxi','„Nah Girl, ich will den für einen Tausch.“','Seris'],['timo','„Du willst hinter mir herkommen? Das war eine dumme Entscheidung.“','Varnholds Wache'],['marc','„Kael sagt die Wahrheit! Thorne ist ein Lügner!“','Die Glut-Halle'],['maxi','„Wir sollten uns kurz ausruhen.“','Sylwen, mitten im Labyrinth']];
 
 
 // Netzwerk: wen gerettet/befreit, von wem Infos geholt, wer Infos wollte
@@ -1471,7 +1500,7 @@ function renderBoard(){
  document.getElementById('podium').innerHTML=order.map((p,i)=>`<div class="pod"><div class="who" style="color:${P[p].c}">${esc(P[p].name)}</div><div class="pts">${esc(val(p))}</div><div class="blk" style="height:${h[i]}px;background:${P[p].c}">${pl[i]}</div></div>`).join('');
  const top=P[rows[0]].name;
  const s0=stat(rows[0],LAST,bAr),gap=c.v(rows[0])-c.v(rows[1]);
- const v={ges:bAr?`<b>${esc(top)}</b> führt, wenn nur Arena-Kämpfe zählen. Ohne Labyrinth, See und Schilf zählen nur noch die Duelle in der Grube.`:`<b>Bester Spieler: ${esc(top)}.</b> ${s0.w} Siege, ${s0.l?s0.l+' Niederlage'+(s0.l>1?'n':''):'keine Niederlage'}, ${s0.n20}× natürliche 20. ${esc(P[rows[1]].name)} ist nur ${gap} Punkt${gap===1?'':'e'} dahinter, ${esc(P[rows[2]].name)} auf Platz 3. In Session 7 hat Timo Brann besiegt, die Ränge riefen „COOLER DÄMON!“`,
+ const v={ges:bAr?`<b>${esc(top)}</b> führt, wenn nur Arena-Kämpfe zählen. Ohne Labyrinth, See und Schilf zählen nur noch die Duelle in der Grube.`:`<b>Bester Spieler: ${esc(top)}.</b> ${s0.w} Siege, ${s0.l?s0.l+' Niederlage'+(s0.l>1?'n':''):'keine Niederlage'}, ${s0.n20}× natürliche 20. ${esc(P[rows[1]].name)} ist nur ${gap} Punkt${gap===1?'':'e'} dahinter, ${esc(P[rows[2]].name)} auf Platz 3. In Session 7 hat Timo Brann besiegt, Maxi und Louiss gewannen das Duo gegen Dorn und Ysolde.`,
   kampf:`<b>${esc(top)}</b> hat die beste Kampfbilanz. Maxi und Timo gewinnen am liebsten zu zweit.`,
   gold:`<b>${esc(top)}</b> ist der Reichste der Gang. Maxi hat sein Geld in Silberspitze und Magierrüstung gesteckt.`,
   talk:`<b>${esc(top)}</b> redet mit fast jedem auf der Insel: Lehrer, Händler, Dämonen und Drachen.`,
@@ -1921,13 +1950,13 @@ const sheets=[
   skills:['Hexenfeuer (neu)','Schattenklinge (neu)','Schattenschritt','Schattengriff 2×','Schattenhunger','Magisches Geschoss','Furcht verursachen','Lautloses Bild','Feuerresistenz','Dunkelsicht 18 m'],
   items:'Urkunde über Bergenlowe, Wächterdolch, Dolch einer Varnhold-Wache, Buch „Über Blutbande und Schattenpakte“ (gehört Aurelian), Armband der Schwester, Elins Abzeichen',
   threads:['Grundherr von Bergenlowe: ~120 Seelen, das Dorf schuldet noch ~80 GM','Hat Kalks Angebot angenommen: Die 7 Reiter arbeiten ab 10.12. für ihn, 2,8 GM pro Tag. Lady Varnhold soll es erst in Kaltenfurt erfahren','11.12. bei Sonnenuntergang: Verhandlung im Fährhaus von Kaltenfurt, je 5 Begleiter. Lady Isolde will ihren Mann, Timo und Kael','Kael: Marc nicht mitnehmen. Lady Varnholds Beraterin im grauen Schleier, jemand muss hinter Schleier sehen','Pim ist sein Sekretär (2 GM pro Woche)','Sigma-Turnier: 38/60 Anmeldungen, Brenna Schiedsrichterin, Hauptpreis eine Woche Verbotene Abteilung','Buch persönlich an Aurelian zurückgeben']},
- {name:'Louiss',sub:'Drachenblütiger (Grün) · Druide (Land: Berg) Stufe 3 · Turm der Wurzel · 18 J. · neu seit Session 5',c:C.wurzel,tp:'15/21',rk:14,rank:'★2 · 1/5',gold:'100 GM',
+ {name:'Louiss',sub:'Drachenblütiger (Grün) · Druide (Land: Berg) Stufe 3 · Turm der Wurzel · 18 J. · neu seit Session 5',c:C.wurzel,tp:'15/21',rk:14,rank:'★2 · 2/5',gold:'100 GM',
   attrs:[['WEI',3],['KON',1],['GES',1],['INT',1],['STR',0],['CHA',0]],
   atk:'Dornenpeitsche 1W6 (zieht 3 m) · Giftspritzer 1W12 · Giftodem 2W6',
   skills:['Tiergestalt (bis Wolf/Panther/Wildschwein)','Spinnenklettern (neu)','Dornenwuchs (neu)','Wunden heilen','Verstricken','Feenfeuer','Gutbeeren','Donnerwelle','Giftresistenz'],
   items:'Eschenstab, Heilerausrüstung, Brief von Tobias, Messingschuppe von Solvarys, Thessis Seekarte, 3× Kiemenkraut',
   threads:['Heilmittel gegen die Infiniti-Krankheit für Bruder Tobias','Das Infiniti-Mal auf der rechten Hand ist gewachsen. Orvin: Grünes Drachenblut tötet Infiniti-Kristall','Orvins Forschung am Kristall 0/7 Tage, morgen früh will er Louiss’ Giftatem in einer Flasche','Zweiter Haken heraus: noch fünf Ketten. Die Messingschuppe soll er Oliwier zeigen','Im Moor hinter dem Wurzel-Turm atmet etwas Riesiges im Wasser']},
- {name:'Maxi Sternweber',sub:'Lunari · Magier (Raum) Stufe 3 · Turm der Strömung · 17 J.',c:C.strom,tp:'17',rk:12,rank:'★2 · 0/5',gold:'61 GM 1 SM',
+ {name:'Maxi Sternweber',sub:'Lunari · Magier (Raum) Stufe 3 · Turm der Strömung · 17 J.',c:C.strom,tp:'17',rk:12,rank:'★2 · 1/5',gold:'61 GM 1 SM',
   attrs:[['INT',3],['GES',2],['WEI',1],['KON',1],['STR',0],['CHA',0]],
   atk:'Magisches Geschoss 3× 1W4+1 · Schockgriff 1W8 · Speer der Rückkehr 1W6+1',
   skills:['Fessellied (neu)','Giftspritzer (neu)','Nebelschritt (neu)','Raumfalte 12 m','Gefaltetes Tuch','Gemeinsame Falte','Gefaltetes Geschoss','Wunden heilen','Schild','Federfall','Donnerwelle','Mondlied der Klarheit'],
@@ -2388,9 +2417,9 @@ const ICN={"hand": ["M17 44V27", "M17 27V11a3 3 0 0 1 6 0v13", "M23 22V7a3 3 0 0
 const icon=(k,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 48 48" aria-hidden="true">${(ICN[k]||[]).map((d,i)=>`<path pathLength="1" style="--i:${i}" d="${d}"/>`).join("")}</svg>`;
 const TIER={L:'Legendär',E:'Episch',S:'Selten'};
 const moments=[
- {r:'L',p:'timo',s:7,b:'23',dmg:'23',ic:'demon',t:'„COOLER DÄMON!“',k:'Timo besiegt Brann (★3) in der Grube: Schattengriff, dann Hexenfeuer für 23.',d:'Branns Fäuste brennen, doch Timos Feuerresistenz schluckt die Hälfte. Erst das Magische Geschoss (Grad 2) für 13, dann hält ein Schatten Brann fest, und das Hexenfeuer (Grad 2) brennt für 23. Timo hatte 40 GM auf sich selbst gesetzt und hat jetzt 186 GM.',q:['„COOLER DÄMON!“','Die Ränge der Grube']},
+ {r:'L',p:'timo',s:7,b:'23',dmg:'23',ic:'demon',t:'„COOLER DÄMON!“',k:'Timo besiegt Brann (★3) in der Grube: Schattengriff, dann Hexenfeuer für 23.',d:'Branns Fäuste brennen, doch Timos Feuerresistenz schluckt die Hälfte. Erst das Magische Geschoss (Grad 2) für 13, dann hält ein Schatten Brann fest, und das Hexenfeuer (Grad 2) brennt für 23. Timo hatte 40 GM auf sich selbst gesetzt und hat jetzt 186 GM.',q:['„Ich weiß, ich bin ein Dämon, aber ich bin ein cooler Dämon.“','Timo zu Brann']},
  {r:'L',p:'louis',s:7,b:'2 von 7',ic:'chain2',t:'Der zweite Haken',k:'Mit Kiemenkraut taucht Louiss zu Solvarys und reißt den zweiten Haken heraus. Noch fünf Ketten.',d:'Thessis Seekarte zeigt den Weg: Solvarys im Nordteil des Sees, ein rotes X. Unter Wasser atmet Louiss durch das Kiemenkraut und reißt den nächsten Haken aus der Kette. Mit nach oben bringt er eine Messingschuppe, die er Oliwier zeigen soll.',q:['„Er wird wissen, was sie bedeutet.“','über Oliwier']},
- {r:'E',p:'marc',s:7,b:'Mortis',ic:'feather',t:'Der Rabe klaut',k:'Mortis entdeckt bei Brann ein nicht angemeldetes Feuerschutz-Armband. Brann wird disqualifiziert.',d:'Brann wollte Marc in der Grube schlagen. Doch der Rabe holt ihm das verbotene Armband vom Handgelenk, und Brenna disqualifiziert ihn. Rangpunkt für Marc, jetzt 2/5.'},
+ {r:'E',p:'marc',s:7,b:'Mortis',ic:'feather',t:'Der Rabe klaut',k:'Mortis entdeckt bei Brann ein nicht angemeldetes Feuerschutz-Armband. Brann wird disqualifiziert.',d:'Brann prügelt Marc in der Grube bis auf 5 TP, die Höllische Rüge prallt an etwas ab. Dann stürzt der Rabe herunter, hackt Brann ins Ohr und reißt ihm das verbotene Armband vom Handgelenk, und Brenna disqualifiziert ihn. Rangpunkt für Marc, jetzt 2/5. Timo hatte 20 GM auf Marc gesetzt, bei 3:1.'},
  {r:'E',p:'maxi',s:7,b:'Fessellied',ic:'bubble',t:'Nessa im Nebel',k:'Maxi stoppt Nessa mit dem Fessellied, sie hatte Eidbrecher schon am Seil.',d:'Im Nebel auf dem See: Nessa erwischt Maxi mit dem Messer, dann bindet sie das Fessellied. Statt sie auszuliefern, verspricht Maxi ihr Schutz, auch nachts. Nessa tritt ihr Messer über Bord. Eidbrecher liegt jetzt in Ithriels Silberkasten.',q:['„Nicht du, Mondkind.“','Aldric, als Maxi das Schwert berührt']},
  {r:'L',p:'timo',s:6,b:'20',roll:20,dmg:'11',ic:'hand',t:'Die Kalte Hand',k:'Kritische Kalte Hand über 30 Meter. Thornes Auge erlischt, der Verräter geht auf 0 TP.',d:'Erst kentert Timos Schattengriff Thornes Boot, Eidbrecher sinkt in den See. Dann die natürliche 20: 11 nekrotischer Schaden. Später trinkt Corvin den geschlagenen Thorne an der Ruine aus.'},
  {r:'L',p:'maxi',s:6,b:'7 Ketten',roll:17,ic:'door',t:'Das Herz des Labyrinths',k:'Maxi berührt das Herz, die Wände zerquetschen alle Verlorenen. Dann sieht er die Tür.',d:'Mit 3 TP, ohne Zauberplätze. Sieben Ketten, an Kette 1 hängt Liora und atmet. Fünf Schellen sind leer, hinter der Tür drückt etwas dagegen. Maxi lässt los, der Weg nach unten ist einen Mond lang zu.',q:['„Du hast losgelassen. Das war richtig.“','Liora, im Halbschlaf']},
