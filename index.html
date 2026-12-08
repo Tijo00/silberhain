@@ -206,7 +206,7 @@ td.first{font-weight:700}
 </style>
 <section class="band" id="verlauf"><div class="wrap">
 <h2>So hat sich die Bestenliste verändert</h2>
-<p class="lede">Marc führte von Session 2 bis 4. In Session 5 haben Timo und Maxi überholt, nach Session 6 liegt Timo 3 Punkte vor Maxi. Marcs Linie geht in Session 5 sogar kurz nach unten, wegen zwei Niederlagen. Die Punkte zählen jeweils alles bis zum Ende der Session.</p>
+<p class="lede">Marc führte von Session 2 bis 4. In Session 5 haben Timo und Maxi überholt, nach Session 7 liegt Timo 4 Punkte vor Maxi, nach dem Sieg gegen Brann. Marcs Linie geht in Session 5 sogar kurz nach unten, wegen zwei Niederlagen. Die Punkte zählen jeweils alles bis zum Ende der Session.</p>
 <div class="howto">
  <div class="howhead"><h3>So liest du den Graphen</h3><button class="pill" id="tourBtn">▶ Erklärung abspielen</button></div>
  <div class="steps" role="tablist" aria-label="Erklärung in vier Schritten">
@@ -1038,7 +1038,7 @@ section.band h2.lit{animation:h2glow 1.4s ease .1s}
 <div class="csearch"><input id="cSearch" type="search" placeholder="Name, Volk oder Turm suchen …" aria-label="Charakter suchen"></div>
 <div class="fcount" id="cCount"></div>
 <div class="cgrid" id="cList"></div>
-<p class="formula">Nur was eure Charaktere selbst erlebt oder erfahren haben. Stand: nach Session 6.</p>
+<p class="formula">Nur was eure Charaktere selbst erlebt oder erfahren haben. Stand: nach Session 7.</p>
 </div></section>
 
 <style>
@@ -1221,7 +1221,7 @@ const fights=[
  {s:5,t:'Louiss gegen Dorn',side:['louis'],opp:['Dorn'],r:'S',d:'Louiss kämpft als Panther. Der Biss trifft mit 21, Dorns Steinhaut bröckelt.',k:'Siegestanz: „Das war’s.“ Timo gewinnt 30 Gold mit seiner Wette'},
  {s:5,t:'Marc gegen Kestra (★3)',side:['marc'],opp:['Kestra'],r:'N',d:'Höllische Rüge für 17, doch Kestra weicht zur Hälfte aus. Marc weicht zurück und kassiert einen Gelegenheitsangriff.',k:'Kestra: „Renn nie vor jemandem weg, der schneller ist als du.“'},
  {s:5,t:'Duo: Maxi & Timo gegen Brisa & Jaro',side:['maxi','timo'],opp:['Brisa','Jaro'],r:'S',d:'Timo brüllt Brisa an, damit sie auf ihn zielt. Zwölf silberne Pfeile werfen sie um, danach fällt auch Jaro.',k:'Fünf Rangpunkte: Maxi und Timo steigen auf ★2'},
- {s:6,t:'Marc gegen Dario & die Schülerin mit der Brandnarbe',side:['marc'],opp:['Dario','Brandnarben-Schülerin'],r:'S',a:0,o:'Arbeitszimmer der Rektorin',d:'Thornes Glut-Schüler brennen Ithriels Siegel auf. Marc steckt erschöpft im brennenden Kamin fest, einer packt ihn am Stiefel. Schauriger Strahl für 6, Höllische Rüge für 5.',k:'Zweiter Strahl für 4, Dario geht K.O. Die Schülerin zerrt ihn raus und flieht'},
+ {s:6,t:'Marc gegen Dario & Nessa',side:['marc'],opp:['Dario','Nessa'],r:'S',a:0,o:'Arbeitszimmer der Rektorin',d:'Thornes Glut-Schüler brennen Ithriels Siegel auf. Marc steckt erschöpft im brennenden Kamin fest, einer packt ihn am Stiefel. Schauriger Strahl für 6, Höllische Rüge für 5.',k:'Zweiter Strahl für 4, Dario geht K.O. Die Schülerin zerrt ihn raus und flieht'},
  {s:6,t:'Marc gegen Thorne',side:['marc'],opp:['Thorne'],r:'N',a:0,o:'Treppe zum Bootshaus',d:'Thorne will Marc zum Bootshaus locken. Marc schlägt mit Eidbrecher zu, aber das Schwert ist zu schwer: 6, daneben.',k:'Thornes Glutfaust im Rücken, Marc flieht mit 1 TP, Thorne behält das Schwert. Kael fängt Marc oben ab'},
  {s:6,t:'Timo gegen Varnholds Wache',side:['timo'],opp:['Varnhold-Wache'],r:'S',a:0,o:'Schilf am Nordufer',d:'Eine Wache schleicht Timo mit gezogenem Dolch nach. Timo spürt sie mit seinen Schatten.',k:'Schattenschritt hinter sie, Kalte Hand für 5: „Das war eine dumme Entscheidung.“ Die Wache rennt schreiend weg'},
  {s:6,t:'Maxi, Sylwen & Aurelian gegen die Verlorenen',side:['maxi'],opp:['Die Verlorenen'],r:'S',a:0,o:'Labyrinth',d:'Natürliche 1 beim ersten Speerstoß, Maxi liegt am Boden, der Speer klemmt in der Wand. Schild hält einen Treffer ab, Sylwen verbrennt die Verlorenen. Danach Nadelfalle, Sylwens Bein gebrochen.',k:'Am Herz des Labyrinths zerquetscht Maxi alle Verlorenen mit den Wänden, auch das riesige Ding aus Dutzenden'},
@@ -1954,7 +1954,7 @@ document.getElementById('cards').innerHTML=sheets.map(s=>{const id=PID_OF[s.name
 
 // ---------- Louiss: Tiergestalt & Angriffe ----------
 const LX={
- louis:{n:'Louiss',k:'Drachenblütiger',st:[['TP','13/15'],['RK','14'],['Tempo','9 m']],note:'Grüner Drachenblütiger, Druide. Zauberangriff W20+5, Rettungswurf-SG 13. Giftresistenz.',
+ louis:{n:'Louiss',k:'Drachenblütiger',st:[['TP','15/21'],['RK','14'],['Tempo','9 m']],note:'Grüner Drachenblütiger, Druide. Zauberangriff W20+5, Rettungswurf-SG 13. Giftresistenz.',
   atk:[
    {id:'whip',n:'Dornenpeitsche',tag:'Zaubertrick',r:'9 m',hit:5,dmg:[1,6,0],ty:'Stich',x:'Das Ziel wird 3 m zu Louiss gezogen.',fx:'whip',from:'hand'},
    {id:'spray',n:'Giftspritzer',tag:'Zaubertrick',r:'3 m',save:'KON',dmg:[1,12,0],ty:'Gift',x:'Bei geschafftem Rettungswurf kein Schaden.',fx:'spray',from:'hand',none:1},
@@ -2159,13 +2159,13 @@ const MK={kampf:['⚔ Kampf','#ff7a7a'],geheim:['🗝 Geheimnis','#b48cff'],allt
 const arenaF=fights.filter(f=>arena(f));
 const MP=[
  {id:'ruine',n:'Ruine am Nordufer',x:610,y:34,k:'geheim',s:'Session 5 & 6',w:['Louiss','Marc','Timo','Ithriel','Corvin','Lord Varnhold'],l:['Session 5: Varnholds Lager mit Zelten und roten Mänteln. Auf einem Floß ziehen Männer an Ketten, unten stöhnt der Messingdrache Solvarys','Louiss reißt mit einer natürlichen 20 einen Haken aus Solvarys’ Kette','Neumond-Nacht: Timo bringt Corvin das schlafende Blut und bekommt die Urkunde über Bergenlowe','Ithriel nimmt Lord Varnhold gefangen, Corvin trinkt Thorne aus und entkommt']},
- {id:'schilf',n:'Schilf am Nordufer',x:470,y:52,k:'kampf',s:'Session 5 & 6',w:['Louiss','Marc','Timo','Maxi'],l:['Session 5: Thessi führt Louiss und Marc zwei Stunden lang durchs Schilf, 200 m vor der Ruine kauern sie sich hin','Neumond-Nacht: Eine Wache schleicht Timo mit Dolch nach. Kalte Hand für 5: „Das war eine dumme Entscheidung.“','Tag danach: Maxi schneidet hier Silberschilf und sieht die Schülerin mit der Brandnarbe nach dem Schwert tauchen']},
+ {id:'schilf',n:'Schilf am Nordufer',x:470,y:52,k:'kampf',s:'Session 5 & 6',w:['Louiss','Marc','Timo','Maxi'],l:['Session 5: Thessi führt Louiss und Marc zwei Stunden lang durchs Schilf, 200 m vor der Ruine kauern sie sich hin','Neumond-Nacht: Eine Wache schleicht Timo mit Dolch nach. Kalte Hand für 5: „Das war eine dumme Entscheidung.“','Tag danach: Maxi schneidet hier Silberschilf und sieht Nessa, die Schülerin mit der Brandnarbe, nach dem Schwert tauchen']},
  {id:'bucht',n:'Nordbucht',x:790,y:78,k:'geheim',s:'Session 6',w:['Timo','Oliwier','Fenrel'],l:['Ithriel schickt Timo und Oliwier in die Nordbucht','Timo findet Fenrel verletzt: Die Glut-Leute haben Fennick']},
  {id:'see',n:'Kenterstelle auf dem See',x:600,y:118,k:'kampf',s:'Session 6',w:['Timo','Maxi','Thorne','Fennick','Pim'],l:['Timo holt die gefesselte Fennick aus dem See','Seeschlacht: Schattengriff kentert Thornes Boot, Maxis gefaltetes Geschoss trifft für 14','Kritische Kalte Hand: Thorne auf 0 TP, Pim gerettet','Eidbrecher liegt hier auf dem Seegrund. Auftrag für Marc und Maxi: hochholen']},
  {id:'boot',n:'Bootshaus & Bootssteg',x:345,y:402,k:'kampf',s:'Session 5 & 6',w:['Marc','Louiss','Thorne','Kael'],l:['Session 5: Treffpunkt bei Sonnenaufgang mit Ssera und Thessi, von hier führt der Uferweg nach Norden','Neumond-Nacht: Thorne lockt Marc zur Treppe, Marcs Hieb mit Eidbrecher geht daneben','Glutfaust im Rücken, Marc flieht mit 1 TP, oben fängt Kael ihn ab','Thornes zwei Boote legen hier ab Richtung Ruine']},
  {id:'ufer',n:'Ufer der Namen',x:455,y:410,k:'kampf',s:'Session 4',w:['Marc','Maxi','Timo','Ithriel','Hrodna','Ulvar'],l:['Namensverlesung: hunderte Kerzen auf dem schwarzen Wasser, Oskar Ruhm kehrt zurück','Rote Ärmel packen Marc in der Menge, die Entführung wird abgewehrt','Hrodna und Ulvar bringen Varnholds Liste: „Eggerhard: lebend, zur Ruine.“']},
  {id:'lehrer',n:'Lehrerzimmer',x:470,y:458,k:'alltag',s:'Session 3',w:['Marc','Ithriel','Halvard','Brenna'],l:['Marc überzeugt Ithriel vor dem Kollegium (21 gegen SG 15)','Ithriel, Halvard, Brenna und Marc rennen von hier zu Corvins Büro']},
- {id:'buero',n:'Arbeitszimmer der Rektorin',x:565,y:440,k:'geheim',s:'Session 3, 4 & 6',w:['Marc','Timo','Ithriel','Dario','Brandnarben-Schülerin'],l:['Hier hing Eidbrecher 200 Jahre an der Wand','Marc bittet Ithriel, mit zu Corvin zu kommen','Neumond: Thornes Glut-Schüler brennen Ithriels Siegel auf, Marc schlägt Dario K.O., jetzt ist alles Asche','Tag danach prüft Ithriel hier Timos Urkunde']},
+ {id:'buero',n:'Arbeitszimmer der Rektorin',x:565,y:440,k:'geheim',s:'Session 3, 4 & 6',w:['Marc','Timo','Ithriel','Dario','Nessa'],l:['Hier hing Eidbrecher 200 Jahre an der Wand','Marc bittet Ithriel, mit zu Corvin zu kommen','Neumond: Thornes Glut-Schüler brennen Ithriels Siegel auf, Marc schlägt Dario K.O., jetzt ist alles Asche','Tag danach prüft Ithriel hier Timos Urkunde']},
  {id:'strom',n:'Turm der Strömung',x:655,y:425,k:'geheim',s:'ab Session 2',c:C.strom,w:['Maxi','Halvard','Ondine','Lord Varnhold'],l:['Maxis Turm. Von seinem Zimmer sieht er auf den See','Ondine unterrichtet Schutzmagie und den Heilzauber','Im Kerker darunter sitzt Lord Varnhold, bewacht von Ondine und zwei Magistern']},
  {id:'mauer',n:'Terrassenmauer',x:712,y:408,k:'alltag',s:'Session 6',w:['Maxi'],l:['Maxis Raumriss mit einer natürlichen 20','Seitdem ist hier ein rundes Loch in der Mauer']},
  {id:'glut',n:'Turm der Glut',x:385,y:478,k:'alltag',s:'ab Session 2',c:C.glut,w:['Marc','Oliwier','Brenna','Pim'],l:['Turm von Marc und Oliwier','Thorne war hier Magister und der Verräter','Marc ruft vor der Glut-Halle: „Kael sagt die Wahrheit! Thorne ist ein Lügner!“']},
