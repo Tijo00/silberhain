@@ -153,6 +153,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tb-p.gang{background:rgba(242,193,78,.13);font-weight:700}
 .tb-p.bye,.tb-p.tbd{color:var(--mute);font-style:italic}
 .tb-m.hot{border-color:var(--gold)}
+.tb-p.win span:first-child{color:var(--gold);font-weight:700}.tb-p.lose{opacity:.45;text-decoration:line-through}
 .tb-q{font-size:12px;color:var(--mute);margin:10px 0 2px;font-family:Cinzel,serif}
 .tb-q:first-child{margin-top:0}
 </style>
@@ -181,17 +182,23 @@ const M=[
 [['Selene Quell','strom',4],B],[['Aldo Spreu','schleier',2],['Mette Ahorn','wurzel',2]],[['Knut Faller','glut',2],['Isa Wind','strom',2]],[['Bero Lauch','wurzel',1],['Zora Ruß','schleier',3]],
 [['Lev Holm','strom',2],['Gitta Span','glut',1]],[['Edwin Krumm','schleier',2],['Wilma Torf','wurzel',1]],[['Hanno Glimm','glut',3],['Nele Bach','strom',1]],[['Ute Steg','wurzel',2],['Tobi Lerch','schleier',1]]
 ];
+// Ergebnisse Runde 1: Index des Siegers (0 = oben, 1 = unten), null = noch nicht gekämpft
+const W1=[0,0,0,0,0,0,0,1, 0,null,null,null,null,null,null,null, 0,null,null,null,null,null,null,null, 0,null,null,null,null,null,null,null];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const P=x=>x?`<div class="tb-p ${x[1]}${G.includes(x[0])?' gang':''}"><span>${esc(x[0])}</span><span>${'★'+x[2]}</span></div>`:'<div class="tb-p bye"><span>Freilos</span><span></span></div>';
+const P=(x,st)=>x?`<div class="tb-p ${x[1]}${G.includes(x[0])?' gang':''}${st===1?' win':st===2?' lose':''}"><span>${st===1?'✓ ':''}${esc(x[0])}</span><span>${'★'+x[2]}</span></div>`:'<div class="tb-p bye"><span>Freilos</span><span></span></div>';
+const st=(i,k)=>W1[i]==null?0:(W1[i]===k?1:2);
+const win=i=>W1[i]==null?null:M[i][W1[i]];
 const T='<div class="tb-p tbd"><span>?</span><span></span></div>';
 const R=['Runde 1 · 32','Runde 2 · 16','Achtelfinale','Viertelfinale','Halbfinale','Finale'];
 let h='';
 R.forEach((name,r)=>{const n=32>>r;let li='';
  for(let i=0;i<n;i++){
   if(r===0&&i%8===0)li+=`<li class="tb-q">Viertel ${i/8+1}</li>`;
-  const m=r===0?M[i]:null;
-  const hot=m&&m.some(x=>x&&G.includes(x[0]));
-  li+=`<li class="tb-m${hot?' hot':''}">`+(m?P(m[0])+P(m[1]):T+T)+'</li>';
+  let html,hot=false;
+  if(r===0){const m=M[i];hot=m.some(x=>x&&G.includes(x[0]));html=P(m[0],st(i,0))+P(m[1],st(i,1));}
+  else if(r===1){const a=win(2*i),b=win(2*i+1);hot=[a,b].some(x=>x&&G.includes(x[0]));html=(a?P(a,0):T)+(b?P(b,0):T);}
+  else html=T+T;
+  li+=`<li class="tb-m${hot?' hot':''}">`+html+'</li>';
  }
  h+=`<div class="tb-col"><h3>${name}</h3><ol>${li}</ol></div>`;});
 document.getElementById('tbGrid').innerHTML=h;
