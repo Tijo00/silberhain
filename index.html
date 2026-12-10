@@ -183,7 +183,7 @@ const M=[
 [['Lev Holm','strom',2],['Gitta Span','glut',1]],[['Edwin Krumm','schleier',2],['Wilma Torf','wurzel',1]],[['Hanno Glimm','glut',3],['Nele Bach','strom',1]],[['Ute Steg','wurzel',2],['Tobi Lerch','schleier',1]]
 ];
 // Ergebnisse Runde 1: Index des Siegers (0 = oben, 1 = unten), null = noch nicht gekämpft
-const W1=[0,0,0,0,0,0,0,1, 0,null,null,null,null,null,null,null, 0,null,null,null,null,null,null,null, 0,null,null,null,null,null,null,null];
+const W1=[0,0,0,0,0,0,0,1, 0,0,0,0,1,0,0,0, 0,null,null,null,null,null,null,null, 0,null,null,null,null,null,null,null];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P=(x,st)=>x?`<div class="tb-p ${x[1]}${G.includes(x[0])?' gang':''}${st===1?' win':st===2?' lose':''}"><span>${st===1?'✓ ':''}${esc(x[0])}</span><span>${'★'+x[2]}</span></div>`:'<div class="tb-p bye"><span>Freilos</span><span></span></div>';
 const st=(i,k)=>W1[i]==null?0:(W1[i]===k?1:2);
