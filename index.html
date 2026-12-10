@@ -25,11 +25,18 @@ h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="perf">
+.mo.L::after,.mo.L .big{animation-play-state:paused!important}
+.mo.L:hover::after,.mo.L:focus-visible::after,.mo.L:hover .big{animation-play-state:running!important}
+.mo.E .emb::after{animation-play-state:paused!important}.mo.E:hover .emb::after{animation-play-state:running!important}
+.offscreen,.offscreen *{animation-play-state:paused!important}
+section.band:not(#karte):not(#momente){content-visibility:auto;contain-intrinsic-size:auto 1200px}
+</style>
 </head>
 <body>
 
 <style>
-nav.top{position:sticky;top:0;z-index:5;background:rgba(12,17,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:0;z-index:5;background:rgba(12,17,28,.97);border-bottom:1px solid var(--line)}
 nav.top .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
 nav.top a{flex:none;color:var(--silver);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
 nav.top a:hover,nav.top a:focus-visible{background:var(--bg3);outline:none}
@@ -2732,8 +2739,9 @@ const moments=[
  {r:'E',p:'timo',s:9,b:'1/3',ic:'veyla9',t:'Nicht du. Er.',k:'Erste Schattenlektion bei Magistra Veyla: Eine Stunde starrt Timo auf seinen Schatten an der Wand, bis die linke Hand zuckt. Einmal. Ohne ihn.',d:'Kerze links, Kerze rechts, Veyla mit verbundenen Augen. Timo will, dass sich sein Schatten bewegt, ohne dass er es tut. Als es passiert, wird ihm schlecht. Am nächsten Tag hilft ihm der Schatten im Turnier schon dreimal.',q:['„Nicht du bewegst dich. Er.“','Magistra Veyla']},
  {r:'E',p:'marc',s:9,b:'18',dmg:'18',ic:'ruege9',t:'Mit sechs TP',k:'Benedikts Magisches Geschoss bringt Marc auf 6 TP. Noch im Taumeln zeigt Marc auf ihn: Höllische Rüge für 18.',d:'Benedikt wurde von jemandem eingetragen, den er nicht nennen darf. Vor dem Kampf schaut er zu einer grauen Kapuze auf den oberen Rängen. Marcs Hexenpfeil hält trotz des Treffers, dann geht Benedikt in Flammen auf. Als Mirelle ihn hochzieht, packt er Marcs Ärmel.',q:['„Sag ihr… ich hab’s versucht.“','Benedikt Sohl']},
  {r:'S',p:'maxi',s:9,b:'15+8',ic:'kuehl9',t:'Der Kühlschrank fliegt',k:'Maxi lässt Borak (★4) 6 m hoch schweben, schießt ihm gefaltete Geschosse an den Hinterkopf und lässt los.',d:'Boraks Hammer schlägt einen Krater, wo Maxi gerade noch stand: Reaktions-Raumfalte. Dann hängt der Zwerg in der Luft wie ein Sack Kartoffeln. Ein Pfeil auf die Schildhand, drei auf den Hinterkopf: 15. Konzentration fallen lassen: 8 Fallschaden.',q:['„DER KÜHLSCHRANK FLIEGT!“','Hrodna']},
- {r:'S',p:'maxi',s:9,b:'2 Schilde',ic:'kael9',t:'Zwei Schilde',k:'Im Achtelfinale blockt Kael zwei gefaltete Geschosse mit Schild. Maxi gewinnt trotzdem und entschuldigt sich danach.',d:'Kael kämpft kalt und geduldig. Maxis Geschosse zerplatzen zwei Zentimeter vor seiner Nase, Kaels Klinge schneidet durch leere Luft. Maxi provoziert ihn mit seinem Vater und dem Wort Verräter, gewinnt und entschuldigt sich. Nach dem Finale ehrt er Kael vor allen.',q:['„Okay, Sternweber. Jetzt sind wir beide leer.“','Kael']},
+ {r:'L',p:'maxi',s:9,b:'Achtelfinale',ic:'kael9',t:'Maxi gegen Kael',k:'Achtelfinale gegen Kael „Der Pfand“ (★3): zwei Schilde gegen zwei gefaltete Geschosse, eine Klinge durch leere Luft. Maxi gewinnt, entschuldigt sich und ehrt ihn später vor allen.',d:'Vor dem Kampf fragt Maxi, warum Kael mitmacht. „Ich darf nicht nach Hause. Wenn ich schon der Pfand bin, will ich wenigstens meinen Namen in Stein.“ Kael kämpft kalt und geduldig. Zweimal zerplatzen Maxis Geschosse zwei Zentimeter vor seiner Nase, einmal faltet Maxi sich weg, bevor das Langschwert trifft. Dann reizt Maxi ihn mit seinem Vater, Corvin und dem Wort Verräter, und Kaels Hände zucken. Maxi gewinnt. Danach entschuldigt er sich, und nach dem Finale ehrt er Kael vor der ganzen Grube. Kael hebt die Hand.',q:['„Gewinn das Ding.“','Kael']},
  {r:'E',p:'maxi',s:9,b:'19',roll:19,ic:'anker9',t:'Ein Monat',k:'Ankerpunkt 3/3: Halvards Stein bleibt in der Luft stehen. Drei Sekunden, vier.',d:'Am Tag davor hielt der Stein eine Sekunde, beim zweiten Versuch gab es Nasenbluten. Jetzt sagt Halvard lange nichts, hebt die Flasche und stellt sie wieder hin, ohne zu trinken.',q:['„…Deine Mutter hat dafür einen Monat gebraucht.“','Halvard']},
+ {r:'L',p:'maxi',s:9,b:'Finale',ic:'final9',t:'Maxi gegen Timo',k:'Um Mitternacht steht Gang gegen Gang im Finale. Timos Schatten steht von selbst auf und schluckt zwei Geschosse. Maxi wird trotzdem kein einziges Mal getroffen.',d:'Die Grube ist voll, Hrodna hat keine Stimme mehr, die Laternen brennen. Auf der einen Seite der Sigma-Champion in spe, auf der anderen Timo, der sich mit einem einzigen Trefferpunkt durchs Halbfinale gekämpft hat. Mitten im Kampf richtet sich Timos Schatten auf, ohne Befehl, mit einem fremden, grinsenden Gesicht, und fängt Maxis Geschosse ab. Maxi faltet, wartet, trifft. Am Ende liegt Timo erschöpft im Sand, und Maxi steht ohne einen Kratzer da.',q:['„Dein Schatten war heute interessanter als das Turnier, Bergenlowe.“','Seris']},
  {r:'L',p:'maxi',s:9,b:'Champion',ic:'champ9',t:'Sigma-Champion',k:'Dorn, Borak, Kael, Udo, Varrok und im Finale Timo: Maxi gewinnt das Sigma-Turnier und wird im Finale kein einziges Mal getroffen.',d:'Um Mitternacht steht Gang gegen Gang im Sand. Danach ehrt Maxi vor allen Kael, den er im Achtelfinale noch provoziert hatte, und Kael hebt die Hand. Der Preis: Maxis Name wird in Stein gehauen, ein Rangpunkt und eine Woche in der Verbotenen Abteilung, Regal VII.',q:['„Gewinn das Ding.“','Kael']},
  {r:'E',p:'marc',s:9,b:'48',dmg:'48',ic:'drache9',t:'Der Drache an der Leine',k:'Zur Halbzeit besiegen Marc und Maxi Varrok mit voller Kraft: Hexenpfeil 16, Kälte-Kugel 21, Blitz 11.',d:'Maxi lässt Varrok 6 m hoch schweben und fesselt ihn mit dem Lied, Marc versteckt sich hinter drei Spiegelbildern. Der Blitzbogen hängt zwischen Marc und dem Drachen wie eine Leine. Am Ende sinkt Varrok langsam, bewusstlos, wie ein Blatt in den Sand.',q:['„Kröte. Eggerhard. Das war das Beste, was ich in diesem Loch je gesehen hab.“','Aurelian']},
  {r:'E',p:'timo',s:9,b:'1 TP',ic:'schatten9',t:'Der Schatten steht auf',k:'Im Finale steht Timos Schatten von selbst auf, stellt sich vor ihn und schluckt zwei Geschosse, die ihn treffen sollten.',d:'Kestra, Thalia, Runa, Hagen und Selene: Timo gewinnt fünf Kämpfe. Im Finale gegen Maxi erhebt sich sein Schatten ohne Befehl, schluckt zwei Geschosse und trägt ein falsches, grinsendes Gesicht. Danach hat Timo eine Stufe Erschöpfung.',q:['„Der hat sich bewegt, bevor du’s getan hast.“','Thalia Nachtfeder']},
@@ -3135,6 +3143,17 @@ SCN.kran9={T:3.6,b:[[0,'Turniernacht'],[.9,'Der Kran brennt'],[1.8,'Timo hält d
   A(FIG(190,150,'#ff6a3d',.9),'sc-to .8s ease-in 2.7s forwards',{tx:'130px',ty:'50px',tr:'120deg'},'50% 100%')+
   FIG(160,150,'#9aa6ba',1.2)};
 ICN.champ9=ICN.sword;ICN.drache9=ICN.bolt;ICN.schatten9=ICN.hand;ICN.kran9=ICN.bolt;
+SCN.final9={T:4,b:[[0,'Mitternacht, Gang gegen Gang'],[1,'Timos Schatten steht auf'],[2,'Er schluckt zwei Geschosse'],[3,'Maxi: kein einziger Treffer']],fx:[[1,'shake'],[3.1,'sparks']],
+ s:()=>NIGHT+GROUND(178,'#2a2216')+`<ellipse cx="200" cy="196" rx="178" ry="22" fill="#3a2e1e"/>`+
+  [40,120,280,360].map((x,i)=>`<rect x="${x}" y="120" width="4" height="58" fill="#3a2e1e"/>`+A(`<circle cx="${x+2}" cy="116" r="6" fill="#ffb84a"/>`,`sc-flick .${4+i}s infinite`)).join('')+
+  `<circle cx="200" cy="40" r="14" fill="#e8eefc" opacity=".85"/>`+
+  FIG(110,190,'#4fb3ff',1.15)+
+  A(FIG(300,190,'#b48cff',1.1),'sc-to .5s ease-in 3.1s forwards',{ty:'4px',tr:'8deg'},'50% 100%')+
+  `<g transform="translate(262,190)">`+A(`<g><circle cx="0" cy="-74" r="14" fill="#05040a"/><path d="M-22,0 C-24,-46 -12,-60 0,-60 C12,-60 24,-46 22,0Z" fill="#05040a"/><path d="M-7,-72 q7,7 14,0" stroke="#ff4a6a" stroke-width="2" fill="none"/></g>`,'sc-from .6s ease-out 1s both',{fy:'60px',fo:0},'50% 100%')+`</g>`+
+  [0,1].map(i=>`<g transform="translate(130,${150+i*12})">`+A(`<circle r="5" fill="#cfd8ff"/>`,`sc-to .4s ease-in ${1.9+i*.2}s forwards`,{tx:'125px',ty:`${-20-i*4}px`,to:0})+`</g>`).join('')+
+  [0,1,2].map(i=>`<g transform="translate(130,${140+i*10})">`+A(`<circle r="5" fill="#cfd8ff"/>`,`sc-to .4s ease-in ${2.6+i*.1}s forwards`,{tx:'165px',ty:'0px',to:0})+`</g>`).join('')+
+  TXT(200,84,'0 TREFFER','#ffd36b',24,'sc-pop .5s 3.1s both')};
+ICN.final9=ICN.sword;
 SCN.blind9={T:3.8,b:[[0,'Farbspiel: Timo ist blind'],[1,'Der Schatten tastet über den Sand'],[2,'Er packt ihren Knöchel'],[2.8,'Hexenfeuer: 12']],fx:[[.1,'flash'],[2.85,'shake']],
  s:()=>NIGHT+GROUND(176,'#241c2e')+`<ellipse cx="200" cy="196" rx="175" ry="22" fill="#2e2438"/>`+
   FIG(90,190,'#b48cff',1.15)+A(`<rect width="400" height="230" fill="#fff"/>`,'sc-out 1s .1s forwards')+
@@ -3472,7 +3491,7 @@ const P=[];TW.forEach(([x,t,w,c])=>{[[1.25,.05,.45,4],[1,.08,.8,3],[.6,.28,.9,2]
 function draw(){P.forEach(([e,x,t,w,s])=>e.setAttribute('d',flame(x,t,w,s*(1+boost))))}
 draw();
 if(!RM){let vis=true;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(h3);setInterval(()=>{if(vis&&!document.hidden){draw();if(boost>0)boost=Math.max(0,boost-.08)}},110);
- TW.forEach(([x,t,w,c])=>{for(let k=0;k<7;k++){const d=document.createElementNS(NS,'path');d.setAttribute('d','M0,-9L6,0L0,9L-6,0Z');d.setAttribute('fill',c);d.setAttribute('class','au-p');d.setAttribute('transform',`translate(${(x+rnd(-w-20,w+20)).toFixed(0)},${rnd(420,650).toFixed(0)})`);const g=document.createElementNS(NS,'g');g.setAttribute('transform',d.getAttribute('transform'));d.removeAttribute('transform');d.style.cssText=`--d:${rnd(3,6).toFixed(1)}s;--k:-${rnd(0,6).toFixed(1)}s;--x:${rnd(-40,40).toFixed(0)}px`;g.appendChild(d);pt.appendChild(g)}});
+ TW.forEach(([x,t,w,c])=>{for(let k=0;k<3;k++){const d=document.createElementNS(NS,'path');d.setAttribute('d','M0,-9L6,0L0,9L-6,0Z');d.setAttribute('fill',c);d.setAttribute('class','au-p');d.setAttribute('transform',`translate(${(x+rnd(-w-20,w+20)).toFixed(0)},${rnd(420,650).toFixed(0)})`);const g=document.createElementNS(NS,'g');g.setAttribute('transform',d.getAttribute('transform'));d.removeAttribute('transform');d.style.cssText=`--d:${rnd(3,6).toFixed(1)}s;--k:-${rnd(0,6).toFixed(1)}s;--x:${rnd(-40,40).toFixed(0)}px`;g.appendChild(d);pt.appendChild(g)}});
  const SAY=['+1000 AURA','AURA MAX','+∞ AURA','SILBERHAIN AURA','+500 AURA'];
  h3.addEventListener('click',e=>{const r=h3.getBoundingClientRect(),sc=Math.max(r.width/1920,r.height/820),ox=(r.width-1920*sc)/2,oy=(r.height-820*sc)/2,x=(e.clientX-r.left-ox)/sc,y=(e.clientY-r.top-oy)/sc;boost=.9;draw();
   const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('class','au-txt');t.textContent=SAY[Math.floor(Math.random()*SAY.length)];pop.appendChild(t);
@@ -3558,9 +3577,10 @@ document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;co
 const cv=document.getElementById('amb'),cx=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1);
 const fit=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};fit();addEventListener('resize',fit);
 const COL=['242,193,78','180,140,255','160,210,255'];const SPR={};COL.forEach(c=>{const s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(0,0,32,32);SPR[c]=s});
-const P=Array.from({length:Math.round(Math.min(60,innerWidth/22))},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,s:.00004+Math.random()*.00012,ph:Math.random()*6.28,c:COL[Math.random()*3|0],z:.3+Math.random()*.9}));
+const P=Array.from({length:Math.round(Math.min(36,innerWidth/30))},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,s:.00004+Math.random()*.00012,ph:Math.random()*6.28,c:COL[Math.random()*3|0],z:.3+Math.random()*.9}));
 let last=0,run=true;document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(loop)});
-function loop(t){if(!run)return;if(t-last<33){requestAnimationFrame(loop);return}const dt=Math.min(50,t-last);last=t;cx.clearRect(0,0,W,H);const sy=scrollY;
+let scT=0;addEventListener('scroll',()=>{scT=performance.now()},{passive:true});
+function loop(t){if(!run)return;if(innerWidth<700){cv.style.display='none';return}cv.style.display='';if(t-last<50||t-scT<200){requestAnimationFrame(loop);return}const dt=Math.min(50,t-last);last=t;cx.clearRect(0,0,W,H);const sy=scrollY;
  for(const p of P){p.y-=p.s*dt;p.x+=Math.sin(t/3000+p.ph)*.00008*dt;if(p.y<-.05){p.y=1.05;p.x=Math.random()}
   const yy=((p.y*H-sy*p.z*.15)%H+H)%H,a=.25+.35*Math.sin(t/900+p.ph);
   cx.globalAlpha=Math.max(0,a);const rr=p.r*5;cx.drawImage(SPR[p.c],p.x*W-rr,yy-rr,rr*2,rr*2)}cx.globalAlpha=1;
@@ -3569,4 +3589,7 @@ requestAnimationFrame(loop);
 })();
 </script>
 <script>(()=>{const b=document.getElementById('mapFs'),m=document.getElementById('mapBox');if(!b||!m)return;const t=on=>{m.classList.toggle('big',on);m.parentElement.classList.toggle('fsopen',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✕ Schließen':'⛶ Vollbild';document.body.style.overflow=on?'hidden':''};b.addEventListener('click',()=>t(!m.classList.contains('big')));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('big'))t(false)})})();</script>
+<script>
+{const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;if(!e.isIntersecting&&t.querySelector('.replay:not([hidden])'))return;t.classList.toggle('offscreen',!e.isIntersecting)}),{rootMargin:'150px 0px'});document.querySelectorAll('section,header').forEach(s=>io.observe(s));const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offscreen',!e.isIntersecting)),{rootMargin:'100px 0px'});const obs2=()=>document.querySelectorAll('article.card,.mo,.ch,.stage,svg.radar,.tower').forEach(el=>{if(!el.__io){el.__io=1;io2.observe(el)}});obs2();setTimeout(obs2,1500);new MutationObserver(()=>{clearTimeout(window.__obT);window.__obT=setTimeout(obs2,300)}).observe(document.body,{childList:true,subtree:true});}
+</script>
 </body>
