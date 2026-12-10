@@ -2709,9 +2709,15 @@ const ICN={"hand": ["M17 44V27", "M17 27V11a3 3 0 0 1 6 0v13", "M23 22V7a3 3 0 0
 const icon=(k,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 48 48" aria-hidden="true">${(ICN[k]||[]).map((d,i)=>`<path pathLength="1" style="--i:${i}" d="${d}"/>`).join("")}</svg>`;
 const TIER={L:'Legendär',E:'Episch',S:'Selten'};
 const moments=[
+ {r:'E',p:'timo',s:9,b:'Blind',ic:'blind9',t:'Blind gefunden',k:'Thalia blendet Timo mit Farbspiel. Sein Schatten tastet über den Sand, packt ihren Knöchel, und Timo spürt genau, wo sie steht.',d:'Erst zerschießt Timo alle drei Spiegelbilder mit einem Geschoss pro Thalia. Dann wird alles weiß. Er geht den Schritten nach, schickt den Schatten los und zielt mit Hexenfeuer auf das Ziehen in seinem Schatten: 12, Thalia auf 0. Als seine Augen wieder klar werden, lässt der Schatten langsam ihren Knöchel los.',q:['„Ich hab gerade Gänsehaut. Das gefällt mir nicht. Weitermachen.“','Aurelian']},
+ {r:'E',p:'timo',s:9,b:'1/3',ic:'veyla9',t:'Nicht du. Er.',k:'Erste Schattenlektion bei Magistra Veyla: Eine Stunde starrt Timo auf seinen Schatten an der Wand, bis die linke Hand zuckt. Einmal. Ohne ihn.',d:'Kerze links, Kerze rechts, Veyla mit verbundenen Augen. Timo will, dass sich sein Schatten bewegt, ohne dass er es tut. Als es passiert, wird ihm schlecht. Am nächsten Tag hilft ihm der Schatten im Turnier schon dreimal.',q:['„Nicht du bewegst dich. Er.“','Magistra Veyla']},
+ {r:'E',p:'marc',s:9,b:'18',dmg:'18',ic:'ruege9',t:'Mit sechs TP',k:'Benedikts Magisches Geschoss bringt Marc auf 6 TP. Noch im Taumeln zeigt Marc auf ihn: Höllische Rüge für 18.',d:'Benedikt wurde von jemandem eingetragen, den er nicht nennen darf. Vor dem Kampf schaut er zu einer grauen Kapuze auf den oberen Rängen. Marcs Hexenpfeil hält trotz des Treffers, dann geht Benedikt in Flammen auf. Als Mirelle ihn hochzieht, packt er Marcs Ärmel.',q:['„Sag ihr… ich hab’s versucht.“','Benedikt Sohl']},
+ {r:'S',p:'maxi',s:9,b:'15+8',ic:'kuehl9',t:'Der Kühlschrank fliegt',k:'Maxi lässt Borak (★4) 6 m hoch schweben, schießt ihm gefaltete Geschosse an den Hinterkopf und lässt los.',d:'Boraks Hammer schlägt einen Krater, wo Maxi gerade noch stand: Reaktions-Raumfalte. Dann hängt der Zwerg in der Luft wie ein Sack Kartoffeln. Ein Pfeil auf die Schildhand, drei auf den Hinterkopf: 15. Konzentration fallen lassen: 8 Fallschaden.',q:['„DER KÜHLSCHRANK FLIEGT!“','Hrodna']},
+ {r:'S',p:'maxi',s:9,b:'2 Schilde',ic:'kael9',t:'Zwei Schilde',k:'Im Achtelfinale blockt Kael zwei gefaltete Geschosse mit Schild. Maxi gewinnt trotzdem und entschuldigt sich danach.',d:'Kael kämpft kalt und geduldig. Maxis Geschosse zerplatzen zwei Zentimeter vor seiner Nase, Kaels Klinge schneidet durch leere Luft. Maxi provoziert ihn mit seinem Vater und dem Wort Verräter, gewinnt und entschuldigt sich. Nach dem Finale ehrt er Kael vor allen.',q:['„Okay, Sternweber. Jetzt sind wir beide leer.“','Kael']},
+ {r:'E',p:'maxi',s:9,b:'19',roll:19,ic:'anker9',t:'Ein Monat',k:'Ankerpunkt 3/3: Halvards Stein bleibt in der Luft stehen. Drei Sekunden, vier.',d:'Am Tag davor hielt der Stein eine Sekunde, beim zweiten Versuch gab es Nasenbluten. Jetzt sagt Halvard lange nichts, hebt die Flasche und stellt sie wieder hin, ohne zu trinken.',q:['„…Deine Mutter hat dafür einen Monat gebraucht.“','Halvard']},
  {r:'L',p:'maxi',s:9,b:'Champion',ic:'champ9',t:'Sigma-Champion',k:'Dorn, Borak, Kael, Udo, Varrok und im Finale Timo: Maxi gewinnt das Sigma-Turnier und wird im Finale kein einziges Mal getroffen.',d:'Um Mitternacht steht Gang gegen Gang im Sand. Danach ehrt Maxi vor allen Kael, den er im Achtelfinale noch provoziert hatte, und Kael hebt die Hand. Der Preis: Maxis Name wird in Stein gehauen, ein Rangpunkt und eine Woche in der Verbotenen Abteilung, Regal VII.',q:['„Gewinn das Ding.“','Kael']},
  {r:'E',p:'marc',s:9,b:'48',dmg:'48',ic:'drache9',t:'Der Drache an der Leine',k:'Zur Halbzeit besiegen Marc und Maxi Varrok mit voller Kraft: Hexenpfeil 16, Kälte-Kugel 21, Blitz 11.',d:'Maxi lässt Varrok 6 m hoch schweben und fesselt ihn mit dem Lied, Marc versteckt sich hinter drei Spiegelbildern. Der Blitzbogen hängt zwischen Marc und dem Drachen wie eine Leine. Am Ende sinkt Varrok langsam, bewusstlos, wie ein Blatt in den Sand.',q:['„Kröte. Eggerhard. Das war das Beste, was ich in diesem Loch je gesehen hab.“','Aurelian']},
- {r:'E',p:'timo',s:9,b:'1 TP',ic:'schatten9',t:'Der Schatten steht auf',k:'Timo schlägt sich mit einem einzigen Trefferpunkt ins Finale. Dort steht sein Schatten von selbst auf.',d:'Kestra, Thalia, Runa, Hagen und Selene: Timo gewinnt fünf Kämpfe. Im Finale gegen Maxi erhebt sich sein Schatten ohne Befehl, schluckt zwei Geschosse und trägt ein falsches, grinsendes Gesicht. Danach hat Timo eine Stufe Erschöpfung.',q:['„Der hat sich bewegt, bevor du’s getan hast.“','Thalia Nachtfeder']},
+ {r:'E',p:'timo',s:9,b:'1 TP',ic:'schatten9',t:'Der Schatten steht auf',k:'Im Finale steht Timos Schatten von selbst auf, stellt sich vor ihn und schluckt zwei Geschosse, die ihn treffen sollten.',d:'Kestra, Thalia, Runa, Hagen und Selene: Timo gewinnt fünf Kämpfe. Im Finale gegen Maxi erhebt sich sein Schatten ohne Befehl, schluckt zwei Geschosse und trägt ein falsches, grinsendes Gesicht. Danach hat Timo eine Stufe Erschöpfung.',q:['„Der hat sich bewegt, bevor du’s getan hast.“','Thalia Nachtfeder']},
  {r:'S',p:'timo',s:9,b:'Feuer',ic:'kran9',t:'Der Kran brennt',k:'In der Turniernacht zündet Brann den Kran an. Timo hält das Seil, Maxi erstickt das Feuer.',d:'Aurelian springt herunter, Brenna wirft Brann in den See. Oliwier und Fennick hatten vorher schon das Lampenöl weggeräumt und einen von Branns Leuten erwischt.',q:['„Der mit der grauen Kapuze hat bezahlt…“','Brann']},
  {r:'L',p:'marc',s:9,b:'3/3',ic:'eid9',t:'Es hat dich genommen',k:'Bei der dritten Lektion kniet Marc nicht. Eidbrecher schwebt aus dem Silberkasten und dreht ihm den Griff zu.',d:'Ithriel löscht alle Kerzen bis auf eine. Kälte, Seewasser im Mund, Ketten um die Handgelenke, und eine Stimme wie nasser Stein: „Eggerhard. Wieder einer. Knie.“ Marc kniet nicht. Der Kasten springt von selbst auf. Als Marc zugreift, brennt sein rechtes Handgelenk wie eine Schelle aus Eis. Seitdem trägt er dort ein graues Kettenmal.',q:['„…Gut.“','Aldric']},
  {r:'L',p:'maxi',s:8,b:'20',roll:20,ic:'list8',t:'Thornes Liste',k:'Mit einer natürlichen 20 findet Maxi in Thornes Zimmer den doppelten Boden und die Liste mit zehn Namen.',d:'Ithriels Siegel schneidet Maxi mit einem haarfeinen Raumriss auf, das Wachs glüht silbern. Mit Nessa durchsucht er das Zimmer: Unter der untersten Schublade liegt die Liste der Schüler, die Corvins Gold genommen haben, von Nessa bis Brann. Der letzte Name ist durchgestrichen, er bekam 40 Gold. Hinter dem Kleiderschrank: ein Heiltrank, eine Schriftrolle Unsichtbarkeit und ein eiskalter Obsidianschlüssel.',q:['„Fenrel. Der schläft zwei Betten neben mir.“','Nessa']},
@@ -3110,6 +3116,54 @@ SCN.kran9={T:3.6,b:[[0,'Turniernacht'],[.9,'Der Kran brennt'],[1.8,'Timo hält d
   A(FIG(190,150,'#ff6a3d',.9),'sc-to .8s ease-in 2.7s forwards',{tx:'130px',ty:'50px',tr:'120deg'},'50% 100%')+
   FIG(160,150,'#9aa6ba',1.2)};
 ICN.champ9=ICN.sword;ICN.drache9=ICN.bolt;ICN.schatten9=ICN.hand;ICN.kran9=ICN.bolt;
+SCN.blind9={T:3.8,b:[[0,'Farbspiel: Timo ist blind'],[1,'Der Schatten tastet über den Sand'],[2,'Er packt ihren Knöchel'],[2.8,'Hexenfeuer: 12']],fx:[[.1,'flash'],[2.85,'shake']],
+ s:()=>NIGHT+GROUND(176,'#241c2e')+`<ellipse cx="200" cy="196" rx="175" ry="22" fill="#2e2438"/>`+
+  FIG(90,190,'#b48cff',1.15)+A(`<rect width="400" height="230" fill="#fff"/>`,'sc-out 1s .1s forwards')+
+  A(`<path d="M100,192 C160,184 220,200 300,190" stroke="#05040a" stroke-width="8" fill="none" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>`,'sc-draw .9s ease 1s both')+
+  A(`<path d="M290,180 q10,-6 18,4 q-8,8 -18,-4Z" fill="#05040a"/>`,'sc-pop .3s 2s both')+
+  FIG(310,190,'#cfd8e6',1)+
+  `<g transform="translate(310,180)">`+A(`<path d="M-22,10 q-4,-30 10,-46 q2,20 12,26 q4,-18 14,-24 q4,24 8,44Z" fill="#1a0a24" stroke="#b48cff" stroke-width="2"/>`,'sc-from .5s ease-out 2.8s both',{fy:'40px',fo:0},'50% 100%')+`</g>`+
+  TXT(200,48,'GEFUNDEN','#d9b8ff',26,'sc-pop .5s 2.2s both')};
+SCN.veyla9={T:3.6,b:[[0,'Kerze links, Kerze rechts'],[1,'Eine Stunde starren'],[2,'Die linke Hand zuckt'],[2.9,'„Nicht du. Er.“']],
+ s:()=>`<rect width="400" height="230" fill="#0c0a14"/><rect x="0" y="0" width="400" height="190" fill="#1a1626"/>`+GROUND(190,'#120e1a')+
+  [70,330].map((x,i)=>`<rect x="${x}" y="150" width="6" height="40" fill="#efe4c8"/>`+A(`<path d="M${x+3},138 q6,7 0,12 q-6,-5 0,-12" fill="#ffb84a"/>`,`sc-flick .${4+i}s infinite`)).join('')+
+  FIG(140,190,'#b48cff',1.1)+
+  `<g opacity=".95"><circle cx="250" cy="70" r="14" fill="#05040a"/><path d="M226,180 C226,110 236,86 250,86 C264,86 274,110 274,180Z" fill="#05040a"/>`+
+  `<g transform="translate(228,110)">`+A(`<path d="M0,0 L-24,-20 L-28,-14 L-4,6Z" fill="#05040a"/>`,'sc-to .25s ease 2s forwards',{tr:'-35deg'},'100% 100%')+`</g></g>`+
+  `<rect x="330" y="96" width="6" height="0"/>`+FIG(345,190,'#9aa6ba',1)+`<rect x="333" y="148" width="24" height="5" fill="#d0d6e0"/>`+
+  TXT(250,40,'…EINMAL.','#d9b8ff',22,'sc-pop .5s 2.2s both')};
+SCN.ruege9={T:3.6,b:[[0,'Benedikt schaut zur grauen Kapuze'],[1,'Magisches Geschoss: Marc auf 6 TP'],[2,'Höllische Rüge'],[2.8,'18 Feuer, Benedikt liegt']],fx:[[1.1,'shake'],[2.1,'flash']],
+ s:()=>`<rect width="400" height="230" fill="#140d10"/><ellipse cx="200" cy="200" rx="190" ry="30" fill="#3a2a1a"/>`+
+  Array.from({length:30},(_,i)=>`<circle cx="${(i*14)%400}" cy="${70+(i%3)*12}" r="5" fill="#2a2230"/>`).join('')+
+  `<g opacity=".8"><circle cx="360" cy="42" r="7" fill="#6a6e78"/><path d="M350,64 C350,50 354,46 360,46 C366,46 370,50 370,64Z" fill="#6a6e78"/></g>`+
+  FIG(90,196,'#ff6a3d',1.2)+
+  [0,1,2].map(i=>`<g transform="translate(300,${150+i*8})">`+A(`<circle r="5" fill="#cfd8ff"/>`,`sc-to .35s ease-in ${.7+i*.12}s forwards`,{tx:'-196px',ty:`${-6-i*6}px`,to:0})+`</g>`).join('')+
+  A(TXT(90,120,'6','#ff7a7a',22,'sc-pop .3s 1.1s both'),'sc-out .3s 2s forwards')+
+  A(FIG(310,196,'#ff9a3d',1.05),'sc-to .45s ease-in 2.7s forwards',{tr:'-80deg',ty:'6px'},'50% 100%')+
+  [0,1,2,3,4].map(i=>A(`<path d="M${284+i*12},200 q6,-26 0,-44 q14,18 6,44Z" fill="${i%2?'#ffb84a':'#ff6a3d'}"/>`,`sc-from .4s ease-out ${2+i*.06}s both`,{fy:'30px',fo:0},'50% 100%')).join('')+
+  TXT(200,56,'18','#ffd36b',34,'sc-pop .5s 2.7s both')};
+SCN.kuehl9={T:3.8,b:[[0,'Der Hammer trifft nur Sand'],[.9,'Schweben: 6 m hoch'],[1.9,'Gefaltete Geschosse: 15'],[2.8,'Loslassen: 8 Fallschaden']],fx:[[3.15,'shake']],
+ s:()=>`<rect width="400" height="230" fill="#140d10"/><ellipse cx="200" cy="200" rx="190" ry="30" fill="#3a2a1a"/>`+
+  A(`<ellipse cx="160" cy="198" rx="24" ry="6" fill="#20160c"/>`,'sc-pop .3s .2s both')+
+  A(FIG(330,196,'#4fb3ff',1.1),'sc-from .3s ease-out .3s both',{fy:'0px',fo:0})+
+  `<g transform="translate(180,196)">`+A(A(`<g><circle cx="0" cy="-34" r="10" fill="#c0703a"/><path d="M-18,0 C-18,-18 -10,-24 0,-24 C10,-24 18,-18 18,0Z" fill="#c0703a"/><path d="M-8,-26 q8,14 16,0" fill="#7a4a2a"/><rect x="-30" y="-22" width="10" height="20" rx="2" fill="#8a96a8"/></g>`,'sc-to .8s ease-out .9s forwards',{ty:'-110px'}),'sc-to .35s ease-in 2.8s forwards',{ty:'110px',tr:'20deg'})+`</g>`+
+  [0,1,2,3].map(i=>`<g transform="translate(${150+i*14},${70+(i%2)*6})">`+A(`<circle r="5" fill="#cfd8ff"/>`,`sc-from .3s ease-out ${1.8+i*.1}s both`,{fy:'0px',fo:0})+`</g>`).join('')+
+  TXT(200,46,'15 + 8','#ffd36b',30,'sc-pop .5s 3s both')};
+SCN.kael9={T:3.6,b:[[0,'Vier Falten vor Kaels Gesicht'],[1,'Schild. Zum zweiten Mal'],[2,'Die Klinge schneidet Luft'],[2.9,'„Gewinn das Ding.“']],fx:[[1,'flash']],
+ s:()=>`<rect width="400" height="230" fill="#140d10"/><ellipse cx="200" cy="200" rx="190" ry="30" fill="#3a2a1a"/>`+
+  FIG(280,196,'#ff6a3d',1.15)+
+  A(`<path d="M280,120 l20,12 v24 l-20,12 l-20,-12 v-24Z" fill="#cfefff" fill-opacity=".25" stroke="#cfefff" stroke-width="2"/>`,'sc-pop .3s .9s both')+
+  [0,1,2,3].map(i=>`<g transform="translate(${240+(i%2)*80},${130+(i>1?30:0)})">`+A(`<circle r="5" fill="#cfd8ff"/>`,`sc-pop .3s ${.2+i*.1}s both`)+`</g>`).join('')+
+  A(`<path d="M120,120 l-4,70" stroke="#d0d6e0" stroke-width="4"/>`,'sc-to .3s ease-in 1.9s forwards',{tr:'40deg'},'50% 0%')+
+  A(FIG(110,196,'#4fb3ff',1.05),'sc-to .01s 1.95s forwards',{tx:'-80px'})+
+  TXT(200,48,'„Gewinn das Ding.“','#ffd36b',22,'sc-pop .5s 2.9s both')};
+SCN.anker9={T:3.4,b:[[0,'Halvard wirft den Stein'],[1,'Er bleibt stehen'],[2,'Drei Sekunden. Vier.'],[2.7,'„Einen Monat.“']],
+ s:()=>NIGHT+`<path d="M60,190 L60,90 Q200,10 340,90 L340,190Z" fill="#1a2234"/>`+GROUND(190,'#141a26')+
+  FIG(310,190,'#9aa6ba',1.1)+`<rect x="324" y="152" width="7" height="16" rx="2" fill="#5fd08a" opacity=".7"/>`+FIG(90,190,'#4fb3ff',1.1)+
+  `<g transform="translate(290,140)">`+A(`<circle r="8" fill="#8a8a8a"/>`,'sc-to .7s ease-out .2s forwards',{tx:'-90px',ty:'-30px'})+`</g>`+
+  A(`<circle cx="200" cy="110" r="18" fill="none" stroke="#4fb3ff" stroke-width="2"/>`,'sc-pulse 1s 1s infinite')+
+  TXT(200,50,'…EIN MONAT.','#ffd36b',22,'sc-pop .5s 2.7s both')};
+ICN.blind9=ICN.hand;ICN.veyla9=ICN.hand;ICN.ruege9=ICN.bolt;ICN.kuehl9=ICN.bolt;ICN.kael9=ICN.sword;ICN.anker9=ICN.door;
 
 const BOOK=[
  {ch:'Kapitel 1 · Die Aufnahmeprüfung',sc:'steg',h:'Der Steg der Stimmen',t:['Der Steg der Stimmen führt durch dichten Nebel über den Silbersee bis zur Akademie. Wer ihn betritt, hört die Stimmen von Menschen, die er liebt. Marc hört seine Großmutter, Timo seine Schwester. Beide durchschauen die Täuschung, und der Nebel weicht vor ihnen zurück.','Maxi nicht. Er folgt der Stimme einer Frau mit silbernen Augen, genau wie seine eigenen, bis an die Kante des Stegs. Erst im letzten Moment sieht er ihre verbrannte Haut und viel zu viele Zähne. „Frag deinen Vater, was er in jener Nacht getan hat, kleiner Mond.“','Neben ihnen ertrinkt ein Bewerber namens Pell, und Kaels Handlanger Dorn tritt ihm auf die Finger. Die drei ziehen ihn heraus. Kael Varnhold, schon ★3 und Sohn eines Lords, hört dabei den Namen Eggerhard. Er wird ihn nicht vergessen.']},
