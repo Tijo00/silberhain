@@ -166,7 +166,7 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 <div><b>Hauptpreis</b>„Sigma-Champion von Silberhain“, Name in Stein, 1 Rangpunkt, 1 Woche Verbotene Abteilung.</div>
 <div><b>Verlosung</b>Erster Ehrenbürger von Bergenlowe + Festessen im Dorf für 4.</div>
 </div>
-<div class="tb-event"><b>Halbzeit-Event:</b> Varrok „Der Drache“ (★5) gegen <b>Marc & Maxi</b> (1 gegen 2). Dazu Aurelians schwebender Stuhl am Kran und Pells beste Sachen am Essensstand. <b>Mitternacht:</b> Finale + Verlosung.<br><b>Ergebnis Halbzeit:</b> ✓ Marc & Maxi besiegen Varrok! Schweben, Fessellied, Hexenpfeil, eine Chromatische Kugel aus Kälte für 21, und der Blitz macht den Rest.</div>
+<div class="tb-event" style="border-width:2px"><b style="font-size:20px">🏆 Sigma-Champion von Silberhain: Maxi Sternweber!</b> Finale gegen Timo, ohne selbst einen Treffer abzubekommen. Timos Schatten stand für einen Moment von allein auf.<br><b>Halbzeit-Event:</b> Varrok „Der Drache“ (★5) gegen <b>Marc & Maxi</b> (1 gegen 2). Dazu Aurelians schwebender Stuhl am Kran und Pells beste Sachen am Essensstand. <b>Mitternacht:</b> Finale + Verlosung.<br><b>Ergebnis Halbzeit:</b> ✓ Marc & Maxi besiegen Varrok! Schweben, Fessellied, Hexenpfeil, eine Chromatische Kugel aus Kälte für 21, und der Blitz macht den Rest.</div>
 <div class="tb-scroll"><div class="tb" id="tbGrid"></div></div>
 <script>
 (function(){
@@ -188,7 +188,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const P=(x,st)=>x?`<div class="tb-p ${x[1]}${G.includes(x[0])?' gang':''}${st===1?' win':st===2?' lose':''}"><span>${st===1?'✓ ':''}${esc(x[0])}</span><span>${'★'+x[2]}</span></div>`:'<div class="tb-p bye"><span>Freilos</span><span></span></div>';
 const T='<div class="tb-p tbd"><span>?</span><span></span></div>';
 // Ergebnisse ab Runde 2: W[r][i] = 0 (oben) / 1 (unten) / null
-const W=[W1,[0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,0],[0,0,0,0,0,1,0,1],[0,0,0,0],[1,0],[]];
+const W=[W1,[0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,0],[0,0,0,0,0,1,0,1],[0,0,0,0],[1,0],[0]];
 const PL=[M];
 for(let r=1;r<6;r++){PL[r]=[];for(let i=0;i<(32>>r);i++){const w=j=>{const m=PL[r-1][j],k=W[r-1][j];return k==null?null:m[k];};PL[r].push([w(2*i),w(2*i+1)]);}}
 const R=['Runde 1 · 32','Runde 2 · 16','Achtelfinale','Viertelfinale','Halbfinale','Finale'];
