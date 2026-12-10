@@ -188,7 +188,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const P=(x,st)=>x?`<div class="tb-p ${x[1]}${G.includes(x[0])?' gang':''}${st===1?' win':st===2?' lose':''}"><span>${st===1?'✓ ':''}${esc(x[0])}</span><span>${'★'+x[2]}</span></div>`:'<div class="tb-p bye"><span>Freilos</span><span></span></div>';
 const T='<div class="tb-p tbd"><span>?</span><span></span></div>';
 // Ergebnisse ab Runde 2: W[r][i] = 0 (oben) / 1 (unten) / null
-const W=[W1,[0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,0],[0,0,0,0,0,1,0,1],[0,0,0,0],[],[]];
+const W=[W1,[0,1,1,0,1,1,0,0,1,0,1,0,0,1,1,0],[0,0,0,0,0,1,0,1],[0,0,0,0],[1,null],[]];
 const PL=[M];
 for(let r=1;r<6;r++){PL[r]=[];for(let i=0;i<(32>>r);i++){const w=j=>{const m=PL[r-1][j],k=W[r-1][j];return k==null?null:m[k];};PL[r].push([w(2*i),w(2*i+1)]);}}
 const R=['Runde 1 · 32','Runde 2 · 16','Achtelfinale','Viertelfinale','Halbfinale','Finale'];
