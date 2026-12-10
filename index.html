@@ -186,19 +186,20 @@ const M=[
 const W1=[0,0,0,0,0,0,0,1, 0,0,0,0,1,0,0,0, 0,0,1,0,0,0,0,1, 0,1,0,1,0,0,0,0];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P=(x,st)=>x?`<div class="tb-p ${x[1]}${G.includes(x[0])?' gang':''}${st===1?' win':st===2?' lose':''}"><span>${st===1?'✓ ':''}${esc(x[0])}</span><span>${'★'+x[2]}</span></div>`:'<div class="tb-p bye"><span>Freilos</span><span></span></div>';
-const st=(i,k)=>W1[i]==null?0:(W1[i]===k?1:2);
-const win=i=>W1[i]==null?null:M[i][W1[i]];
 const T='<div class="tb-p tbd"><span>?</span><span></span></div>';
+// Ergebnisse ab Runde 2: W[r][i] = 0 (oben) / 1 (unten) / null
+const W=[W1,[null,null,null,null,1,null,null,null,null,null,null,null,null,null,null,null],[],[],[],[]];
+const PL=[M];
+for(let r=1;r<6;r++){PL[r]=[];for(let i=0;i<(32>>r);i++){const w=j=>{const m=PL[r-1][j],k=W[r-1][j];return k==null?null:m[k];};PL[r].push([w(2*i),w(2*i+1)]);}}
 const R=['Runde 1 · 32','Runde 2 · 16','Achtelfinale','Viertelfinale','Halbfinale','Finale'];
 let h='';
 R.forEach((name,r)=>{const n=32>>r;let li='';
  for(let i=0;i<n;i++){
   if(r===0&&i%8===0)li+=`<li class="tb-q">Viertel ${i/8+1}</li>`;
-  let html,hot=false;
-  if(r===0){const m=M[i];hot=m.some(x=>x&&G.includes(x[0]));html=P(m[0],st(i,0))+P(m[1],st(i,1));}
-  else if(r===1){const a=win(2*i),b=win(2*i+1);hot=[a,b].some(x=>x&&G.includes(x[0]));html=(a?P(a,0):T)+(b?P(b,0):T);}
-  else html=T+T;
-  li+=`<li class="tb-m${hot?' hot':''}">`+html+'</li>';
+  const m=PL[r][i],k=W[r][i];
+  const hot=m.some(x=>x&&G.includes(x[0]));
+  const cell=(x,j)=>{if(r===0||x)return P(x,k==null?0:(k===j?1:2));return T;};
+  li+=`<li class="tb-m${hot?' hot':''}">`+cell(m[0],0)+cell(m[1],1)+'</li>';
  }
  h+=`<div class="tb-col"><h3>${name}</h3><ol>${li}</ol></div>`;});
 document.getElementById('tbGrid').innerHTML=h;
