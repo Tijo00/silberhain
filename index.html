@@ -56,7 +56,7 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 <div class="sprog" id="sprog" aria-hidden="true"></div>
 <nav class="top"><div class="scroll">
 <a class="brand" href="#start">Silberhain</a>
-<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#karte">Karte</a><a href="#neumond">Neumond-Nacht</a><a href="#akademie">Akademie-Ränge</a><a href="#charaktere">Alle Charaktere</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
+<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#karte">Karte</a><a href="#akademie">Akademie-Ränge</a><a href="#charaktere">Alle Charaktere</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a>
 </div></nav>
 
 <style>
@@ -1014,12 +1014,6 @@ section.band h2.lit{animation:h2glow 1.4s ease .1s}
 </div>
 <div class="plist" id="plist"></div>
 <p class="mnote">Die Karte ist eine Skizze. Sicher ist: Vom Bootssteg führt ein Uferweg durchs Schilf zum Nordufer (etwa 2 Stunden zu Fuß), zur Ruine kann man auch rudern, und man kann einmal um den See laufen. Wo die Gebäude genau stehen und in welcher Reihenfolge jemand wo war, ist teils geschätzt. Bergenlowe, Sichelhain und die Fn-Zone liegen weit weg, die Richtung ist unbekannt.</p>
-</div></section>
-
-<section class="band" id="neumond"><div class="wrap">
-<h2>Die Neumond-Nacht: Was passiert ist</h2>
-<p class="lede">Die Nacht, in der die Ketten am schwächsten waren, und wie es an jedem Ort ausging.</p>
-<div class="places" id="places"></div>
 </div></section>
 
 <style>
@@ -2455,7 +2449,7 @@ const places=[
  {t:'Auf dem See',c:C.wurzel,s:'Timo gegen Thorne',l:['Boot gekentert, Thorne auf 0 TP','Eidbrecher liegt auf dem Seegrund','Fennick und Pim gerettet']},
  {t:'Dorf Bergenlowe',c:C.npc,s:'Timos Heimat, jetzt sein Grund',l:['7 Reiter unter Hauptmann Gerrit Kalk','Befehl von Lady Varnhold: das Dorf als Pfand halten','Timos Familie lebt']}
 ];
-document.getElementById('places').innerHTML=places.map(p=>`<div class="place" style="--c:${p.c}"><h3>${esc(p.t)}</h3><div class="t">${esc(p.s)}</div><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+if(document.getElementById('places'))document.getElementById('places').innerHTML=places.map(p=>`<div class="place" style="--c:${p.c}"><h3>${esc(p.t)}</h3><div class="t">${esc(p.s)}</div><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Kestra','Zwei Kurzschwerter, im Turnier von Timo besiegt',3],['Brann','Thorne-Anhänger, disqualifiziert und von Timo besiegt',3],['Timo','Die Gang',2,1],['Louiss','Die Gang',2,1],['Maxi','Die Gang · Sigma-Champion',2,1],['Marc','Die Gang',2,1]];
 document.getElementById('ranks').innerHTML=ranks.map(([n,d,s,us])=>`<div class="rk"><div><div class="nm">${esc(n)}</div><div class="ds">${esc(d)}</div></div><div class="b"><i class="${us?'us':''}" style="width:${s/7*100}%"></i></div><div class="st">${'★'+s}</div></div>`).join('');
