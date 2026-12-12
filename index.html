@@ -764,7 +764,7 @@ section.band h2.lit{animation:h2glow 1.4s ease .1s}
 #stats tbody tr:hover,#storystats tbody tr:hover,#wuerfel tbody tr:hover,#akademie tbody tr:hover{background:rgba(242,193,78,.07);box-shadow:inset 3px 0 0 #f2c14e}
 #stats tbody tr:first-child,#storystats tbody tr:first-child{background:linear-gradient(90deg,rgba(242,193,78,.16),transparent 70%);box-shadow:inset 3px 0 0 #f2c14e;animation:toprow 3s ease-in-out infinite}
 @keyframes toprow{50%{background:linear-gradient(90deg,rgba(242,193,78,.26),transparent 80%)}}
-#stats tbody tr:first-child td:first-child::before,#storystats tbody tr:first-child td:first-child::before{content:"👑";margin-right:6px;display:inline-block;animation:crown 2.4s ease-in-out infinite}
+table.crown tbody tr:first-child td:first-child::before{content:"👑";margin-right:6px;display:inline-block;animation:crown 2.4s ease-in-out infinite}
 @keyframes crown{50%{transform:translateY(-3px) rotate(-8deg)}}
 .hbar .t i{position:relative;overflow:hidden;box-shadow:0 0 10px color-mix(in srgb,currentColor 0%,transparent)}
 .hbar .t i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:barshine 3.2s ease-in-out infinite}
@@ -3822,5 +3822,8 @@ requestAnimationFrame(loop);
 <script>(()=>{const b=document.getElementById('mapFs'),m=document.getElementById('mapBox');if(!b||!m)return;const t=on=>{m.classList.toggle('big',on);m.parentElement.classList.toggle('fsopen',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✕ Schließen':'⛶ Vollbild';document.body.style.overflow=on?'hidden':''};b.addEventListener('click',()=>t(!m.classList.contains('big')));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('big'))t(false)})})();</script>
 <script>
 {const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target;if(!e.isIntersecting&&t.querySelector('.replay:not([hidden])'))return;t.classList.toggle('offscreen',!e.isIntersecting)}),{rootMargin:'150px 0px'});document.querySelectorAll('section,header').forEach(s=>io.observe(s));const io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offscreen',!e.isIntersecting)),{rootMargin:'100px 0px'});const obs2=()=>document.querySelectorAll('article.card,.mo,.ch,.stage,svg.radar,.tower').forEach(el=>{if(!el.__io){el.__io=1;io2.observe(el)}});obs2();setTimeout(obs2,1500);new MutationObserver(()=>{clearTimeout(window.__obT);window.__obT=setTimeout(obs2,300)}).observe(document.body,{childList:true,subtree:true});}
+</script>
+<script>
+document.querySelectorAll('#stats table,#storystats table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());if((h[0]==='#'&&h.includes('Schaden'))||h.includes('Gerettet / befreit'))t.classList.add('crown')});
 </script>
 </body>
