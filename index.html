@@ -2547,7 +2547,7 @@ const places=[
 ];
 if(document.getElementById('places'))document.getElementById('places').innerHTML=places.map(p=>`<div class="place" style="--c:${p.c}"><h3>${esc(p.t)}</h3><div class="t">${esc(p.s)}</div><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
-const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Kestra','Zwei Kurzschwerter, im Turnier von Timo besiegt',3],['Brann','Thorne-Anhänger, disqualifiziert und von Timo besiegt',3],['Timo','Die Gang',2,1],['Louiss','Die Gang',2,1],['Maxi','Die Gang · Sigma-Champion',2,1],['Marc','Die Gang',2,1]];
+const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Thalia Nachtfeder','Schattentänzerin, bringt Timo den Mitläufer bei',4],['Kestra','Zwei Kurzschwerter, führt gegen Marc 2:1',3],['Kael Varnhold','Lehrte Marc die Varnhold-Drehung',3],['Brann','Thorne-Anhänger, disqualifiziert und von Timo besiegt',3],['Timo','Die Gang · seit 20.12.',3,1],['Maxi','Die Gang · Sigma-Champion, 2/5 zum nächsten Stern',3,1],['Marc','Die Gang · seit 16.12.',3,1],['Louiss','Die Gang',2,1]];
 document.getElementById('ranks').innerHTML=ranks.map(([n,d,s,us])=>`<div class="rk"><div><div class="nm">${esc(n)}</div><div class="ds">${esc(d)}</div></div><div class="b"><i class="${us?'us':''}" style="width:${s/7*100}%"></i></div><div class="st">${'★'+s}</div></div>`).join('');
 
 // ---------- Karte ----------
