@@ -2201,8 +2201,28 @@ const FIGDEF={
   back:'',item:`<g class="itm"><path d="M184,170 L190,20 L196,170Z" fill="#dfe6f0"/><path d="M190,24 L190,166" stroke="#9aa6ba" stroke-width="1"/><rect x="176" y="168" width="28" height="6" rx="2" fill="#8a6a2a"/><rect x="186" y="174" width="8" height="20" rx="2" fill="#4a3a22"/>`+`<path class="blade" d="M184,166 C176,120 196,90 186,40 C200,70 204,120 196,166Z" fill="#ff6a3d" opacity=".75"/></g>`,
   armR:'down',armL:'up',fx:'',front:`<path d="M104,140 h32 v70 l-16,10 -16,-10Z" fill="#b8321e"/><path d="M120,150 c-6,8 -6,16 0,22 c6,-6 6,-14 0,-22Z" fill="#ffb84a"/>`}
 };
+
+// ---------- Timos Rüstung (aus Bergenlowe) ----------
+let TARM=false;try{TARM=localStorage.getItem('timoArmor')==='1'}catch(_){}
+const TIMO_ARMOR=()=>{const t=FIGDEF.timo;let o=t.outfit
+ .replace('fill="#e8e0cf"','fill="#1b1a21"').split('stroke="#cfc4ad"').join('stroke="#0c0b10"')
+ .replace('<path d="M110,107 L120,130 L130,107Z" fill="url(#sk-ID)"/>','<path d="M110,107 L120,130 L130,107Z" fill="#141318"/>')
+ .replace('fill="#3a3346"/>','fill="#18171d"/>').replace('fill="#e4dfd4"/>','fill="#24222a"/>').replace('stroke="#8a8478" stroke-width="3"/>','stroke="#3c3f49" stroke-width="3"/>').replace('<path d="M90,350 h26 v8 h-26Z M124,350 h26 v8 h-26Z" fill="#4a4258"/>','<path d="M90,350 h26 v8 h-26Z M124,350 h26 v8 h-26Z" fill="#2a2a32"/>');
+ const sc=[];for(let r=0;r<6;r++)for(let k=0;k<6;k++){const x=95+k*9+(r%2?4.5:0),y=134+r*11;if(x>146)continue;sc.push(`<path d="M${x-4.5},${y} q4.5,8 9,0" fill="#3c3f49" stroke="#101016" stroke-width="1"/><path d="M${x-2.5},${y+2} q2.5,3 5,0" stroke="#6a707e" stroke-width=".8" fill="none"/>`)}
+ const knee=`<path d="M94,282 q9,-8 18,0 l-2,14 q-7,4 -14,0Z M128,282 q9,-8 18,0 l-2,14 q-7,4 -14,0Z" fill="#33363f" stroke="#0e0e13" stroke-width="1.2"/>`;
+ const plates=[0,1,2].map(i=>`<path d="M${78+i*1.5},${118+i*9} q11,-9 22,-2 l-1,9 q-10,-5 -20,2Z" fill="#3a3d47" stroke="#0e0e13" stroke-width="1.1"/><path d="M${162-i*1.5},${118+i*9} q-11,-9 -22,-2 l1,9 q10,-5 20,2Z" fill="#3a3d47" stroke="#0e0e13" stroke-width="1.1"/>`).join('');
+ o=o.replace('<path class="gchain"',`<g class="tarm-sc">${sc.join('')}</g>${knee}<path class="gchain"`)+plates;
+ const mask=`<g class="tmask"><path d="M99,58 C100,48 140,48 141,58 L143,76 C143,90 133,99 120,100 C107,99 97,90 97,76Z" fill="#2b2930" stroke="#0b0a0e" stroke-width="1.4"/>
+ <path d="M102,58 C108,52 132,52 138,58" stroke="#55525e" stroke-width="1.6" fill="none"/><path d="M120,50 v12" stroke="#0b0a0e" stroke-width="1.2"/>
+ <path d="M103,72 C103,64 118,64 118,72 C118,78 104,79 103,72Z M122,72 C122,64 137,64 137,72 C136,79 122,78 122,72Z" fill="#050407"/>
+ <g class="eyes"><ellipse class="eg" cx="111" cy="72" rx="2.6" ry="1.9" fill="#ffd36b"/><ellipse class="eg" cx="129" cy="72" rx="2.6" ry="1.9" fill="#ffd36b"/></g>
+ <path d="M120,78 l-3.5,6 l3.5,2 l3.5,-2Z" fill="#050407"/><path d="M106,86 C110,94 130,94 134,86" stroke="#0b0a0e" stroke-width="1.4" fill="#1a1820"/>
+ <path d="M110,88 v4 M114,89 v5 M118,89.5 v5 M122,89.5 v5 M126,89 v5 M130,88 v4" stroke="#6a6674" stroke-width="1.1"/>
+ <path d="M99,80 l-3,2 M141,80 l3,2" stroke="#55525e" stroke-width="1.4"/></g>`;
+ const collar=`<path d="M103,98 C108,94 132,94 137,98 L139,116 C131,110 109,110 101,116Z" fill="#26242c" stroke="#0b0a0e" stroke-width="1.3"/><path d="M106,101 C112,98 128,98 134,101" stroke="#4a4752" stroke-width="1.2" fill="none"/>`;
+ return Object.assign({},t,{outfit:o,mouth:(t.mouth||'')+mask,brow:'',over:(t.over||'')+collar})};
 function FIGURE(id,inst='s'){
- const d=FIGDEF[id],ID=id+inst,dr=d.head==='d';
+ const d=(id==='timo'&&TARM)?TIMO_ARMOR():FIGDEF[id],ID=id+inst,dr=d.head==='d';
  const defs=`<defs><linearGradient id="rb-${ID}" x1="0" x2="1"><stop offset="0" stop-color="${d.robeL}"/><stop offset=".55" stop-color="${d.robe}"/><stop offset="1" stop-color="${d.robeD}"/></linearGradient><linearGradient id="sk-${ID}" x1="0" x2="1"><stop offset="0" stop-color="${d.skin}"/><stop offset="1" stop-color="${d.skinD}"/></linearGradient><linearGradient id="hg-${ID}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b2c4d"/><stop offset="1" stop-color="#6a5280"/></linearGradient><radialGradient id="og-${ID}"><stop offset="0" stop-color="#d9b8ff"/><stop offset=".5" stop-color="#7a4fb0"/><stop offset="1" stop-color="#7a4fb0" stop-opacity="0"/></radialGradient><linearGradient id="pt-${ID}" x1="0" x2="1"><stop offset="0" stop-color="#3a6fd0"/><stop offset="1" stop-color="#21468f"/></linearGradient><pattern id="ml-${ID}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="none" stroke="#9aa6ba" stroke-width="1"/></pattern></defs>`;
  const sk=`url(#sk-${ID})`,rb=d.mail?`url(#ml-${ID})`:`url(#rb-${ID})`;
  // Arme
@@ -2481,7 +2501,7 @@ function fill(id){
  document.getElementById('stgRune').innerHTML=RUNE(id+'st',s.c).replace(/^<svg[^>]*>|<\/svg>$/g,'');
  info.innerHTML=`<div class="pclass">${esc(bits[1]||'')}</div><h3 class="shim">${esc(s.name)}</h3><p class="stg-q">${esc(PQ[id])}</p><div class="badges">${bits.filter((_,i)=>i!==1).map(b=>`<span>${esc(b)}</span>`).join('')}</div>
  <div class="statrow"><div class="vitals">${[['tp',s.tp,'Trefferpunkte'],['rk',s.rk,'Rüstungsklasse'],['rank',s.rank,'Rang'],['gold',s.gold,'Gold']].map(([k,v,l])=>`<div class="vit"><svg viewBox="0 0 24 24" class="vi">${VI[k]}</svg><div><b>${esc(String(v))}</b><span>${l}</span></div></div>`).join('')}</div>${radar(s.attrs,s.c)}</div>
- <a class="pill stg-go" href="#card-${id}">Ganzes Profil ↓</a>`+(id==='louis'?lxPanel():'');
+ <a class="pill stg-go" href="#card-${id}">Ganzes Profil ↓</a>`+(id==='timo'?` <button class="pill stg-go tarm-b" aria-pressed="${TARM}">${TARM?'🧥 Rüstung ausziehen':'🛡️ Rüstung anziehen'}</button>`:'')+(id==='louis'?lxPanel():'');
  if(typeof lxFx!=='undefined'&&lxFx){lxFx.innerHTML=''}lxForm='louis';if(id==='louis')lxFill();stg.classList.toggle('lx-on',id==='louis');
  info.classList.add('stg-on');
  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
@@ -2521,7 +2541,7 @@ function lxMorph(f){if(f===lxForm||lxBusy)return;const RM=matchMedia('(prefers-r
  lxFx.innerHTML=h;stg.classList.remove('lx-in');stg.classList.add('lx-out');
  setTimeout(()=>{lxDraw();stg.classList.remove('lx-out');void stg.offsetWidth;stg.classList.add('lx-in');lxBusy=false},460);
  clearTimeout(lxFx._t);lxFx._t=setTimeout(()=>{lxFx.innerHTML='';stg.classList.remove('lx-in')},1500)}
-info.addEventListener('click',e=>{const f=e.target.closest('.lx-f');if(f){lxMorph(f.dataset.f);return}
+info.addEventListener('click',e=>{const tb=e.target.closest('.tarm-b');if(tb){TARM=!TARM;try{localStorage.setItem('timoArmor',TARM?'1':'0')}catch(_){}svg.innerHTML=FIGURE('timo','st');tb.setAttribute('aria-pressed',TARM);tb.textContent=TARM?'🧥 Rüstung ausziehen':'🛡️ Rüstung anziehen';stg.classList.remove('pow');void stg.offsetWidth;stg.classList.add('pow');clearTimeout(stg._t);stg._t=setTimeout(()=>stg.classList.remove('pow'),1500);return}const f=e.target.closest('.lx-f');if(f){lxMorph(f.dataset.f);return}
  const a=e.target.closest('.lx-a');if(a&&!lxBusy){const at=LX[lxForm].atk.find(x=>x.id===a.dataset.a);lxRun(stg,svg,lxFx,document.getElementById('lxRes'),lxForm,at)}});
 fill(cur);
 }
