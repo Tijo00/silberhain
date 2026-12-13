@@ -1213,16 +1213,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 const P={
  marc:{name:'Marc',c:C.glut,gold:9.7},
- maxi:{name:'Maxi',c:C.strom,gold:57.35},
+ maxi:{name:'Maxi',c:C.strom,gold:54.35},
  timo:{name:'Timo',c:C.schleier,gold:26.3},
  louis:{name:'Louiss',c:C.wurzel,gold:75.65,from:5},
  oliwier:{name:'Oliwier',c:C.npc,gold:12,from:2,npcFrom:5}
 };
 const PIDS=['timo','maxi','marc','louis','oliwier'];
 const ACTIVE=['timo','maxi','marc','louis'];
-const SES=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];const LAST=SES.length;
+const SES=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];const LAST=SES.length;
 // Rangfortschritt am Ende jeder Session: (Stern-1)*5 + Rangpunkte
-const RF={marc:[0,4,4,5,5,6,7,8,8,10,10,10,10,10,10,10,11],maxi:[0,1,2,3,5,5,6,7,8,10,10,10,10,12,12,13,14],timo:[0,2,2,3,5,5,6,6,6,6,7,8,8,10,10,10,10],louis:[null,null,null,null,6,6,7,7,7,7,7,7,7,7,7,7,7],oliwier:[null,2,2,3,null,null,null,null,null,null,null,null,null,null,null,null,null]};
+const RF={marc:[0,4,4,5,5,6,7,8,8,10,10,10,10,10,10,10,11,11],maxi:[0,1,2,3,5,5,6,7,8,10,10,10,10,12,12,13,14,15],timo:[0,2,2,3,5,5,6,6,6,6,7,8,8,10,10,10,10,10],louis:[null,null,null,null,6,6,7,7,7,7,7,7,7,7,7,7,7,7],oliwier:[null,2,2,3,null,null,null,null,null,null,null,null,null,null,null,null,null,null]};
 const fights=[
  {s:1,t:'Timo gegen den Schlinger',side:['timo'],opp:['Schlinger'],r:'S',d:'Tief im Labyrinth, nachdem Timo Elin erlöst hat, bringt er auch den Schlinger zu Fall.'},
  {s:1,t:'Hinterhalt am Ausgang',side:['marc','maxi','timo'],opp:['Kael','Dorn','Ysolde'],r:'S',d:'Kaels Clique lauert am Ausgang. Die Gang greift zusammen mit Hrodnas Team in zwei Gruppen an: Kael wird besiegt, Dorn gestoppt, drei Flaggen erbeutet.',k:'Grün für die Gang, Gelb für Hrodna, Blau zurück an die Zwerge'},
@@ -1280,7 +1280,8 @@ const fights=[
  {s:16,t:'Maxi gegen Harun Kohlweiß (★2, Glut)',side:['maxi'],opp:['Harun Kohlweiß'],r:'S',a:1,d:'Der Mann, der Timo mit Kälte besiegt hat. Maxi hat Initiative 22, seine giftgrüne Chromatische Kugel trifft für 17. Haruns Kälte-Kugel prallt am Schild-Zauber ab.',k:'Vier gefaltete Geschosse aus vier Richtungen, 14 Schaden: Harun liegt. Maxi: „Guter Kampf. Aber der war für Timo.“'},
  {s:17,t:'Duo: Marc & Maxi gegen Fenrel & Mossa',side:['marc','maxi'],opp:['Fenrel','Mossa'],r:'S',a:1,d:'Mossa öffnet ein Sporenfeld unter beiden, Marc wird vergiftet. Marc tritt raus und trifft Mossa mit dem Schaurigen Strahl für 11. Fenrels Ranke zieht ihn zurück in die Sporen, Marc antwortet mit Höllischer Rüge (Grad 2, 25, halbiert 12).',k:'Maxi startet das Kampflied, dann eine Feuerkugel für 25 auf Fenrel. Doppelpasch: Sie springt auf Mossa, 18. Beide liegen nach einer Runde'},
  {s:17,t:'Marc & Oliwier gegen den zweiten Kristall an Solvarys’ Kette',side:['marc','oliwier'],opp:['Infiniti-Kristall'],r:'S',a:0,d:'Bei Tag auf dem See. Der Kristall ist älter und größer, Eidbrecher streift ihn nur für 2. Oliwier trifft mit einer natürlichen 20 für 22, aber der Riss schließt sich wieder: „Ich kann ihn brechen, aber nicht töten!“',k:'Eidbrecher für 7: Reif, grauer Sand. Noch eine Kette'},
- {s:17,t:'Timo & Hrodna gegen den Kristall im Brunnen',side:['timo'],opp:['Infiniti-Kristall'],r:'S',a:0,o:'Brunnen in Bergenlowe',d:'Im Brunnen am Hang sitzt ein violetter Kristall in einem Spalt, seine Glasfäden machen den Stein grau und die Kinder krank. Timo gleitet in Hrodnas Schatten nach unten, Schattenklinge für 12. Die Fäden saugen an seiner Hand (3).',k:'Natürliche 20 mit der Schattenklinge: Der Kristall wird dunkel. Tief unten pulsiert noch etwas'}
+ {s:17,t:'Timo & Hrodna gegen den Kristall im Brunnen',side:['timo'],opp:['Infiniti-Kristall'],r:'S',a:0,o:'Brunnen in Bergenlowe',d:'Im Brunnen am Hang sitzt ein violetter Kristall in einem Spalt, seine Glasfäden machen den Stein grau und die Kinder krank. Timo gleitet in Hrodnas Schatten nach unten, Schattenklinge für 12. Die Fäden saugen an seiner Hand (3).',k:'Natürliche 20 mit der Schattenklinge: Der Kristall wird dunkel. Tief unten pulsiert noch etwas'},
+ {s:18,t:'Maxi gegen Doran Asch (★3, Glut)',side:['maxi'],opp:['Doran Asch'],r:'S',a:1,d:'Kestras Duo-Partner hat geübt: Zwei Feuerblitze, Maxi faltet zweimal weg. Vier gefaltete Geschosse zerplatzen an Dorans Schild-Zauber. Dann singt Maxi das Fessellied, Doran ist gefesselt (5).',k:'Eiskugel mit Vorteil, 22 Schaden: Doran liegt. Fünfter Sieg, Maxi wird ★4'}
 ];
 // Würfelprotokoll: [Session, Spieler, natürlicher Wurf, Ergebnis mit Bonus, SG/RK, Wofür, Erfolg]
 const dice=[
@@ -1622,9 +1623,16 @@ const dice=[
  [17,'timo',20,25,13,'Schattenklinge, zweiter Stoß (Vorteil: 13/20)',1],
  [17,'marc',19,21,13,'Eidbrecher zweihändig gegen den See-Kristall',1],
  [17,'marc',12,14,13,'Eidbrecher zweihändig, der Kristall zerfällt',1],
- [17,'timo',12,15,13,'Mitläufer 3/3 bei Thalia',1]
+ [17,'timo',12,15,13,'Mitläufer 3/3 bei Thalia',1],
+ [18,'maxi',2,2,12,'Schildwall 1/3 bei Brenna',0],
+ [18,'timo',11,14,13,'Schattenfang 2/3 (Buch)',1],
+ [18,'marc',14,15,13,'Klinge und Fokus 3/3 bei Oliwier',1],
+ [18,'maxi',1,3,null,'Initiative gegen Doran (Claude)',1],
+ [18,'maxi',14,19,13,'Chromatische Kugel (Grad 2, Eis) mit Vorteil (14/5)',1]
 ].map(([s,p,n,t,sg,w,ok,shown])=>({s,p,n:shown||n,t,sg,w,ok:w.startsWith('Initiative')?null:!!ok}));
 const dmgRolls=[
+ [18,'maxi','Magisches Geschoss (gefaltet, Grad 2)','Doran Asch','4× 1W4+1',[4,3,4,1],4,16,'Alles am Schild-Zauber zerplatzt, 0 Schaden'],
+ [18,'maxi','Chromatische Kugel (Grad 2, Eis)','Doran Asch','4W8',[3,7,5,7],0,22,'Doran K.O., Maxi ★4'],
  [17,'timo','Schattenklinge','Kristall im Brunnen','2W8',[7,5],0,12,'Der Kristall schreit'],
  [17,'timo','Schattenklinge (Krit)','Kristall im Brunnen','2W8',[1,5],0,6,'Licht aus'],
  [17,'marc','Eidbrecher (zweihändig)','Infiniti-Kristall','1W10',[2],0,2,'Nur ein Fleck Reif'],
@@ -1715,6 +1723,7 @@ const dmgRolls=[
 ].map(([s,p,w,z,f,r,b,t,n])=>({s,p,w,z,f,r,b,t,n,sides:+(f.match(/W(\d+)/)||[0,6])[1]}));
 const crits=dice.filter(d=>d.n===20||d.n===1).map(d=>({s:d.s,p:d.p,v:d.n,w:d.w}));
 const hits=[
+ ['maxi','Chromatische Kugel (Grad 2, Eis)','Doran Asch',22,18],
  ['timo','Schattenklinge','Kristall im Brunnen',12,17],['marc','Eidbrecher','Infiniti-Kristall',7,17],
  ['maxi','Chromatische Kugel (Grad 2, Feuer)','Fenrel',25,17],['maxi','Chromatische Kugel (Sprung, Feuer)','Mossa',18,17],['marc','Höllische Rüge (Grad 2)','Fenrel',12,17],['marc','Schauriger Strahl','Mossa',11,17],
  ['maxi','Chromatische Kugel (Grad 2, Gift)','Harun Kohlweiß',17,16],['maxi','Magisches Geschoss (gefaltet, Grad 2)','Harun Kohlweiß',14,16],
@@ -2384,16 +2393,16 @@ const sheets=[
   skills:['Tiergestalt (bis Wolf/Panther/Wildschwein)','Spinnenklettern (neu)','Dornenwuchs (neu)','Wunden heilen','Verstricken','Feenfeuer','Gutbeeren','Donnerwelle','Giftresistenz'],
   items:'Eschenstab, Heilerausrüstung, Brief von Tobias, Messingschuppe von Solvarys, Thessis Seekarte, 2× Kiemenkraut',
   threads:['Heilmittel gegen die Infiniti-Krankheit für Bruder Tobias','Das Infiniti-Mal reicht jetzt bis knapp unter den Ellbogen. Orvin: „Wenn es den Ellbogen erreicht, sofort melden.“','Orvins Forschung 1/7 Tage, jeden Abend messen lassen','Noch eine Kette: Marc hat am 21. und 23.12. mit Eidbrecher zwei Kristalle zerschnitten. Unter Solvarys bewegt sich ein riesiger Schatten','Die Messingschuppe soll er Oliwier zeigen','Im Moor hinter dem Wurzel-Turm atmet etwas Riesiges im Wasser']},
- {name:'Maxi Sternweber',sub:'Lunari · Magier (Raum) Stufe 3 · Turm der Strömung · 17 J.',c:C.strom,tp:'17',rk:12,rank:'★3 · 4/5',gold:'57 GM 3 SM',
+ {name:'Maxi Sternweber',sub:'Lunari · Magier (Raum) Stufe 3 · Turm der Strömung · 17 J.',c:C.strom,tp:'17',rk:12,rank:'★4 · 0/5',gold:'54 GM 3 SM',
   attrs:[['INT',3],['GES',2],['WEI',1],['KON',1],['STR',0],['CHA',0]],
   atk:'Magisches Geschoss 3× 1W4+1 · Raumriss 2W10 (18 m) · Schockgriff 1W8 · Speer der Rückkehr W20+2, 1W6+1',
-  skills:['Sigma-Champion','Schlucken (neu)','Schild geübt (neu)','Leichte Rüstung 8/10','Nähte spüren','Sekundenschnitt','Echolied','Gestauchter Raum','Segnen','Schlaf','Raum lesen','Ankerpunkt','Kampflied','Fessellied','Giftspritzer','Nebelschritt','Magierrüstung','Raumfalte 12 m','Reaktionsfalte 3×','Gemeinsame Falte','Gefaltetes Geschoss','Wunden heilen','Schild','Donnerwelle','Mondlied der Klarheit'],
+  skills:['Sigma-Champion','Schlucken (neu)','Schild geübt (neu)','Leichte Rüstung geübt','Nähte spüren','Sekundenschnitt','Echolied','Gestauchter Raum','Segnen','Schlaf','Raum lesen','Ankerpunkt','Kampflied','Fessellied','Giftspritzer','Nebelschritt','Magierrüstung','Raumfalte 12 m','Reaktionsfalte 3×','Gemeinsame Falte','Gefaltetes Geschoss','Wunden heilen','Schild','Donnerwelle','Mondlied der Klarheit'],
   items:'Silberner Speer der Rückkehr, Mondamulett, Lioras Liederbuch, Klangkristall, Schriftrolle Unsichtbarkeit (Sternentau und Heiltrank beim Turnier verbraucht), Becherhenkel (glatte Kante), Dunkelblauer Schild (Muster folgt 25.12.), Rucksack wird zu Gürteltaschen (Runa, 25.12.), Zettel „Ein Leser“ (geöffnet, Wasserzeichen: zwei Kreise mit Bogen). Bei Runa bestellt: beschlagenes Leder, dunkelblau mit dunkelorangen Raumzeichen (55 GM, 15 angezahlt, fertig 25.12.)',
   threads:['Merrit Tellwyn, blinde Nachtarchivarin: Ihr Urgroßvater schliff Gläser, die sehen, was hinter Dingen liegt. Erste Aufgabe: Finde eins von drei Dingen in der Akademie, die nicht sind, was sie scheinen. Mit Hinsehen, nicht mit Magie. Raten zählt nicht','Merrit über den Schlund: Er zieht alles hinein außer dem, was ihn rief. Bei Lunari steht in einer Fußnote: „kehrt die Richtung um“. Kein Zauber für Schüler','Unter dem Lesepult in der Bibliothek liegt eine Naht. Sie hat auf Maxis Summen geantwortet','Raumwesen sehen kein Licht, sie spüren Gewicht. Nähte ziehen sie an. Lunari nennen sie „die Stillen hinter dem Mond“','★3 4/5: noch ein Sieg bis ★4','Brenna: leichte Rüstung 8/10, danach Schildwall (3 Lektionen)','Halvard weiß von der Zeitmagie: „Ich melde es nicht. Heute.“','Markenzeichen-Zauber: hat mit Zeit zu tun. Langzeitziel: Zeit-Anker']},
  {name:'Marc Eggerhard',sub:'Hochelf · Hexenmeister Stufe 3 · Turm der Glut · 80 J. (sieht aus wie 18)',c:C.glut,tp:'21',rk:14,rank:'★3 · 1/5',gold:'9 GM 7 SM',
   attrs:[['CHA',3],['GES',2],['KON',1],['INT',1],['WEI',0],['STR',0]],
   atk:'Schauriger Strahl 1W10+3 (36 m) · Hexenpfeil (Grad 2) 2W12 · Eidbrecher W20+2 (geübt), 1W8 (zweihändig 1W10)',
-  skills:['Varnhold-Drehung','Klinge und Fokus 2/3','Eid: den Namen Eggerhard reinwaschen','Hexenfluch +1W6','Höllische Rüge 2W10','Hexenpfeil','Spiegelbilder','Qualvoller Strahl','Maske der vielen Gesichter','Kleine Illusion'],
+  skills:['Varnhold-Drehung','Klinge und Fokus (neu)','Eid: den Namen Eggerhard reinwaschen','Hexenfluch +1W6','Höllische Rüge 2W10','Hexenpfeil','Spiegelbilder','Qualvoller Strahl','Maske der vielen Gesichter','Kleine Illusion'],
   items:'Eidbrecher (Aldrics Schwert), beschlagenes Leder von Hilde (RK 14), Rabe Mortis, schwarzer Stab mit rotem Stein, Siegelring der Eggerhards, Ring der Wärme, Notfallstein, Flüsterblatt',
   threads:['Solvarys: zweiten Kristall am 23.12. bei Tag zerschnitten, noch EINE Kette. „Die letzte hängt nicht an einem Haken. Sie geht nach unten. Tiefer als der See.“','Eidbrecher hat jetzt einen Ledergriff von Runa. Die Kälte beißt nicht mehr. Aldric: „Du hast mich weggegeben. Eine Nacht.“','Klinge und Fokus 2/3 bei Oliwier, noch einmal. Plan: Kämpfer ab Stufe 4','Duo mit Maxi gegen Fenrel & Mossa gewonnen: ★3 1/5','Hilde: Die Rektorin stand selbst neben den neuen Gittern im Westflügel und fasste jeden Stab an','Fuhrmann: Auf dem Fluss singt nachts eine Frau','Aldrics Augen schauen zur siebten Statue: glattes Gesicht, Namensplatte abgeschliffen, Hände leer','Brief nach Hause: Antwort um den 24.12.']},
  {name:'Oliwier',sub:'Drachenblütiger (Messing) · Klingenmagier · Turm der Glut · jetzt NSC',c:C.npc,tp:'20',rk:17,rank:'NSC',gold:'12 GM',
@@ -2620,7 +2629,7 @@ const places=[
 ];
 if(document.getElementById('places'))document.getElementById('places').innerHTML=places.map(p=>`<div class="place" style="--c:${p.c}"><h3>${esc(p.t)}</h3><div class="t">${esc(p.s)}</div><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
-const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Thalia Nachtfeder','Schattentänzerin, bringt Timo den Mitläufer bei',4],['Kestra','Zwei Kurzschwerter, führt gegen Marc 2:1',3],['Kael Varnhold','Lehrte Marc die Varnhold-Drehung',3],['Brann','Thorne-Anhänger, disqualifiziert und von Timo besiegt',3],['Timo','Die Gang · seit 20.12.',3,1],['Maxi','Die Gang · Sigma-Champion, 4/5: noch ein Sieg bis ★4',3,1],['Marc','Die Gang · seit 16.12.',3,1],['Louiss','Die Gang',2,1]];
+const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Thalia Nachtfeder','Schattentänzerin, bringt Timo den Mitläufer bei',4],['Kestra','Zwei Kurzschwerter, führt gegen Marc 2:1',3],['Kael Varnhold','Lehrte Marc die Varnhold-Drehung',3],['Brann','Thorne-Anhänger, disqualifiziert und von Timo besiegt',3],['Timo','Die Gang · seit 20.12.',3,1],['Maxi','Die Gang · Sigma-Champion, seit 24.12. ★4',4,1],['Marc','Die Gang · seit 16.12.',3,1],['Louiss','Die Gang',2,1]];
 document.getElementById('ranks').innerHTML=ranks.map(([n,d,s,us])=>`<div class="rk"><div><div class="nm">${esc(n)}</div><div class="ds">${esc(d)}</div></div><div class="b"><i class="${us?'us':''}" style="width:${s/7*100}%"></i></div><div class="st">${'★'+s}</div></div>`).join('');
 
 // ---------- Karte ----------
