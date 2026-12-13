@@ -102,7 +102,7 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 <header class="hero" id="start"><div class="wrap">
 <h1>Die Akademie von Silberhain</h1>
 <p class="sub">Die Chronik der Gang: Storyline, Charaktere, Werte und die Frage, wer von euch wirklich der Beste ist.</p>
-<div class="meta"><span class="tag">Stand: nach Session 15 (21.12.)</span><span class="tag">Alle vier jetzt Stufe 3</span><span class="tag">Noch 3 Ketten</span><span class="tag">Spielleiter: Claude</span></div>
+<div class="meta"><span class="tag">Stand: nach Session 16 (22.12.)</span><span class="tag">Alle vier jetzt Stufe 3</span><span class="tag">Noch 2 Ketten</span><span class="tag">Spielleiter: Claude</span></div>
 <div class="hero3d" id="h3"><div class="h3-cam"><img src="img/akademie_ink.webp" alt="Die Akademie von Silberhain bei Nacht: 3D-Render in Blender mit gezeichneten Umrisslinien, vier leuchtende Türme mit gezeichneter Aura, ein Magiekreis auf dem See" width="1920" height="820">
 <svg class="h3-aura" viewBox="0 0 1920 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><radialGradient id="auMoon"><stop offset=".35" stop-color="#f6e7b0" stop-opacity=".55"/><stop offset="1" stop-color="#f6e7b0" stop-opacity="0"/></radialGradient>
@@ -639,7 +639,7 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 </style>
 <section class="band" id="gang"><div class="wrap">
 <h2>Die Gang</h2>
-<p class="lede">Benannt nach Maxis berühmtem Satz „Ich und meine Gang werden dich beschützen“. Werte aus den Charakterbögen, Stand Session 15 (21.12.). Wähl oben einen Charakter. Tipp: Drück auf die Figur oder ein Porträt für das Power-up.</p>
+<p class="lede">Benannt nach Maxis berühmtem Satz „Ich und meine Gang werden dich beschützen“. Werte aus den Charakterbögen, Stand Session 16 (22.12.). Wähl oben einen Charakter. Tipp: Drück auf die Figur oder ein Porträt für das Power-up.</p>
 <div class="stage" id="stage"><div class="stg-tabs" id="stgTabs" role="tablist" aria-label="Charakter wählen"></div>
 <div class="stg-main"><button class="stg-fig" id="stgFig" aria-label="Power-up"><i class="beam"></i><div class="fxl" id="stgFx" aria-hidden="true"></div><svg class="stg-rune" viewBox="0 0 200 200" aria-hidden="true" id="stgRune"></svg><svg class="figsvg big" id="stgSvg" viewBox="22 0 196 400" role="img"></svg><svg class="lx-fx" id="lxFx" viewBox="22 0 196 400" aria-hidden="true"></svg><i class="burst"></i><span class="stg-hint">Antippen für Power-up · Ziehen zum Drehen</span></button><button class="stg-turn l" id="stgL" aria-label="Figur nach links drehen">⟲</button><button class="stg-turn r" id="stgR" aria-label="Figur nach rechts drehen">⟳</button><span class="stg-deg" id="stgDeg" aria-hidden="true">0°</span>
 <div class="stg-info" id="stgInfo" aria-live="polite"></div></div></div>
@@ -1056,7 +1056,7 @@ table.crown tbody tr:first-child td:first-child::before{content:"👑";margin-ri
 <div class="csearch"><input id="cSearch" type="search" placeholder="Name, Volk oder Turm suchen …" aria-label="Charakter suchen"></div>
 <div class="fcount" id="cCount"></div>
 <div class="cgrid" id="cList"></div>
-<p class="formula">Nur was eure Charaktere selbst erlebt oder erfahren haben. Stand: Session 15 (21.12.).</p>
+<p class="formula">Nur was eure Charaktere selbst erlebt oder erfahren haben. Stand: Session 16 (22.12.).</p>
 </div></section>
 
 <style>
@@ -1204,7 +1204,7 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 <div class="towers" id="towers"></div>
 </div></section>
 
-<footer><div class="wrap">Chronik der Kampagne „Akademie von Silberhain“ · Stand Session 15, 21.12. im Spiel (10.12.2026) · Nur Wissen, das die Gang selbst erlebt hat, keine Spielleiter-Geheimnisse.</div></footer>
+<footer><div class="wrap">Chronik der Kampagne „Akademie von Silberhain“ · Stand Session 16, 22.12. im Spiel (10.12.2026) · Nur Wissen, das die Gang selbst erlebt hat, keine Spielleiter-Geheimnisse.</div></footer>
 
 <script>
 {
@@ -2560,7 +2560,7 @@ const places=[
 ];
 if(document.getElementById('places'))document.getElementById('places').innerHTML=places.map(p=>`<div class="place" style="--c:${p.c}"><h3>${esc(p.t)}</h3><div class="t">${esc(p.s)}</div><ul>${p.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
-const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Thalia Nachtfeder','Schattentänzerin, bringt Timo den Mitläufer bei',4],['Kestra','Zwei Kurzschwerter, führt gegen Marc 2:1',3],['Kael Varnhold','Lehrte Marc die Varnhold-Drehung',3],['Brann','Thorne-Anhänger, disqualifiziert und von Timo besiegt',3],['Timo','Die Gang · seit 20.12.',3,1],['Maxi','Die Gang · Sigma-Champion, 2/5 zum nächsten Stern',3,1],['Marc','Die Gang · seit 16.12.',3,1],['Louiss','Die Gang',2,1]];
+const ranks=[['Aurelian Dusk','Kommentator beim Sigma-Turnier, nennt Maxi „Frosch“',7],['Varrok Glutschuppe','„Der Drache“, roter Drachenblütiger',5],['Seris','Händlerin mit Klangkristallen & Dämonenglöckchen',5],['Thalia Nachtfeder','Schattentänzerin, bringt Timo den Mitläufer bei',4],['Kestra','Zwei Kurzschwerter, führt gegen Marc 2:1',3],['Kael Varnhold','Lehrte Marc die Varnhold-Drehung',3],['Brann','Thorne-Anhänger, disqualifiziert und von Timo besiegt',3],['Timo','Die Gang · seit 20.12.',3,1],['Maxi','Die Gang · Sigma-Champion, 3/5 zum nächsten Stern',3,1],['Marc','Die Gang · seit 16.12.',3,1],['Louiss','Die Gang',2,1]];
 document.getElementById('ranks').innerHTML=ranks.map(([n,d,s,us])=>`<div class="rk"><div><div class="nm">${esc(n)}</div><div class="ds">${esc(d)}</div></div><div class="b"><i class="${us?'us':''}" style="width:${s/7*100}%"></i></div><div class="st">${'★'+s}</div></div>`).join('');
 
 // ---------- Karte ----------
@@ -2748,6 +2748,11 @@ const REL={Gang:C.gold,Verbündet:C.wurzel,Feind:'#ff7a7a',Neutral:C.npc,Unklar:
 const CHARS=[
  ['Wendel','Mächte & Außenwelt','Mensch, grauer Mantel, ~40','','','Feind?','Zählte Bergenlowe','Sitzt seit zwei Tagen im Wirtshaus von Bergenlowe und zählt: Männer, Waffen, Brunnen. Bringt Grüße von Kaels Mutter. Gibt Timo eine Seite aus seinem Notizbuch und hält Abstand zu Mirelle. „Mich werden Sie nicht wiedersehen.“'],
  ['Grieß','Mächte & Außenwelt','Mensch, Schmied von Bergenlowe','','','Verbündet','Timos Schmied','Hat Timos Rüstung und Maske geschmiedet, drei Nächte ohne Schlaf. Sagt zu Kael: „Als einer von Bergenlowe trägst du Holz wie alle anderen.“ Sein Sohn Jonte will Speerträger werden.'],
+ ['Der Vogt von Bergenlowe','Mächte & Außenwelt','Mensch, Timos Vater','','','Verbündet','Gab Kael die Hand','Hörte Kaels Entschuldigung vor dem ganzen Dorf und schlug ein: „Du zahlst mit Arbeit.“',16],
+ ['Timos Mutter','Mächte & Außenwelt','Mensch, Bergenlowe','','','Verbündet','Bringt die hustenden Kinder zu Mirelle','Stellte Kael wortlos einen Becher hin. Am 23.12. bringt sie die Kinder zu Mirelles Husten-Tee.',16],
+ ['Jonte','Mächte & Außenwelt','Mensch, Grieß’ Sohn','','','Verbündet','Will Speerträger werden','Meldet sich mit den Zwillingen Hal und Berti und drei anderen als Speerträger. Hrodna: „Zwei taugen was.“',16],
+ ['Witwe Marthe','Mächte & Außenwelt','Mensch, Gerberhaus in Bergenlowe','','','Neutral','Hat ein altes Buch auf dem Dachboden','Auf ihrem Dachboden liegt ein altes Buch mit komischen Zeichen. Timo darf es sich am 23.12. ansehen, wenn es hell ist.',16],
+ ['Ein Leser','Mächte & Außenwelt','Unbekannt, schreibt mit grünlicher Tinte','','','Unklar','Wartet in der dunklen Bibliothek','Schrieb Maxi den versiegelten Zettel: „Augen kann man trainieren. Man kann sie auch schleifen. Frag nach dem Nachlass Tellwyn.“ Wasserzeichen: zwei Kreise mit Bogen. Antwortet per Papiervogel: Bibliothek, wenn die Lampen gelöscht werden. Ohne Licht, ohne Freunde.',16],
  ['Marc Eggerhard','Die Gang','Hochelf, Hexenmeister · 80 Jahre','Glut','★3','Gang','Stufe 3. Eid geschworen, Eidbrecher erwacht. Lernt bei Oliwier','Nachfahre von Aldric Eggerhard, hört dessen Stimme. Varnhold will ihn lebend, weil sein Blut Aldrics Kette öffnet.',1],
  ['Maxi Sternweber','Die Gang','Lunari, Magier (Raum) · 17','Strömung','★3','Gang','Stufe 3. Sekundenschnitt, Echolied und Gestauchter Raum gelernt','Adoptivsohn von Halvard, Sohn der Mondsängerin Liora. Aurelians „Frosch“.',1],
  ['Timo Joel Bergenlowe','Die Gang','Tiefling, Magier (Schatten) · 17','Schleier','★3','Gang','Stufe 3, frisch ★3. Reist am 21.12. nach Bergenlowe','Dorfkind aus Bergenlowe, will reich werden. Leitet mit Lomm das Sigma-Turnier.',1],
@@ -2797,7 +2802,7 @@ const CHARS=[
  ['Borak Eisenzahn','Schüler','Zwerg, Hammer und Schild','Glut','★4','Neutral','','„Ein Kühlschrank mit Bart“ (Aurelian). Höflich: „Kleiner. Nichts Persönliches.“ Maxi ließ ihn schweben und dann fallen.',9],
  ['Thalia Nachtfeder','Schüler','Schattentänzerin, Illusionen','Schleier','★4','Verbündet','Lehrt Timo Mitläufer (2/3), reitet mit nach Bergenlowe','Machte Timo im Turnier blind und verlor trotzdem: „Der hat sich bewegt, bevor du’s getan hast.“ Bringt ihm jetzt Schattentanz bei, im Tausch gegen das Finden ohne Augen, in dem sie schlecht ist. Nach Timos zweiter 20: „Das hat bei mir zwei Monate gedauert.“',9],
  ['Selene Quell','Schüler','Strömungsmagierin','Strömung','★4','Neutral','','Timos Halbfinal-Gegnerin. Er gewann mit einem einzigen Trefferpunkt.',9],
- ['Harun Kohlweiß','Schüler','Breit, rußschwarze Finger','Glut','★2','Neutral','','Sah Timos Kampf gegen Dario und warf dann statt Feuer eine Kugel aus Kälte: Timo K.O. vor dem ersten Zug. „Kälte, Dämon. Merk’s dir.“',12],
+ ['Harun Kohlweiß','Schüler','Breit, rußschwarze Finger','Glut','★2','Neutral','','Sah Timos Kampf gegen Dario und warf dann statt Feuer eine Kugel aus Kälte: Timo K.O. vor dem ersten Zug. „Kälte, Dämon. Merk’s dir.“ Am 22.12. lag er nach zwei Zügen gegen Maxi: „Sag dem Dämon, er kann sich die Revanche abholen. Wenn er sich traut, ohne dich.“',12],
  ['Sten Hollerbach','Schüler','Kampfstab, Brennende Hände','Glut','★2','Neutral','','Hält den Stab mit links. Rannte auf Maxi zu, aber die Reaktionsfalte ließ seine Flammen ins Leere gehen. Eine Eiskugel für 18 legte ihn um.',14],
  ['Ruben Fass','Schüler','Wasserpeitsche, Nebel','Strömung','★2','Neutral','','Verliert oft und gibt schnell auf. Versteckte sich vor Timo in einer Nebelwolke, ein Strahl der Krankheit fand ihn trotzdem: „Ich geb auf.“',14],
  ['Meisterin Runa Esse','Lehrer & Akademie','Zwergin, Akademieschmiede','Glut','','Neutral','Will Eidbrecher über Nacht für einen Ledergriff','Steht in der Schmiede hinter dem Glut-Turm, ihr Kühltrog zischt beim Eidbrecher. Der Griff aus Reif ist jünger als die Klinge, „draufgefroren“. Darunter sieben Kerben, eine davon absichtlich durchgeschnitten.',14],
@@ -2849,11 +2854,12 @@ const ICN={"hand": ["M17 44V27", "M17 27V11a3 3 0 0 1 6 0v13", "M23 22V7a3 3 0 0
 const icon=(k,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 48 48" aria-hidden="true">${(ICN[k]||[]).map((d,i)=>`<path pathLength="1" style="--i:${i}" d="${d}"/>`).join("")}</svg>`;
 const TIER={L:'Legendär',E:'Episch',S:'Selten'};
 const moments=[
- {r:'L',p:'timo',s:16,b:'18',roll:16,ic:'sword',t:'Der Grundherr kommt heim',k:'Timo reitet stehend auf dem Pferd in Bergenlowe ein, Schattenmantel um die Schultern, Schattenklinge in den Himmel. Grieß übergibt Rüstung und Maske.',d:'Mit der Maske auf liegt sein Schatten zum ersten Mal genau im Takt. Mirelle: „Er hat aufgehört zu warten. Ich weiß nicht, ob das gut ist.“',q:['„Ich bin endlich wieder zuhause! Und das jetzt sogar als Grundherr!“','Timo']},
- {r:'E',p:'timo',s:16,b:'16',ic:'hand',t:'Grau, weil man es nicht sieht',k:'Einsicht 16 gegen Wendel: Nach ihm kommt jemand anderes. Er reißt eine Seite aus seinem Notizbuch.',d:'31 Männer, keine Waffen, der Grundherr trägt Maske. Und über die Halbelfe: „siehe gesonderte Notiz“.',q:['„Gelb. Hm.“','Wendel']},
- {r:'E',p:'maxi',s:16,b:'24',roll:19,ic:'bolt',t:'„Der war für Timo.“',k:'Giftgrüne Kugel für 17, dann vier gefaltete Geschosse aus vier Richtungen: Harun Kohlweiß liegt in zwei Zügen.',d:'Harun: „Sag dem Dämon, er kann sich die Revanche abholen. Wenn er sich traut, ohne dich.“'},
- {r:'S',p:'maxi',s:16,b:'18',ic:'chain',t:'„Nicht vor Zeugen.“',k:'Maxi wirkt Sekundenschnitt auf Halvard. Halvard widersteht, der kaputte Becher bekommt einen neuen Riss.',d:'„Ich melde es nicht. Heute. Raum lernst du bei mir. Zeit lernst du hier bei niemandem.“',q:['„Wenn du’s mir noch einmal zeigen willst, dann zeig’s mir nicht.“','Halvard']},
- {r:'S',p:'marc',s:16,b:'20',roll:19,ic:'heart',t:'Ohne Kälte',k:'Ohne den Eidbrecher bleibt Aldric stumm. Marc schläft zum ersten Mal seit Wochen ohne Kälte auf der Brust.',d:'Im Fechtbuch mit abgekratztem Wappen steht am Rand: „Die Klinge folgt dem Eid, nicht der Hand.“'},
+ {r:'L',p:'timo',s:16,b:'18',roll:16,ic:'heim16',t:'Der Grundherr kommt heim',k:'Timo reitet stehend auf dem Pferd in Bergenlowe ein, Schattenmantel um die Schultern, Schattenklinge in den Himmel. Grieß übergibt Rüstung und Maske.',d:'Mit der Maske auf liegt sein Schatten zum ersten Mal genau im Takt. Mirelle: „Er hat aufgehört zu warten. Ich weiß nicht, ob das gut ist.“',q:['„Ich bin endlich wieder zuhause! Und das jetzt sogar als Grundherr!“','Timo']},
+ {r:'E',p:'timo',s:16,b:'16',ic:'wendel16',t:'Grau, weil man es nicht sieht',k:'Einsicht 16 gegen Wendel: Nach ihm kommt jemand anderes. Er reißt eine Seite aus seinem Notizbuch.',d:'31 Männer, keine Waffen, der Grundherr trägt Maske. Und über die Halbelfe: „siehe gesonderte Notiz“.',q:['„Gelb. Hm.“','Wendel']},
+ {r:'E',p:'maxi',s:16,b:'24',roll:19,ic:'harun16',t:'„Der war für Timo.“',k:'Giftgrüne Kugel für 17, dann vier gefaltete Geschosse aus vier Richtungen: Harun Kohlweiß liegt in zwei Zügen.',d:'Harun: „Sag dem Dämon, er kann sich die Revanche abholen. Wenn er sich traut, ohne dich.“'},
+ {r:'S',p:'maxi',s:16,b:'18',ic:'zeugen16',t:'„Nicht vor Zeugen.“',k:'Maxi wirkt Sekundenschnitt auf Halvard. Halvard widersteht, der kaputte Becher bekommt einen neuen Riss.',d:'„Ich melde es nicht. Heute. Raum lernst du bei mir. Zeit lernst du hier bei niemandem.“',q:['„Wenn du’s mir noch einmal zeigen willst, dann zeig’s mir nicht.“','Halvard']},
+ {r:'S',p:'marc',s:16,b:'20',roll:19,ic:'warm16',t:'Ohne Kälte',k:'Ohne den Eidbrecher bleibt Aldric stumm. Marc schläft zum ersten Mal seit Wochen ohne Kälte auf der Brust.',d:'Im Fechtbuch mit abgekratztem Wappen steht am Rand: „Die Klinge folgt dem Eid, nicht der Hand.“'},
+ {r:'S',p:'maxi',s:16,b:'Zettel',ic:'vogel16',t:'Ein Leser',k:'Maxi öffnet den Zettel: grünlich schimmernde Tinte, Wasserzeichen zwei Kreise mit Bogen. „Frag nach dem Nachlass Tellwyn. Aber nicht laut.“',d:'Er flüstert die Frage auf der Terrasse. Ein Papiervogel bringt die Antwort und zerfällt zu Asche: Bibliothek, wenn die Lampen gelöscht werden.',q:['„Komm ohne Licht. Und ohne Freunde.“','Der Papiervogel']},
  {r:'E',p:'timo',s:15,b:'19',roll:14,ic:'wartet15',t:'Wie ein Hund',k:'Mitläufer 2/3: Hrodnas Stein trifft Thalia, Timo schwingt mit und bleibt in ihrem Schatten. Sein eigener bleibt allein im Gras liegen und wartet.',d:'Mirelle hat es gesehen: Timos Schatten ist nicht mitgegangen. Er hat gewartet, bis Timo zurückkommt. „Wie ein Hund. …Oder wie einer, der aufpasst, dass du nicht wegläufst.“ Nachts am Feuer sagt Timo zu ihm, er will die Hosen anhaben. Alle Schatten zucken mit der Flamme. Seiner bleibt einen halben Atemzug liegen. Dann folgt er.',q:['„Ich möcht gern die Hosen in der Beziehung anhaben.“','Timo']},
  {r:'S',p:'maxi',s:15,b:'5/5',ic:'naht15',t:'Nähte',k:'Nach fünf Stunden Bücher klickt es: Raum hat Nähte, Stellen, die sich an alte Falten erinnern. Maxi spürt sie jetzt als feines Ziehen im Bauch.',d:'Darum geht seine Raumfalte manchmal glatt und manchmal ruckelt sie. Auf einer alten Skizze der Akademie liegen die meisten Nähte unter den Gebäuden. Und in einem Heft über Pakte steht am Rand: „Raumwesen kommen durch die Nähte. Sie fragen nicht, ob man binden will.“',q:['„Ein Riss ist ein Maul, Junge. Wenn du ihn zweimal fütterst, wird er gierig.“','Halvard']},
  {r:'L',p:'marc',s:15,b:'10',ic:'kristall15',t:'Gut geschnitten',k:'Eidbrecher fährt durch den Kristall an Solvarys’ Kette wie durch Rauch. Reif, dann grauer Sand. Noch zwei Ketten.',d:'Oliwiers Glutzunge brannte nur halb, der Kristall frisst Feuer. Solvarys: „Ich kenne diese Klinge. Damals war die Hand, die sie hielt, älter. Und trauriger.“ In Marcs Kopf, ganz leise: „…Gut geschnitten.“'},
@@ -3399,6 +3405,47 @@ SCN.naht15={T:3.4,b:[[0,'Fünf Stunden Bücher'],[1,'Raum hat Nähte'],[2,'Die m
   [[80,150,60],[170,130,70],[270,140,60]].map(([x,y,w])=>`<rect x="${x}" y="${y-40}" width="${w}" height="40" fill="none" stroke="#5a4a3a" stroke-width="2"/>`).join('')+
   [0,1,2,3].map(i=>A(`<path d="M${70+i*70},${170} q20,-10 40,0 q20,10 40,0" stroke="#2a6ab0" stroke-width="2.5" fill="none" stroke-dasharray="5 3" pathLength="1"/>`,`sc-in .4s ${1+i*.3}s both`)).join('')+
   TXT(200,24,'NÄHTE','#4fb3ff',20,'sc-pop .5s 1s both')};
+SCN.heim16={T:4,b:[[0,'Bergenlowe am Mittag'],[1,'Stehend auf dem Pferd (18)'],[2,'Mantel und Klinge hoch'],[3,'Der Schatten liegt im Takt']],fx:[[1.6,'flash']],
+ s:()=>`<rect width="400" height="230" fill="#3a3448"/>`+GROUND(185,'#3a4630')+
+  [[30,150],[330,145],[370,158]].map(([x,y])=>`<path d="M${x},${y} l20,-22 l20,22Z" fill="#2a2230"/><rect x="${x+4}" y="${y}" width="32" height="35" fill="#4a3a32"/>`).join('')+
+  [70,100,300].map((x,i)=>A(FIG(x,186,'#8a7a66',.6),`sc-bob 1s ${i*.2}s infinite`)).join('')+
+  A(`<g><path d="M150,150 q0,-12 14,-12 l44,0 q8,-14 18,-10 l8,10 l-6,6 l-8,-4 l-4,10 l0,8 l-6,0 l0,30 l-6,0 l0,-28 l-34,0 l0,28 l-6,0 l0,-30 l-6,0 l0,30 l-6,0Z" fill="#3a2a22"/><path d="M150,142 q-14,6 -16,22" stroke="#3a2a22" stroke-width="4" fill="none"/>`+FIG(188,138,'#2a2036',.8,`<path d="M-9,-34 q9,-10 18,0" stroke="#ddd" stroke-width="3" fill="none"/><path d="M-12,-22 q-16,10 -24,26 l14,-2Z" fill="#4a2a6a" opacity=".9"/>`)+`</g>`,'sc-from 1.2s ease-out .2s both',{fx:'-160px'})+
+  A(`<path d="M196,112 l10,-62" stroke="#b88cff" stroke-width="5" stroke-linecap="round"/>`,'sc-grow .4s 1.5s both','','50% 100%')+
+  A(`<path d="M196,186 l-60,8 l0,4 l60,-6Z" fill="#05040a"/>`,'sc-in .4s 2.8s both')+
+  TXT(200,36,'GRUNDHERR!','#ffd36b',24,'sc-pop .5s 2s both')};
+SCN.wendel16={T:3.8,b:[[0,'Wirtshaus, Ecktisch'],[1,'Grauer Mantel, eigenes Wasser'],[2,'Einsicht 16 gegen 7'],[3,'Eine Seite aus dem Notizbuch']],
+ s:()=>`<rect width="400" height="230" fill="#1e1712"/><rect x="0" y="170" width="400" height="60" fill="#2e2219"/><rect x="120" y="140" width="160" height="10" fill="#5a3f28"/>`+
+  A(`<circle cx="200" cy="60" r="40" fill="#ffb84d" opacity=".12"/>`,'sc-flick 2s infinite')+
+  FIG(150,140,'#7a7a80',1,`<path d="M-14,-4 l28,0 l4,6 l-36,0Z" fill="#6a6a70"/>`)+FIG(255,140,'#1a1424',1,`<path d="M-11,-40 q11,-12 22,0" stroke="#ddd" stroke-width="3" fill="none"/>`)+
+  `<rect x="168" y="128" width="6" height="12" fill="#9fc4e0" opacity=".7"/>`+
+  A(`<rect x="0" y="0" width="22" height="28" fill="#e8dcc0"/>`+[6,11,16,21].map(y=>`<path d="M3,${y} h16" stroke="#555"/>`).join(''),'sc-to .9s ease-in-out 2.4s forwards',{tx:'70px',ty:'-6px'},'0 0').replace('<g ','<g transform="translate(160,108)"><g ')+'</g>'+
+  TXT(200,40,'„Gelb. Hm.“','#e8e0c8',20,'sc-pop .5s 1.2s both')};
+SCN.harun16={T:3.6,b:[[0,'Initiative 22'],[1,'Giftgrüne Kugel: 17'],[2,'Vier Geschosse, vier Richtungen'],[3,'Harun liegt']],fx:[[1.1,'shake'],[2.6,'shake']],
+ s:()=>`<rect width="400" height="230" fill="#241a14"/>`+GROUND(190,'#3a2c20')+FIG(110,190,'#4fb3ff',1)+
+  `<g transform="translate(290,190)">`+A(FIG(0,0,'#e0703a',1),'sc-to .4s ease-in 2.9s forwards',{tr:'80deg',tx:'20px'},'50% 100%')+`</g>`+
+  A(`<circle cx="130" cy="150" r="12" fill="#6be36b"/>`,'sc-to .6s ease-in .7s forwards',{tx:'155px',ty:'0px',to:0})+
+  A(`<circle cx="290" cy="150" r="22" fill="#6be36b" opacity=".6"/>`,'sc-boom .6s 1.2s both')+
+  [[200,40],[380,70],[220,220],[390,200]].map(([x,y],i)=>A(`<path d="M${x},${y} L290,150" stroke="#9fd8ff" stroke-width="3" pathLength="1" stroke-dasharray="1"/>`,`sc-draw .35s ${1.9+i*.12}s both`)).join('')+
+  TXT(200,40,'„Der war für Timo.“','#4fb3ff',22,'sc-pop .5s 3s both')};
+SCN.zeugen16={T:3.6,b:[[0,'Observatorium'],[1,'Sekundenschnitt'],[2,'Halvard widersteht'],[3,'Ein neuer Riss im Becher']],fx:[[2.2,'shake']],
+ s:()=>NIGHT+`<rect x="0" y="180" width="400" height="50" fill="#1a2030"/>`+FIG(120,182,'#4fb3ff',1)+FIG(280,182,'#8a9ab8',1.1)+
+  A(`<circle cx="200" cy="120" r="26" fill="none" stroke="#e8e0ff" stroke-width="2"/><path d="M200,98 v22 l12,8" stroke="#e8e0ff" stroke-width="2" fill="none"/>`,'sc-pop .5s .9s both')+
+  A(`<circle cx="200" cy="120" r="26" fill="none" stroke="#e8e0ff"/>`,'sc-ring .8s 1.8s both')+
+  `<rect x="300" y="150" width="14" height="16" fill="#c9b89a"/>`+A(`<path d="M303,150 l4,7 l-2,5 l4,4" stroke="#1a1424" stroke-width="1.5" fill="none" pathLength="1" stroke-dasharray="1"/>`,'sc-draw .3s 2.3s both')+
+  TXT(200,40,'„Nicht vor Zeugen.“','#d9e2ff',22,'sc-pop .5s 2.6s both')};
+SCN.warm16={T:3.4,b:[[0,'Das Schwert bleibt bei Runa'],[1,'Aldric ist stumm'],[2,'Zum ersten Mal ohne Kälte']],
+ s:()=>`<rect width="400" height="230" fill="#141018"/><rect x="60" y="150" width="200" height="40" rx="6" fill="#3a2a2a"/><rect x="60" y="140" width="50" height="16" rx="6" fill="#c9b89a"/>`+
+  FIG(140,152,'#e0703a',.9).replace('translate(140,152)','translate(140,152) rotate(-90)')+
+  A(`<rect x="70" y="130" width="160" height="30" fill="#9fd8ff" opacity=".35"/>`,'sc-out 1s 1s both')+
+  A(`<circle cx="160" cy="150" r="40" fill="#ffb84d" opacity=".25"/>`,'sc-in 1s 1.8s both')+
+  `<rect x="320" y="60" width="50" height="80" fill="#0a0810"/><circle cx="345" cy="100" r="6" fill="#9fd8ff" opacity=".5"/>`+
+  TXT(200,50,'still.','#c9b89a',22,'sc-in .6s 1.2s both')};
+SCN.vogel16={T:3.8,b:[[0,'Grüne Tinte: „Ein Leser“'],[1,'Maxi flüstert auf der Terrasse'],[2,'Ein Papiervogel'],[3,'Er zerfällt zu Asche']],
+ s:()=>NIGHT+`<rect x="0" y="170" width="400" height="60" fill="#2a3347"/>`+FIG(120,172,'#4fb3ff',1)+
+  `<g transform="translate(140,120)">`+A(`<g>`+A(`<path d="M0,0 l26,-10 l-8,10 l8,10Z" fill="#e8dcc0"/>`,'sc-wob .4s infinite')+`</g>`,'sc-to 1.6s ease-in-out .8s forwards',{tx:'110px',ty:'-30px'})+`</g>`+
+  `<g transform="translate(250,90)">`+[0,1,2,3,4].map(i=>A(`<circle cx="${i*5}" cy="0" r="2" fill="#777"/>`,`sc-to 1s ease-in ${2.6+i*.05}s both`,{ty:'40px',to:0})).join('')+`</g>`+
+  TXT(200,40,'„Ohne Licht. Ohne Freunde.“','#9fe3b0',18,'sc-pop .5s 2.2s both')};
+ICN.heim16=ICN.sword;ICN.wendel16=ICN.hand;ICN.harun16=ICN.bolt;ICN.zeugen16=ICN.chain;ICN.warm16=ICN.heart;ICN.vogel16=ICN.scroll;
 ICN.tuer12=ICN.hand;ICN.kaelte12=ICN.heart;ICN.brich12=ICN.sword;ICN.sechs12=ICN.heart;ICN.eid13=ICN.sword;ICN.haende13=ICN.hand;ICN.frosch13=ICN.chain;ICN.kapuze13=ICN.bolt;ICN.sterne14=ICN.bolt;ICN.kugel14=ICN.chain;ICN.sieben14=ICN.sword;ICN.mehl14=ICN.hand;ICN.henkel14=ICN.hand;ICN.kristall15=ICN.sword;ICN.gesicht15=ICN.sword;ICN.schlund15=ICN.bolt;ICN.mirelle15=ICN.heart;ICN.wartet15=ICN.hand;ICN.naht15=ICN.chain;
 SCN.blind9={T:3.8,b:[[0,'Farbspiel: Timo ist blind'],[1,'Der Schatten tastet über den Sand'],[2,'Er packt ihren Knöchel'],[2.8,'Hexenfeuer: 12']],fx:[[.1,'flash'],[2.85,'shake']],
  s:()=>NIGHT+GROUND(176,'#241c2e')+`<ellipse cx="200" cy="196" rx="175" ry="22" fill="#2e2438"/>`+
@@ -3598,7 +3645,9 @@ const BOOK=[
  {sc:'sterne14',h:'Drei Sterne für den Dämon',t:['In der Grube schlägt Maxi Sten, Timo trifft Ruben blind im Nebel, und im Duo springt Maxis Kugel bei einem Doppelpasch von Fenrel auf Mossa über. Timo steigt auf ★3, und Pim schreit lauter als alle anderen.','Pim findet in Lomms Wettbuch die doppelt abgezogene Kasse. Lomm zahlt 18 statt 10: „Nächstes Turnier machst du die Kasse, Kleiner.“ Ithriel verwarnt Timo, weil er ihren Namen für Schulden benutzt hat.']},
  {ch:'Kapitel 15 · Gut geschnitten',sc:'gesicht15',h:'Das Gesicht in der Gruft',t:['Am Südtor fehlt Mirelle. Timo holt sie in dreißig Minuten, und unterwegs sagt sie ihm, was sie sieht: einen Schatten, der überlegt, ob er folgen will, eine schlecht zugenähte Naht über dem Herzen. Unten, in ihren Visionen, steht jemand ohne Gesicht, um ihn Schatten wie Mäntel an Haken.','In der Gruft erkennt Marc, dass Aldric sich das Gesicht selbst weggeschnitten hat. Seine Augen schauen zur siebten Statue: kein Gesicht, nur glatter Stein, der Name mehrmals abgeschliffen. Runa Esse findet unter dem Reif-Griff sieben Kerben, eine absichtlich durchgeschnitten.']},
  {sc:'kristall15',h:'Noch zwei Ketten',t:['Maxi liest den ganzen Tag. Raum hat Nähte. Ein Magier kann einen Pakt schließen, aber wer nur Verstand hat, wird benutzt. Und am Rand der Schlund-Abhandlung: „Nicht mit Lunari-Blut. Niemals. – H.“ Halvard kannte Liora, vorher.','Nachts auf dem See zerschneidet Marc den Kristall an Solvarys’ Kette. Er zerfällt zu grauem Sand, und unter dem Boot atmet etwas aus. „Ich kenne diese Klinge.“ Am Lagerfeuer bleibt Timos Schatten einen halben Atemzug liegen, bevor er folgt.']},
- {ch:'Fortsetzung folgt …',sc:'next',h:'Was als Nächstes kommt',t:['Am 22.12. kommt Timo mittags in Bergenlowe an, und den Zweiten darf er dort nicht rufen. Marc bringt den Eidbrecher zu Runa Esse, Maxi lernt die letzte Schluck-Lektion.','Im Kopf der siebten Statue ist kein Gesicht, an Solvarys hängen noch zwei Ketten, und in Maxis Jacke liegt ein versiegelter Zettel, den er noch nicht geöffnet hat. Und Corvin ist noch frei.']}
+ {ch:'Kapitel 16 · Heimkehr mit Maske',sc:'heim16',h:'Der Grundherr kommt heim',t:['Timo reitet stehend auf dem Pferd in Bergenlowe ein, Mantel um die Schultern, die Schattenklinge in den Himmel. Die Kinder rufen „Grundherr“, die Alten bleiben in den Türen. Grieß hat drei Nächte nicht geschlafen: Rüstung aus mattschwarzem Leder und eine Maske mit Aussparung für die Hörner. Mit der Maske auf liegt Timos Schatten zum ersten Mal genau im Takt. Mirelle: „Er hat aufgehört zu warten. Ich weiß nicht, ob das gut ist.“','Kael entschuldigt sich vor dem ganzen Dorf, „als einer von Bergenlowe“, und der Vogt gibt ihm die Hand. Im Wirtshaus sitzt Wendel im grauen Mantel und zählt das Dorf. Timo durchschaut ihn: Nach ihm kommt jemand anderes. Auf der Seite, die Wendel ihm gibt, steht über Mirelle nur „siehe gesonderte Notiz“. Und viele Kinder husten.']},
+ {sc:'zeugen16',h:'Nicht vor Zeugen',t:['Maxi schafft die letzte Schluck-Lektion, gerade so: „Unsauber. Aber er hat gehalten.“ Dann wirkt er Sekundenschnitt auf Halvard. Halvard widersteht, der Becher bekommt einen neuen Riss. „Ich melde es nicht. Heute. Raum lernst du bei mir. Zeit lernst du hier bei niemandem.“ Am Abend liegt Harun Kohlweiß nach zwei Zügen in der Grube: „Der war für Timo.“','Der Zettel ist mit grünlicher Tinte geschrieben: „Frag nach dem Nachlass Tellwyn. Aber nicht laut. – Ein Leser.“ Ein Papiervogel bestellt Maxi in die dunkle Bibliothek. Marc lässt den Eidbrecher über Nacht bei Runa, und ohne ihn bleibt Aldric stumm. Zum ersten Mal seit Wochen schläft Marc ohne Kälte auf der Brust.']},
+ {ch:'Fortsetzung folgt …',sc:'next',h:'Was als Nächstes kommt',t:['Am 23.12. holt Marc den Eidbrecher bei Runa ab, und nach Mittag kämpfen Maxi und Marc im Duo gegen Fenrel & Mossa. In Bergenlowe zeigt Mirelle den Husten-Tee, Wendel reitet weiter, und auf Witwe Marthes Dachboden wartet ein altes Buch.','Wenn in der Bibliothek die Lampen gelöscht werden, geht Maxi hinein, ohne Licht und ohne Freunde. Am Fluss singt nachts eine Frau, sagt der Fuhrmann. An Solvarys hängen noch zwei Ketten.']}
 ];
 
 {let ch='';BOOK.forEach(p=>{if(p.ch)ch=p.ch;p.chap=ch})}
