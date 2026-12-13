@@ -1278,7 +1278,9 @@ const fights=[
  {s:14,t:'Duo: Maxi & Timo gegen Fenrel & Mossa',side:['maxi','timo'],opp:['Fenrel','Mossa'],r:'S',a:1,d:'Fenrels Revanche. Maxis Feuerkugel trifft Fenrel und springt bei einem Doppelpasch auf Mossa über: 13 und 16 Schaden.',k:'Timos Geschosse werfen Fenrel um, Maxis Geschosse setzen Mossa in den Sand. Timo steigt auf ★3'},
  {s:15,t:'Marc & Oliwier gegen den Kristall an Solvarys’ Kette',side:['marc','oliwier'],opp:['Infiniti-Kristall'],r:'S',a:0,d:'Nachts auf dem See zieht Solvarys eine Kette bis unters Boot. Am Haken pulsiert ein violetter Kristall, seine Glasfäden machen Holz grau und tot. Eidbrecher trifft für 6, Oliwiers Glutzunge brennt nur halb, weil der Kristall Feuer frisst.',k:'Eidbrecher für 10: Reif läuft über den Kristall, er zerfällt zu grauem Sand. Noch zwei Ketten'},
  {s:16,t:'Maxi gegen Harun Kohlweiß (★2, Glut)',side:['maxi'],opp:['Harun Kohlweiß'],r:'S',a:1,d:'Der Mann, der Timo mit Kälte besiegt hat. Maxi hat Initiative 22, seine giftgrüne Chromatische Kugel trifft für 17. Haruns Kälte-Kugel prallt am Schild-Zauber ab.',k:'Vier gefaltete Geschosse aus vier Richtungen, 14 Schaden: Harun liegt. Maxi: „Guter Kampf. Aber der war für Timo.“'},
- {s:17,t:'Duo: Marc & Maxi gegen Fenrel & Mossa',side:['marc','maxi'],opp:['Fenrel','Mossa'],r:'S',a:1,d:'Mossa öffnet ein Sporenfeld unter beiden, Marc wird vergiftet. Marc tritt raus und trifft Mossa mit dem Schaurigen Strahl für 11. Fenrels Ranke zieht ihn zurück in die Sporen, Marc antwortet mit Höllischer Rüge (Grad 2, 25, halbiert 12).',k:'Maxi startet das Kampflied, dann eine Feuerkugel für 25 auf Fenrel. Doppelpasch: Sie springt auf Mossa, 18. Beide liegen nach einer Runde'}
+ {s:17,t:'Duo: Marc & Maxi gegen Fenrel & Mossa',side:['marc','maxi'],opp:['Fenrel','Mossa'],r:'S',a:1,d:'Mossa öffnet ein Sporenfeld unter beiden, Marc wird vergiftet. Marc tritt raus und trifft Mossa mit dem Schaurigen Strahl für 11. Fenrels Ranke zieht ihn zurück in die Sporen, Marc antwortet mit Höllischer Rüge (Grad 2, 25, halbiert 12).',k:'Maxi startet das Kampflied, dann eine Feuerkugel für 25 auf Fenrel. Doppelpasch: Sie springt auf Mossa, 18. Beide liegen nach einer Runde'},
+ {s:17,t:'Marc & Oliwier gegen den zweiten Kristall an Solvarys’ Kette',side:['marc','oliwier'],opp:['Infiniti-Kristall'],r:'S',a:0,d:'Bei Tag auf dem See. Der Kristall ist älter und größer, Eidbrecher streift ihn nur für 2. Oliwier trifft mit einer natürlichen 20 für 22, aber der Riss schließt sich wieder: „Ich kann ihn brechen, aber nicht töten!“',k:'Eidbrecher für 7: Reif, grauer Sand. Noch eine Kette'},
+ {s:17,t:'Timo & Hrodna gegen den Kristall im Brunnen',side:['timo'],opp:['Infiniti-Kristall'],r:'S',a:0,o:'Brunnen in Bergenlowe',d:'Im Brunnen am Hang sitzt ein violetter Kristall in einem Spalt, seine Glasfäden machen den Stein grau und die Kinder krank. Timo gleitet in Hrodnas Schatten nach unten, Schattenklinge für 12. Die Fäden saugen an seiner Hand (3).',k:'Natürliche 20 mit der Schattenklinge: Der Kristall wird dunkel. Tief unten pulsiert noch etwas'}
 ];
 // Würfelprotokoll: [Session, Spieler, natürlicher Wurf, Ergebnis mit Bonus, SG/RK, Wofür, Erfolg]
 const dice=[
@@ -1613,9 +1615,19 @@ const dice=[
  [17,'marc',17,22,12,'Schauriger Strahl auf Mossa (Nachteil: 17/17)',1],
  [17,'marc',9,10,13,'KON-Rettungswurf, zurück in die Sporen gezogen (Claude)',0],
  [17,'maxi',19,24,13,'Chromatische Kugel (Grad 2, Feuer) auf Fenrel',1],
- [17,'maxi',12,17,12,'Kugel springt auf Mossa',1]
+ [17,'maxi',12,17,12,'Kugel springt auf Mossa',1],
+ [17,'maxi',11,14,null,'Nachforschung Raumwesen',1],
+ [17,'maxi',10,13,null,'Nachforschung Schwarzes Loch',0],
+ [17,'timo',14,19,13,'Schattenklinge in den Spalt (Vorteil: 3/14)',1],
+ [17,'timo',20,25,13,'Schattenklinge, zweiter Stoß (Vorteil: 13/20)',1],
+ [17,'marc',19,21,13,'Eidbrecher zweihändig gegen den See-Kristall',1],
+ [17,'marc',12,14,13,'Eidbrecher zweihändig, der Kristall zerfällt',1]
 ].map(([s,p,n,t,sg,w,ok,shown])=>({s,p,n:shown||n,t,sg,w,ok:w.startsWith('Initiative')?null:!!ok}));
 const dmgRolls=[
+ [17,'timo','Schattenklinge','Kristall im Brunnen','2W8',[7,5],0,12,'Der Kristall schreit'],
+ [17,'timo','Schattenklinge (Krit)','Kristall im Brunnen','2W8',[1,5],0,6,'Licht aus'],
+ [17,'marc','Eidbrecher (zweihändig)','Infiniti-Kristall','1W10',[2],0,2,'Nur ein Fleck Reif'],
+ [17,'marc','Eidbrecher (zweihändig)','Infiniti-Kristall','1W10',[7],0,7,'Grauer Sand, noch eine Kette'],
  [17,'marc','Schauriger Strahl (Qualvoll)','Mossa','1W10+3',[8],3,11,'Mossa hält die Konzentration'],
  [17,'marc','Höllische Rüge (Grad 2)','Fenrel','3W10',[10,10,5],0,12,'25, Fenrel weicht halb aus'],
  [17,'maxi','Chromatische Kugel (Grad 2, Feuer)','Fenrel','4W8',[5,7,5,8],0,25,'Fenrel K.O., Doppelpasch'],
@@ -1702,6 +1714,7 @@ const dmgRolls=[
 ].map(([s,p,w,z,f,r,b,t,n])=>({s,p,w,z,f,r,b,t,n,sides:+(f.match(/W(\d+)/)||[0,6])[1]}));
 const crits=dice.filter(d=>d.n===20||d.n===1).map(d=>({s:d.s,p:d.p,v:d.n,w:d.w}));
 const hits=[
+ ['timo','Schattenklinge','Kristall im Brunnen',12,17],['marc','Eidbrecher','Infiniti-Kristall',7,17],
  ['maxi','Chromatische Kugel (Grad 2, Feuer)','Fenrel',25,17],['maxi','Chromatische Kugel (Sprung, Feuer)','Mossa',18,17],['marc','Höllische Rüge (Grad 2)','Fenrel',12,17],['marc','Schauriger Strahl','Mossa',11,17],
  ['maxi','Chromatische Kugel (Grad 2, Gift)','Harun Kohlweiß',17,16],['maxi','Magisches Geschoss (gefaltet, Grad 2)','Harun Kohlweiß',14,16],
  ['marc','Eidbrecher','Infiniti-Kristall',10,15],
