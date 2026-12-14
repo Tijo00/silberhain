@@ -2342,24 +2342,38 @@ const MARC_LOOK=()=>{const t=FIGDEF.marc;
  return Object.assign({},t,{armR:undefined,front:t.front.replace(/<g class="itm">[\s\S]*?<\/g><ellipse cx="79"[^>]*\/><path d="M73,208[^>]*\/>/,'')+shoe,
   item:t.item.replace(/<rect x="185" y="168"[^>]*\/><path d="M185,173[^>]*\/>/,grip)})};
 const LOOKS={timo:()=>TIMO_ARMOR(),maxi:MAXI_LOOK,marc:MARC_LOOK};
-const TIMO_ARMOR=()=>{const t=FIGDEF.timo;let o=t.outfit
- .replace('fill="#e8e0cf"','fill="#1b1a21"').split('stroke="#cfc4ad"').join('stroke="#0c0b10"')
- .replace('<path d="M110,107 L120,130 L130,107Z" fill="url(#sk-ID)"/>','<path d="M110,107 L120,130 L130,107Z" fill="#141318"/>')
- .replace('fill="#3a3346"/>','fill="#18171d"/>').replace('fill="#e4dfd4"/>','fill="#24222a"/>').replace('stroke="#8a8478" stroke-width="3"/>','stroke="#3c3f49" stroke-width="3"/>').replace('<path d="M90,350 h26 v8 h-26Z M124,350 h26 v8 h-26Z" fill="#4a4258"/>','<path d="M90,350 h26 v8 h-26Z M124,350 h26 v8 h-26Z" fill="#2a2a32"/>');
- const sc=[];for(let r=0;r<6;r++)for(let k=0;k<6;k++){const x=95+k*9+(r%2?4.5:0),y=134+r*11;if(x>146)continue;sc.push(`<path d="M${x-4.5},${y} q4.5,8 9,0" fill="#3c3f49" stroke="#101016" stroke-width="1"/><path d="M${x-2.5},${y+2} q2.5,3 5,0" stroke="#6a707e" stroke-width=".8" fill="none"/>`)}
- const knee=`<path d="M94,282 q9,-8 18,0 l-2,14 q-7,4 -14,0Z M128,282 q9,-8 18,0 l-2,14 q-7,4 -14,0Z" fill="#33363f" stroke="#0e0e13" stroke-width="1.2"/>`;
- const plates=[0,1,2].map(i=>`<path d="M${78+i*1.5},${118+i*9} q11,-9 22,-2 l-1,9 q-10,-5 -20,2Z" fill="#3a3d47" stroke="#0e0e13" stroke-width="1.1"/><path d="M${162-i*1.5},${118+i*9} q-11,-9 -22,-2 l1,9 q10,-5 20,2Z" fill="#3a3d47" stroke="#0e0e13" stroke-width="1.1"/>`).join('');
- o=o.replace('<path class="gchain"',`<g class="tarm-sc">${sc.join('')}</g>${knee}<path class="gchain"`)+plates;
- const mask=`<g class="tmask"><path d="M99,58 C100,48 140,48 141,58 L143,76 C143,90 133,99 120,100 C107,99 97,90 97,76Z" fill="#2b2930" stroke="#0b0a0e" stroke-width="1.4"/>
- <path d="M102,58 C108,52 132,52 138,58" stroke="#55525e" stroke-width="1.6" fill="none"/><path d="M120,50 v12" stroke="#0b0a0e" stroke-width="1.2"/>
- <path d="M103,72 C103,64 118,64 118,72 C118,78 104,79 103,72Z M122,72 C122,64 137,64 137,72 C136,79 122,78 122,72Z" fill="#050407"/>
- <g class="eyes"><ellipse class="eg" cx="111" cy="72" rx="2.6" ry="1.9" fill="#ffd36b"/><ellipse class="eg" cx="129" cy="72" rx="2.6" ry="1.9" fill="#ffd36b"/></g>
- <path d="M120,78 l-3.5,6 l3.5,2 l3.5,-2Z" fill="#050407"/><path d="M106,86 C110,94 130,94 134,86" stroke="#0b0a0e" stroke-width="1.4" fill="#1a1820"/>
- <path d="M110,88 v4 M114,89 v5 M118,89.5 v5 M122,89.5 v5 M126,89 v5 M130,88 v4" stroke="#6a6674" stroke-width="1.1"/>
- <path d="M99,80 l-3,2 M141,80 l3,2" stroke="#55525e" stroke-width="1.4"/></g>`;
- const collar=`<path d="M103,98 C108,94 132,94 137,98 L139,116 C131,110 109,110 101,116Z" fill="#26242c" stroke="#0b0a0e" stroke-width="1.3"/><path d="M106,101 C112,98 128,98 134,101" stroke="#4a4752" stroke-width="1.2" fill="none"/>`;
- const key=`<g><path d="M104,236 v14" stroke="#111" stroke-width="2.4"/><path d="M104,250 h4 M104,254 h3" stroke="#111" stroke-width="2"/><path d="M99,234 q-4,-6 0,-9 M109,234 q4,-6 0,-9" stroke="#111" stroke-width="2" fill="none"/><circle cx="104" cy="233" r="3" fill="#111"/></g>`;
- return Object.assign({},t,{outfit:o,mouth:(t.mouth||'')+mask,brow:'',over:(t.over||'')+collar+key})};
+const TIMO_ARMOR=()=>{const t=FIGDEF.timo;
+ const K='#1a1920',K2='#0d0c11',ST='#33353e',SH='#6a707e',SK='url(#sk-ID)';
+ const sc=[];const rows=[[124,96,144],[132,94,146],[140,93,147],[148,93,147],[156,94,146],[164,96,144],[172,98,142],[180,101,139],[188,104,136],[196,108,132]];
+ rows.forEach(([y,a,b],r)=>{for(let x=a+(r%2?3.5:0);x<=b-3;x+=7)sc.push(`<path d="M${x-3.5},${y} q3.5,6.5 7,0" fill="${ST}" stroke="${K2}" stroke-width=".9"/><path d="M${x-2},${y+1.6} q2,2.4 4,0" stroke="${SH}" stroke-width=".7" fill="none"/>`)});
+ const brace=(x0,y0,n)=>Array.from({length:n},(_,i)=>`<path d="M${x0},${y0+i*6} q5,5 10,0" fill="${ST}" stroke="${K2}" stroke-width=".8"/>`).join('');
+ const kneeSc=(x0)=>[0,1].map(r=>[0,1,2].map(i=>`<path d="M${x0+i*6+(r?3:0)},${286+r*6} q3,5 6,0" fill="${ST}" stroke="${K2}" stroke-width=".8"/>`).join('')).join('');
+ const outfit=`
+  <path d="M93,196 C90,250 88,312 90,340 L116,340 C116,320 118,262 120,226 C122,262 124,320 124,340 L150,340 C152,312 150,250 147,196Z" fill="${K}"/>
+  <path d="M104,236 C106,268 104,298 106,330 M136,236 C134,268 136,298 134,330 M120,226 v18" stroke="#26252e" stroke-width="1.5" fill="none"/>${kneeSc(96)}${kneeSc(126)}
+  <path d="M89,326 h28 l1,34 l2,12 h-34 c-2,-7 -1,-12 1,-14Z M123,326 h28 l1,32 c3,3 5,9 3,14 h-34 l2,-12Z" fill="#1d1b23"/>
+  <path d="M89,334 h28 M89,346 h28 M123,334 h28 M123,346 h28" stroke="#33313b" stroke-width="2"/><path d="M85,372 h35 M120,372 h36" stroke="#0a090d" stroke-width="3"/>
+  <path d="M88,116 C100,108 110,106 120,106 C130,106 140,108 152,116 L156,228 C142,236 98,236 84,228Z" fill="${K}"/>
+  <g>${sc.join('')}</g><path d="M120,110 V206" stroke="${K2}" stroke-width="1.6"/><path d="M88,118 C86,160 85,200 84,228 M152,118 C154,160 155,200 156,228" stroke="#3d3850" stroke-width="1.6" fill="none"/><path d="M94,116 C102,111 112,109 120,109 C128,109 138,111 146,116" stroke="#3d3850" stroke-width="1.4" fill="none"/>
+  <path d="M84,214 C110,221 132,215 158,205" stroke="${K2}" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="114" y="210" width="10" height="9" rx="1.5" fill="none" stroke="#6a707e" stroke-width="2" transform="rotate(-8 119 214)"/>
+  <path d="M146,210 l10,26 l5,-2 l-9,-26Z" fill="${K2}" stroke="#3a3a44" stroke-width=".8"/><path d="M146,208 h8" stroke="#6a707e" stroke-width="2.4"/>
+  <g><path d="M104,226 v14" stroke="#08070a" stroke-width="2.4"/><path d="M104,240 h4 M104,244 h3" stroke="#08070a" stroke-width="2"/><path d="M99,224 q-4,-6 0,-9 M109,224 q4,-6 0,-9" stroke="#08070a" stroke-width="2" fill="none"/><circle cx="104" cy="223" r="3" fill="#08070a"/></g>
+  <path d="M90,116 C80,130 76,150 76,168 L90,172 C92,152 96,136 100,124Z" fill="${K}"/><path d="M78,172 C76,184 78,196 82,204 L92,202 C90,192 90,182 90,172Z" fill="${K}"/>${brace(78,174,4)}
+  <ellipse cx="86" cy="206" rx="7.5" ry="7" fill="${SK}"/><path d="M82,204 l8,4" stroke="#8a8a94" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M150,116 C160,130 166,156 164,184 L152,186 C152,162 148,140 140,124Z" fill="${K}"/><path d="M153,188 C154,198 152,206 146,212 L138,208 C142,202 144,196 144,188Z" fill="${K}"/>${brace(144,188,3)}
+  <ellipse cx="141" cy="210" rx="6" ry="5.5" fill="${SK}"/>`;
+ const cape=`<path d="M94,110 C70,170 58,262 60,352 L72,340 L80,360 L92,342 L104,364 L116,346 L124,366 L136,346 L148,364 L160,342 L168,360 L178,340 L182,352 C184,262 170,170 146,110Z" fill="#0c0b11"/><path d="M94,110 C70,170 58,262 60,352 L72,340 L80,360 L92,342 L104,364 L116,346 L124,366 L136,346 L148,364 L160,342 L168,360 L178,340 L182,352 C184,262 170,170 146,110" stroke="#6a4aa0" stroke-width="1.6" fill="none" opacity=".75"/>`;
+ const mask=`<g class="tmask"><path d="M99,53 C103,47 111,46 115,48 L120,45 L125,48 C129,46 137,47 141,53 L143,72 C143,88 134,99 120,101 C106,99 97,88 97,72Z" fill="#0e0d12" stroke="#000" stroke-width="1.2"/>
+  <path d="M102,56 C108,51 116,52 119,55 M121,55 C124,52 132,51 138,56" stroke="#2c2a34" stroke-width="1.4" fill="none"/><path d="M100,78 C104,82 108,82 111,80 M140,78 C136,82 132,82 129,80" stroke="#2c2a34" stroke-width="1.3" fill="none"/>
+  <path d="M103,69 L117,72.5 L116,76 L104,73.5Z M137,69 L123,72.5 L124,76 L136,73.5Z" fill="#000"/><path d="M106,71.6 L115,73.8 M134,71.6 L125,73.8" stroke="#ffd36b" stroke-width="1.1" opacity=".85" class="eg"/>
+  <path d="M120,77 l-3,6 l3,1.5 l3,-1.5Z" fill="#000"/>
+  <path d="M106,86 C112,85 128,85 134,86 L132,95 C126,98 114,98 108,95Z" fill="#000"/>
+  <path d="M106,86 L109,91 L112,86 L115,92 L118,86 L120,92.5 L122,86 L125,92 L128,86 L131,91 L134,86Z" fill="#3a3842" stroke="#6e6a78" stroke-width=".5"/>
+  <path d="M108,96 L111,91 L114,96 L117,90.5 L120,96.5 L123,90.5 L126,96 L129,91 L132,96Z" fill="#3a3842" stroke="#6e6a78" stroke-width=".5"/></g>`;
+ const collar=`<path d="M101,95 C108,101 132,101 139,95 L141,118 C132,113 108,113 99,118Z" fill="#121116" stroke="#000" stroke-width="1"/><path d="M104,102 C112,106 128,106 136,102 M103,109 C112,112 128,112 137,109" stroke="#25232c" stroke-width="1.2" fill="none"/>`;
+ const fx=[0,1,2].map(i=>`<path class="tend" style="animation-delay:${-i*1.1}s" d="M${70+i*50},384 C${62+i*50},366 ${82+i*50},356 ${72+i*50},${336-i*8}" fill="none" stroke="#1a1026" stroke-width="5" stroke-linecap="round" opacity=".6"/>`).join('');
+ return Object.assign({},t,{outfit:cape+outfit,mouth:(t.mouth||'')+mask,brow:'',over:collar,fx,
+  backBody:cape+`<path d="M88,114 C80,150 80,200 82,236 L158,236 C160,200 160,150 152,114 C140,106 100,106 88,114Z" fill="#141319"/>`+collar})};
 const SHORTR=[["C170,240 176,290 180,316 L120,324 L60,316 C64,290 70,240 80,190Z", "C166,214 170,240 172,262 L120,268 L68,262 C70,240 74,214 80,190Z"], ["L106,322 L134,322", "L110,266 L130,266"], ["M90,220 C88,260 80,296 74,316 M150,220 C152,260 160,296 166,316 M104,232 L98,320 M136,232 L142,320", "M90,214 C88,236 84,250 78,262 M150,214 C152,236 156,250 162,262 M104,226 L101,264 M136,226 L139,264"], ["M60,316 L120,324 L180,316", "M68,262 L120,268 L172,262"], ["M112,190 L106,322 M128,190 L134,322", "M112,190 L110,266 M128,190 L130,266"], ["M104,288 L100,366 h17 l2,-78Z M136,288 L140,366 h-17 l-2,-78Z", "M101,250 L100,366 h17 l3,-116Z M139,250 L140,366 h-17 l-3,-116Z"], ["C70,170 60,260 54,376 C90,370 150,370 186,376 C180,260 170,170 152,114Z", "C72,170 64,250 60,326 C92,320 148,320 180,326 C176,250 168,170 152,114Z"], ["M88,114 C70,170 60,260 54,376", "M88,114 C72,170 64,250 60,326"], ["C68,170 58,260 52,378 C90,372 150,372 188,378 C182,260 172,170 154,112", "C70,170 62,250 58,328 C90,322 150,322 182,328 C178,250 170,170 154,112"], ["C118,200 120,300 120,372 M100,130 C92,220 86,300 82,372 M140,130 C148,220 154,300 158,372", "C118,200 120,280 120,322 M100,130 C92,220 88,280 86,322 M140,130 C148,220 152,280 154,322"], ["M52,378 C90,372 150,372 188,378", "M58,328 C90,322 150,322 182,328"]];
 function FIGURE(id,inst='s'){
  const d=(LOOK[id]&&LOOKS[id])?LOOKS[id]():FIGDEF[id],ID=id+inst,dr=d.head==='d';
