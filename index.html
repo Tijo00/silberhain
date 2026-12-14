@@ -25,7 +25,7 @@ h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<style id="perf">
+<style id="perf">.look-t{margin:10px 0 0;font-size:14px;color:var(--mut,#aab);max-width:46ch}
 .mo.L::after,.mo.L .big{animation-play-state:paused!important}
 .mo.L:hover::after,.mo.L:focus-visible::after,.mo.L:hover .big{animation-play-state:running!important}
 .mo.E .emb::after{animation-play-state:paused!important}.mo.E:hover .emb::after{animation-play-state:running!important}
@@ -2280,7 +2280,24 @@ const FIGDEF={
 };
 
 // ---------- Timos Rüstung (aus Bergenlowe) ----------
-let TARM=false;try{TARM=localStorage.getItem('timoArmor')==='1'}catch(_){}
+const LOOK={timo:false,maxi:false,marc:false};try{const o=JSON.parse(localStorage.getItem('storyLook')||'null');if(o)Object.assign(LOOK,o);else if(localStorage.getItem('timoArmor')==='1')LOOK.timo=true}catch(_){}
+const LOOKTXT={timo:'Rüstung und Maske aus Bergenlowe, Heddas schwarzer Schlüssel mit Hörnergriff am Gürtel',maxi:'Neue Rüstung von Runa (dunkelblau, dunkelorange Raumzeichen), Schild mit gedrehten Vierecken auf dem Rücken, Gürteltaschen statt Rucksack',marc:'Eidbrecher mit Runas Ledergriff (Frost darauf), Klinge ist jetzt sein Fokus, Hildes Hufeisen am Gürtel'};
+const MAXI_LOOK=()=>{const sq=[0,1,2,3].map(i=>{const r=9+i*9;return `<rect x="${120-r}" y="${150-r}" width="${2*r}" height="${2*r}" fill="none" stroke="#e07a2a" stroke-width="${i?2.2:2.8}" transform="rotate(${i*45} 120 150)"/>`}).join('');
+ const shield=`<g class="pack"><circle cx="120" cy="150" r="56" fill="#16234a" stroke="#0a1024" stroke-width="3"/><circle cx="120" cy="150" r="50" fill="none" stroke="#2c4180" stroke-width="2"/>${sq}<circle cx="120" cy="150" r="4" fill="#e07a2a"/></g>`;
+ const studs=[[98,128],[142,128],[96,150],[144,150],[98,172],[142,172],[110,186],[130,186],[104,140],[136,140],[104,162],[136,162]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#9aa4b8" stroke="#1a2030" stroke-width=".6"/>`).join('');
+ const signs=`<g stroke="#e07a2a" stroke-width="1.6" fill="none" opacity=".95"><path d="M100,186 q4,-8 8,0 q-4,8 -8,0Z"/><path d="M136,182 l6,-6 l6,6 l-6,6Z"/><path d="M92,160 a4,4 0 1 1 6,4"/><path d="M146,160 a4,4 0 1 0 -6,4"/></g>`;
+ const pouches=`<g><rect x="84" y="202" width="16" height="18" rx="3" fill="#2a1e16" stroke="#120c08"/><path d="M84,207 h16" stroke="#120c08"/><circle cx="92" cy="211" r="1.6" fill="#e07a2a"/><rect x="138" y="202" width="16" height="18" rx="3" fill="#2a1e16" stroke="#120c08"/><path d="M138,207 h16" stroke="#120c08"/><circle cx="146" cy="211" r="1.6" fill="#e07a2a"/></g>`;
+ const t=FIGDEF.maxi;return Object.assign({},t,{robe:'#1d2c5a',robeL:'#2c4180',robeD:'#121b3a',trim:'#e07a2a',
+  backBody:t.backBody.replace(/<rect x="80" y="112"[\s\S]*?<path d="M98,112[^>]*>/,shield),
+  repl:[[/<g class="pack">[\s\S]*?<\/g>/,shield],[/(<path d="M84,116 C96,108 108,106 120,106 C132,106 144,108 156,116 L158,200 L82,200Z" fill="url\(#rb-[^"]*\)"\/>)/,'$1'+studs+signs],
+   [/<path class="tw"[^>]*>/g,''],[/stroke="#b8552e" stroke-width="9"/g,'stroke="#3a2a1e" stroke-width="7"'],[/stroke="#d9774a"/g,'stroke="#5a4030"'],
+   [/<g><rect x="144" y="203"[\s\S]*?<\/g>/,pouches],[/stroke="#4fb3ff" stroke-width="2" fill="none"\/>/g,'stroke="#e07a2a" stroke-width="2" fill="none"/>']]})};
+const MARC_LOOK=()=>{const t=FIGDEF.marc;
+ const shoe=`<g><path d="M150,204 C140,204 136,214 138,222 L144,222 C143,216 145,210 150,210 C155,210 157,216 156,222 L162,222 C164,214 160,204 150,204Z" fill="#6a6e78" stroke="#2a2c32" stroke-width="1"/><circle cx="141" cy="219" r=".9" fill="#2a2c32"/><circle cx="159" cy="219" r=".9" fill="#2a2c32"/><path d="M150,198 v6" stroke="#4a3a2a" stroke-width="1.5"/></g>`;
+ const grip=`<rect x="185" y="168" width="10" height="26" rx="2" fill="#6a4a2c"/><path d="M185,172 l10,3 M185,177 l10,3 M185,182 l10,3 M185,187 l10,3" stroke="#3e2a18" stroke-width="1.4"/><g class="frost"><circle cx="187" cy="175" r=".9" fill="#e8f6ff"/><circle cx="193" cy="181" r=".9" fill="#e8f6ff"/><circle cx="188" cy="188" r=".8" fill="#e8f6ff"/><path d="M185,170 l3,2 M195,184 l-3,1" stroke="#dff2ff" stroke-width=".8"/></g>`;
+ return Object.assign({},t,{armR:undefined,front:t.front.replace(/<g class="itm">[\s\S]*?<\/g><ellipse cx="79"[^>]*\/><path d="M73,208[^>]*\/>/,'')+shoe,
+  item:t.item.replace(/<rect x="185" y="168"[^>]*\/><path d="M185,173[^>]*\/>/,grip)})};
+const LOOKS={timo:()=>TIMO_ARMOR(),maxi:MAXI_LOOK,marc:MARC_LOOK};
 const TIMO_ARMOR=()=>{const t=FIGDEF.timo;let o=t.outfit
  .replace('fill="#e8e0cf"','fill="#1b1a21"').split('stroke="#cfc4ad"').join('stroke="#0c0b10"')
  .replace('<path d="M110,107 L120,130 L130,107Z" fill="url(#sk-ID)"/>','<path d="M110,107 L120,130 L130,107Z" fill="#141318"/>')
@@ -2297,10 +2314,11 @@ const TIMO_ARMOR=()=>{const t=FIGDEF.timo;let o=t.outfit
  <path d="M110,88 v4 M114,89 v5 M118,89.5 v5 M122,89.5 v5 M126,89 v5 M130,88 v4" stroke="#6a6674" stroke-width="1.1"/>
  <path d="M99,80 l-3,2 M141,80 l3,2" stroke="#55525e" stroke-width="1.4"/></g>`;
  const collar=`<path d="M103,98 C108,94 132,94 137,98 L139,116 C131,110 109,110 101,116Z" fill="#26242c" stroke="#0b0a0e" stroke-width="1.3"/><path d="M106,101 C112,98 128,98 134,101" stroke="#4a4752" stroke-width="1.2" fill="none"/>`;
- return Object.assign({},t,{outfit:o,mouth:(t.mouth||'')+mask,brow:'',over:(t.over||'')+collar})};
+ const key=`<g><path d="M104,236 v14" stroke="#111" stroke-width="2.4"/><path d="M104,250 h4 M104,254 h3" stroke="#111" stroke-width="2"/><path d="M99,234 q-4,-6 0,-9 M109,234 q4,-6 0,-9" stroke="#111" stroke-width="2" fill="none"/><circle cx="104" cy="233" r="3" fill="#111"/></g>`;
+ return Object.assign({},t,{outfit:o,mouth:(t.mouth||'')+mask,brow:'',over:(t.over||'')+collar+key})};
 const SHORTR=[["C170,240 176,290 180,316 L120,324 L60,316 C64,290 70,240 80,190Z", "C166,214 170,240 172,262 L120,268 L68,262 C70,240 74,214 80,190Z"], ["L106,322 L134,322", "L110,266 L130,266"], ["M90,220 C88,260 80,296 74,316 M150,220 C152,260 160,296 166,316 M104,232 L98,320 M136,232 L142,320", "M90,214 C88,236 84,250 78,262 M150,214 C152,236 156,250 162,262 M104,226 L101,264 M136,226 L139,264"], ["M60,316 L120,324 L180,316", "M68,262 L120,268 L172,262"], ["M112,190 L106,322 M128,190 L134,322", "M112,190 L110,266 M128,190 L130,266"], ["M104,288 L100,366 h17 l2,-78Z M136,288 L140,366 h-17 l-2,-78Z", "M101,250 L100,366 h17 l3,-116Z M139,250 L140,366 h-17 l-3,-116Z"], ["C70,170 60,260 54,376 C90,370 150,370 186,376 C180,260 170,170 152,114Z", "C72,170 64,250 60,326 C92,320 148,320 180,326 C176,250 168,170 152,114Z"], ["M88,114 C70,170 60,260 54,376", "M88,114 C72,170 64,250 60,326"], ["C68,170 58,260 52,378 C90,372 150,372 188,378 C182,260 172,170 154,112", "C70,170 62,250 58,328 C90,322 150,322 182,328 C178,250 170,170 154,112"], ["C118,200 120,300 120,372 M100,130 C92,220 86,300 82,372 M140,130 C148,220 154,300 158,372", "C118,200 120,280 120,322 M100,130 C92,220 88,280 86,322 M140,130 C148,220 152,280 154,322"], ["M52,378 C90,372 150,372 188,378", "M58,328 C90,322 150,322 182,328"]];
 function FIGURE(id,inst='s'){
- const d=(id==='timo'&&TARM)?TIMO_ARMOR():FIGDEF[id],ID=id+inst,dr=d.head==='d';
+ const d=(LOOK[id]&&LOOKS[id])?LOOKS[id]():FIGDEF[id],ID=id+inst,dr=d.head==='d';
  const defs=`<defs><linearGradient id="rb-${ID}" x1="0" x2="1"><stop offset="0" stop-color="${d.robeL}"/><stop offset=".55" stop-color="${d.robe}"/><stop offset="1" stop-color="${d.robeD}"/></linearGradient><linearGradient id="sk-${ID}" x1="0" x2="1"><stop offset="0" stop-color="${d.skin}"/><stop offset="1" stop-color="${d.skinD}"/></linearGradient><linearGradient id="hg-${ID}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b2c4d"/><stop offset="1" stop-color="#6a5280"/></linearGradient><radialGradient id="og-${ID}"><stop offset="0" stop-color="#d9b8ff"/><stop offset=".5" stop-color="#7a4fb0"/><stop offset="1" stop-color="#7a4fb0" stop-opacity="0"/></radialGradient><linearGradient id="pt-${ID}" x1="0" x2="1"><stop offset="0" stop-color="#3a6fd0"/><stop offset="1" stop-color="#21468f"/></linearGradient><pattern id="ml-${ID}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="none" stroke="#9aa6ba" stroke-width="1"/></pattern></defs>`;
  const sk=`url(#sk-${ID})`,rb=d.mail?`url(#ml-${ID})`:`url(#rb-${ID})`;
  // Arme
@@ -2352,7 +2370,7 @@ ${d.outfit?d.outfit:d.jacket?jacket:` <path class="cloak" d="M88,114 C70,170 60,
  <g class="headg"${d.headScale?` transform="translate(120,104) scale(${d.headScale}) translate(-120,-104)"`:''}>${head}${backHead}</g>
  ${d.over||''}${d.item||''}${d.fx||''}
  </g></g>`;
- const bd=d.short?SHORTR.reduce((t,[x,y])=>t.split(x).join(y),body):body;
+ let bd=d.short?SHORTR.reduce((t,[x,y])=>t.split(x).join(y),body):body;if(d.repl)bd=d.repl.reduce((t,[x,y])=>t.replace(x,y),bd);
  return defs+bd.replace(/TMPID/g,ID).replace(/ID/g,ID);
 }
 
@@ -2580,7 +2598,7 @@ function fill(id){
  document.getElementById('stgRune').innerHTML=RUNE(id+'st',s.c).replace(/^<svg[^>]*>|<\/svg>$/g,'');
  info.innerHTML=`<div class="pclass">${esc(bits[1]||'')}</div><h3 class="shim">${esc(s.name)}</h3><p class="stg-q">${esc(PQ[id])}</p><div class="badges">${bits.filter((_,i)=>i!==1).map(b=>`<span>${esc(b)}</span>`).join('')}</div>
  <div class="statrow"><div class="vitals">${[['tp',s.tp,'Trefferpunkte'],['rk',s.rk,'Rüstungsklasse'],['rank',s.rank,'Rang'],['gold',s.gold,'Gold']].map(([k,v,l])=>`<div class="vit"><svg viewBox="0 0 24 24" class="vi">${VI[k]}</svg><div><b>${esc(String(v))}</b><span>${l}</span></div></div>`).join('')}</div>${radar(s.attrs,s.c)}</div>
- <a class="pill stg-go" href="#card-${id}">Ganzes Profil ↓</a>`+(id==='timo'?` <button class="pill stg-go tarm-b" aria-pressed="${TARM}">${TARM?'🧥 Rüstung ausziehen':'🛡️ Rüstung anziehen'}</button>`:'')+(id==='louis'?lxPanel():'');
+ <a class="pill stg-go" href="#card-${id}">Ganzes Profil ↓</a>`+(LOOKS[id]?` <button class="pill stg-go look-b" aria-pressed="${LOOK[id]}" title="${esc(LOOKTXT[id])}">${LOOK[id]?'↩️ Altes Aussehen':'✨ Aussehen wie jetzt'}</button><p class="look-t"${LOOK[id]?'':' hidden'}>${esc(LOOKTXT[id])}</p>`:'')+(id==='louis'?lxPanel():'');
  if(typeof lxFx!=='undefined'&&lxFx){lxFx.innerHTML=''}lxForm='louis';if(id==='louis')lxFill();stg.classList.toggle('lx-on',id==='louis');
  info.classList.add('stg-on');
  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
@@ -2620,7 +2638,7 @@ function lxMorph(f){if(f===lxForm||lxBusy)return;const RM=matchMedia('(prefers-r
  lxFx.innerHTML=h;stg.classList.remove('lx-in');stg.classList.add('lx-out');
  setTimeout(()=>{lxDraw();stg.classList.remove('lx-out');void stg.offsetWidth;stg.classList.add('lx-in');lxBusy=false},460);
  clearTimeout(lxFx._t);lxFx._t=setTimeout(()=>{lxFx.innerHTML='';stg.classList.remove('lx-in')},1500)}
-info.addEventListener('click',e=>{const tb=e.target.closest('.tarm-b');if(tb){TARM=!TARM;try{localStorage.setItem('timoArmor',TARM?'1':'0')}catch(_){}svg.innerHTML=FIGURE('timo','st');tb.setAttribute('aria-pressed',TARM);tb.textContent=TARM?'🧥 Rüstung ausziehen':'🛡️ Rüstung anziehen';stg.classList.remove('pow');void stg.offsetWidth;stg.classList.add('pow');clearTimeout(stg._t);stg._t=setTimeout(()=>stg.classList.remove('pow'),1500);return}const f=e.target.closest('.lx-f');if(f){lxMorph(f.dataset.f);return}
+info.addEventListener('click',e=>{const tb=e.target.closest('.look-b');if(tb){const id=cur;LOOK[id]=!LOOK[id];try{localStorage.setItem('storyLook',JSON.stringify(LOOK))}catch(_){}svg.innerHTML=FIGURE(id,'st');tb.setAttribute('aria-pressed',LOOK[id]);tb.textContent=LOOK[id]?'↩️ Altes Aussehen':'✨ Aussehen wie jetzt';const lt=info.querySelector('.look-t');if(lt)lt.hidden=!LOOK[id];stg.classList.remove('pow');void stg.offsetWidth;stg.classList.add('pow');clearTimeout(stg._t);stg._t=setTimeout(()=>stg.classList.remove('pow'),1500);return}const f=e.target.closest('.lx-f');if(f){lxMorph(f.dataset.f);return}
  const a=e.target.closest('.lx-a');if(a&&!lxBusy){const at=LX[lxForm].atk.find(x=>x.id===a.dataset.a);lxRun(stg,svg,lxFx,document.getElementById('lxRes'),lxForm,at)}});
 fill(cur);
 }
