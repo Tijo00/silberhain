@@ -1003,9 +1003,10 @@ table.crown tbody tr:first-child td:first-child::before{content:"👑";margin-ri
 .mnote{color:var(--mute);font-size:14px;margin:10px 0 0}
 </style>
 <section class="band" id="karte"><div class="wrap">
-<h2>Karte von Silberhain</h2>
-<p class="lede">Die Akademie am Silbersee und alles, was dort passiert ist. Drück auf einen Ort, um zu sehen, was dort los war. Wähl eine Session, dann zeichnen sich die Wege jedes Charakters ein.</p>
-<div class="mtools"><span class="lab">Zeigen:</span><button class="pill mf" data-f="alle" aria-pressed="true">Alle Orte</button><button class="pill mf" data-f="kampf" aria-pressed="false">⚔ Kämpfe</button><button class="pill mf" data-f="geheim" aria-pressed="false">🗝 Geheimnisse</button><button class="pill mf" data-f="alltag" aria-pressed="false">🏫 Schulalltag</button></div>
+<h2>Karten</h2>
+<p class="lede">Alle Karten an einem Ort: die Akademie, Seris’ Landkarte und Nessas Karte. Bei der Akademie gilt: Die Akademie am Silbersee und alles, was dort passiert ist. Drück auf einen Ort, um zu sehen, was dort los war. Wähl eine Session, dann zeichnen sich die Wege jedes Charakters ein.</p>
+<div class="mtools kt-tabs" role="tablist" aria-label="Karten"><button class="pill kt-b" data-k="akad" aria-pressed="true">🏰 Akademie</button><button class="pill kt-b" data-k="seris" aria-pressed="false">🧭 Seris’ Landkarte</button><button class="pill kt-b" data-k="nessa" aria-pressed="false">🗺️ Nessas Karte</button></div>
+<div class="kt-pane" data-k="akad"><div class="mtools"><span class="lab">Zeigen:</span><button class="pill mf" data-f="alle" aria-pressed="true">Alle Orte</button><button class="pill mf" data-f="kampf" aria-pressed="false">⚔ Kämpfe</button><button class="pill mf" data-f="geheim" aria-pressed="false">🗝 Geheimnisse</button><button class="pill mf" data-f="alltag" aria-pressed="false">🏫 Schulalltag</button></div>
 <div class="mtools"><span class="lab">Wege in Session:</span><span id="sesBtns" style="display:contents"></span><button class="pill" id="sesAll">▶ Alle nacheinander</button></div>
 <div class="mtools" id="charBtns"></div>
 <div class="mapgrid">
@@ -1014,6 +1015,186 @@ table.crown tbody tr:first-child td:first-child::before{content:"👑";margin-ri
 </div>
 <div class="plist" id="plist"></div>
 <p class="mnote">Die Karte ist eine Skizze. Sicher ist: Vom Bootssteg führt ein Uferweg durchs Schilf zum Nordufer (etwa 2 Stunden zu Fuß), zur Ruine kann man auch rudern, und man kann einmal um den See laufen. Wo die Gebäude genau stehen und in welcher Reihenfolge jemand wo war, ist teils geschätzt. Bergenlowe, Sichelhain und die Fn-Zone liegen weit weg, die Richtung ist unbekannt.</p>
+</div>
+<div class="kt-pane" data-k="seris" hidden><h3 class="tw-h" id="seriskarte">Seris’ Landkarte</h3>
+<p class="lede" style="margin-top:0">Am 28.12. für 15 Gold gekauft. Genauer als Nessas Karte, mit Furten und den Pfaden, über die man nicht redet.</p>
+<div tabindex="0" role="region" aria-label="Seris’ Landkarte, seitlich verschiebbar" style="max-width:1100px;margin:14px 0 6px;border-radius:14px;overflow-x:auto;border:1px solid var(--line)">
+<svg viewBox="0 0 1000 720" role="img" aria-label="Landkarte: Silberhain im Silbersee in der Mitte. Kaltenfurt mit Fähre und Burg Varnhold im Nordwesten, Weidenbrück, Moorhof, die Furt und Bergenlowe im Südwesten, Rasthof Dreieichen und die Hauptstadt Valdris im Süden, Aschermoos und der Schweigewald im Südosten, Grenzfeste Harrn im Osten, die Fn-Zone im Nordosten, das Meer im Westen. Violette Kreuze für schlechte Brunnen bei Bergenlowe, Dreieichen und Harrn." style="display:block;width:100%;min-width:820px;height:auto;font-family:Cinzel,serif">
+<defs><radialGradient id="skP" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#e9dcb8"/><stop offset=".75" stop-color="#dccba2"/><stop offset="1" stop-color="#b79c6c"/></radialGradient>
+<pattern id="skH" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="8" stroke="#5a2b20" stroke-width="1.4" opacity=".3"/></pattern></defs>
+<rect width="1000" height="720" fill="url(#skP)"/>
+<rect x="14" y="14" width="972" height="692" fill="none" stroke="#6b5233" stroke-width="2"/><rect x="21" y="21" width="958" height="678" fill="none" stroke="#6b5233" stroke-width="1"/>
+<path d="M22,22 L96,22 Q70,110 104,190 Q128,270 84,350 Q58,430 100,520 Q126,610 88,698 L22,698Z" fill="#7d9bb0" opacity=".55"/><path d="M96,22 Q70,110 104,190 Q128,270 84,350 Q58,430 100,520 Q126,610 88,698" fill="none" stroke="#3e5566" stroke-width="2.4"/>
+<text x="55" y="370" font-size="22" fill="#22394a" text-anchor="middle" transform="rotate(-90 55 370)" font-style="italic">Das Meer</text>
+<path d="M716,22 L978,22 L978,268 L800,268 Q726,160 716,22Z" fill="url(#skH)" stroke="#5a2b20" stroke-width="2.2" stroke-dasharray="7 5"/>
+<text x="858" y="118" font-size="34" fill="#5a2b20" text-anchor="middle" font-weight="700">Fn-Zone</text>
+<text x="858" y="144" font-size="14" fill="#5a2b20" text-anchor="middle" font-style="italic">Wer hingeht, nimmt etwas mit zurück.</text>
+<path d="M278,82 L300,45 L322,82" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M300,45 l6,18 l-4,11" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M318,92 L336,61 L354,92" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M336,61 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M348,76 L372,35 L396,76" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M372,35 l6,19 l-5,12" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M394,90 L412,59 L430,90" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M412,59 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M538,80 L560,43 L582,80" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M560,43 l6,18 l-4,11" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M572,94 L598,50 L624,94" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M598,50 l6,21 l-5,13" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M620,82 L640,48 L660,82" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M640,48 l5,16 l-4,10" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M658,100 L676,69 L694,100" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M676,69 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M670,372 L690,338 L710,372" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M690,338 l5,16 l-4,10" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M701,392 L726,350 L751,392" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M726,350 l6,20 l-5,12" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M748,376 L768,342 L788,376" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M768,342 l5,16 l-4,10" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M788,390 L806,359 L824,390" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M806,359 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M132,470 L150,439 L168,470" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M150,439 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M160,486 L182,449 L204,486" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M182,449 l6,18 l-4,11" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M134,512 L150,485 L166,512" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M150,485 l4,13 l-3,8" fill="none" stroke="#6b5233" stroke-width="1.2"/>
+<path d="M674,468 L680,453 L686,468Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M657,522 L663,507 L669,522Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M694,491 L700,476 L706,491Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M663,441 L669,426 L675,441Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M652,432 L658,417 L664,432Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M695,500 L701,485 L707,500Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M681,532 L687,517 L693,532Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M651,458 L657,443 L663,458Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M710,498 L716,483 L722,498Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M690,465 L696,450 L702,465Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M666,535 L672,520 L678,535Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M657,463 L663,448 L669,463Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M671,433 L677,418 L683,433Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M677,532 L683,517 L689,532Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M678,454 L684,439 L690,454Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M665,469 L671,454 L677,469Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M681,510 L687,495 L693,510Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M691,441 L697,426 L703,441Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M687,515 L693,500 L699,515Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M693,494 L699,479 L705,494Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M675,452 L681,437 L687,452Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M675,490 L681,475 L687,490Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M679,441 L685,426 L691,441Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M682,430 L688,415 L694,430Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M681,503 L687,488 L693,503Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M683,538 L689,523 L695,538Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M709,454 L715,439 L721,454Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M696,484 L702,469 L708,484Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M680,485 L686,470 L692,485Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M701,450 L707,435 L713,450Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M673,469 L679,454 L685,469Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M677,534 L683,519 L689,534Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M649,440 L655,425 L661,440Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M649,489 L655,474 L661,489Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M296,285 L302,270 L308,285Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M289,318 L295,303 L301,318Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M297,310 L303,295 L309,310Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M300,293 L306,278 L312,293Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M265,275 L271,260 L277,275Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M260,302 L266,287 L272,302Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M268,330 L274,315 L280,330Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M284,285 L290,270 L296,285Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M267,295 L273,280 L279,295Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M283,325 L289,310 L295,325Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M276,321 L282,306 L288,321Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M268,291 L274,276 L280,291Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M262,257 L268,242 L274,257Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M301,279 L307,264 L313,279Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M273,324 L279,309 L285,324Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M295,280 L301,265 L307,280Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M263,292 L269,277 L275,292Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M267,287 L273,272 L279,287Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M285,253 L291,238 L297,253Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M258,295 L264,280 L270,295Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M174,606 L180,591 L186,606Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M205,572 L211,557 L217,572Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M205,606 L211,591 L217,606Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M205,589 L211,574 L217,589Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M216,579 L222,564 L228,579Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M201,594 L207,579 L213,594Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M220,607 L226,592 L232,607Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M181,602 L187,587 L193,602Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M212,590 L218,575 L224,590Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M206,571 L212,556 L218,571Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M210,575 L216,560 L222,575Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M222,591 L228,576 L234,591Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M210,616 L216,601 L222,616Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<path d="M201,582 L207,567 L213,582Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
+<g fill="none" stroke-linecap="round"><path d="M372,50 Q330,110 268,140 Q232,160 190,158 Q140,170 108,200" stroke="#3e5566" stroke-width="9"/><path d="M372,50 Q330,110 268,140 Q232,160 190,158 Q140,170 108,200" stroke="#7d9bb0" stroke-width="6"/><path d="M268,140 Q330,160 396,200" stroke="#3e5566" stroke-width="7"/><path d="M268,140 Q330,160 396,200" stroke="#7d9bb0" stroke-width="4.5"/><path d="M420,330 Q400,390 340,412 Q270,424 230,440 Q160,430 94,424" stroke="#3e5566" stroke-width="9"/><path d="M420,330 Q400,390 340,412 Q270,424 230,440 Q160,430 94,424" stroke="#7d9bb0" stroke-width="6"/></g>
+<path d="M390,190 Q360,250 400,308 Q450,350 520,326 Q588,306 594,244 Q592,182 530,162 Q450,142 390,190Z" fill="#7d9bb0" stroke="#3e5566" stroke-width="2.6"/>
+<text x="490" y="296" font-size="17" fill="#22394a" text-anchor="middle" font-style="italic">Silbersee</text>
+<ellipse cx="490" cy="246" rx="30" ry="15" fill="#d6c39a" stroke="#3e5566" stroke-width="1.6"/><g fill="#2a1d12"><path d="M470,248 v-16 l5,-9 l5,9 v16Z M484,248 v-24 l6,-11 l6,11 v24Z M500,248 v-16 l5,-9 l5,9 v16Z"/></g>
+<text x="490" y="204" font-size="19" fill="#2a1d12" text-anchor="middle" font-weight="700">Silberhain</text>
+<path d="M478,172 l0,-10 l6,0 l0,10 M490,170 l0,-16 l6,0 l0,16" fill="none" stroke="#2a1d12" stroke-width="2.6"/>
+<text x="502" y="150" font-size="12.5" fill="#2a1d12" text-anchor="start" >Ruine am Nordufer</text>
+<g fill="none" stroke="#5a3f22" stroke-width="3" stroke-dasharray="10 6"><path d="M387,212 Q320,200 258,160"/><path d="M410,318 Q372,360 330,384"/><path d="M330,384 Q318,420 296,440 Q276,470 252,486"/><path d="M478,336 Q498,420 482,500 Q470,570 500,634"/><path d="M590,262 Q680,284 766,282"/><path d="M482,500 Q580,560 690,580"/></g>
+<g fill="none" stroke="#8a2d1c" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"><path d="M258,166 Q262,230 200,300 Q176,390 246,478"/><path d="M252,496 Q300,575 392,580 Q440,600 476,640"/><path d="M596,240 Q660,200 690,140"/></g>
+<text x="176" y="352" font-size="12.5" fill="#8a2d1c" text-anchor="middle" font-style="italic" transform="rotate(-86 176 352)">Krähenstieg</text>
+<text x="352" y="598" font-size="12.5" fill="#8a2d1c" text-anchor="middle" font-style="italic">Salzpfad</text>
+<circle cx="258" cy="160" r="6" fill="#2a1d12"/><circle cx="258" cy="160" r="10" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
+<text x="246" y="190" font-size="18" fill="#2a1d12" text-anchor="end" font-weight="700">Kaltenfurt</text>
+<text x="246" y="206" font-size="12.5" fill="#2a1d12" text-anchor="end" >Fähre und Fährhaus</text>
+<path d="M158,109 v-18 h5 v5 h4 v-5 h6 v5 h4 v-5 h5 v18Z" fill="#2a1d12"/>
+<text x="170" y="130" font-size="16" fill="#2a1d12" text-anchor="middle" >Burg Varnhold</text>
+<circle cx="330" cy="384" r="6" fill="#2a1d12"/><circle cx="330" cy="384" r="10" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
+<text x="316" y="386" font-size="18" fill="#2a1d12" text-anchor="end" font-weight="700">Weidenbrück</text>
+<circle cx="352" cy="352" r="4" fill="#2a1d12"/>
+<text x="344" y="342" font-size="13" fill="#2a1d12" text-anchor="end" >Moorhof</text>
+<g stroke="#2a1d12" stroke-width="2.4"><path d="M288,420 l16,0 M288,426 l16,0 M288,432 l16,0"/></g>
+<text x="312" y="446" font-size="13.5" fill="#2a1d12" text-anchor="start" >Furt</text>
+<circle cx="252" cy="486" r="6" fill="#2a1d12"/><circle cx="252" cy="486" r="10" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
+<text x="268" y="492" font-size="18" fill="#2a1d12" text-anchor="start" font-weight="700">Bergenlowe</text>
+<text x="268" y="508" font-size="12.5" fill="#2a1d12" text-anchor="start" >ein Tagesritt von Silberhain</text>
+<circle cx="482" cy="500" r="5" fill="#2a1d12"/><circle cx="482" cy="500" r="9" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
+<text x="498" y="492" font-size="15" fill="#2a1d12" text-anchor="start" >Rasthof Dreieichen</text>
+<path d="M766,291 v-18 h5 v5 h4 v-5 h6 v5 h4 v-5 h5 v18Z" fill="#2a1d12"/>
+<text x="778" y="312" font-size="15" fill="#2a1d12" text-anchor="middle" >Grenzfeste Harrn</text>
+<circle cx="700" cy="582" r="5" fill="#2a1d12"/><circle cx="700" cy="582" r="9" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
+<text x="716" y="588" font-size="15" fill="#2a1d12" text-anchor="start" >Aschermoos</text>
+<text x="716" y="604" font-size="12.5" fill="#2a1d12" text-anchor="start" >Köhler, Holz, wenig Fragen</text>
+<g fill="#2a1d12"><rect x="478" y="640" width="46" height="22"/><path d="M474,640 l12,-18 l12,18Z M504,640 l12,-18 l12,18Z M488,640 l13,-30 l13,30Z"/></g>
+<text x="540" y="650" font-size="26" fill="#2a1d12" text-anchor="start" font-weight="700">Valdris</text>
+<text x="540" y="670" font-size="13" fill="#2a1d12" text-anchor="start" >Hauptstadt · sechs Tage mit dem Wagen</text>
+<text x="684" y="506" font-size="14" fill="#2f3419" text-anchor="middle" font-style="italic" font-weight="700" stroke="#dccba2" stroke-width="4" paint-order="stroke">Schweigewald</text>
+<text x="752" y="422" font-size="14" fill="#6b5233" text-anchor="middle" font-style="italic">Krähenpass-Berge</text>
+<g stroke="#6d3fa8" stroke-width="3" fill="none"><circle cx="228" cy="484" r="11"/><path d="M223,479 l10,10 M233,479 l-10,10"/></g>
+<g stroke="#6d3fa8" stroke-width="3" fill="none"><circle cx="458" cy="498" r="11"/><path d="M453,493 l10,10 M463,493 l-10,10"/></g>
+<g stroke="#6d3fa8" stroke-width="3" fill="none"><circle cx="812" cy="278" r="11"/><path d="M807,273 l10,10 M817,273 l-10,10"/></g>
+<rect x="742" y="440" width="222" height="112" rx="4" fill="#e9dcb8" stroke="#6b5233" stroke-width="1.6"/>
+<g fill="none"><path d="M756,464 h34" stroke="#5a3f22" stroke-width="3" stroke-dasharray="10 6"/><path d="M756,488 h34" stroke="#8a2d1c" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/></g>
+<text x="802" y="469" font-size="14" fill="#2a1d12" text-anchor="start" >Straße</text>
+<text x="802" y="493" font-size="14" fill="#2a1d12" text-anchor="start" >Schmugglerpfad</text>
+<g stroke="#2a1d12" stroke-width="2.4"><path d="M765,506 l16,0 M765,512 l16,0 M765,518 l16,0"/></g>
+<text x="802" y="517" font-size="14" fill="#2a1d12" text-anchor="start" >Furt</text>
+<g stroke="#6d3fa8" stroke-width="2.4" fill="none"><circle cx="773" cy="536" r="8"/><path d="M769,532 l8,8 M777,532 l-8,8"/></g>
+<text x="802" y="541" font-size="14" fill="#6d3fa8" text-anchor="start" >Brunnen schlecht</text>
+<g transform="translate(908,640)" fill="#2a1d12"><circle r="30" fill="none" stroke="#2a1d12" stroke-width="1.8"/><path d="M0,-36 L6,0 L0,36 L-6,0Z"/><path d="M-36,0 L0,-5 L36,0 L0,5Z" opacity=".45"/></g>
+<text x="908" y="598" font-size="16" fill="#2a1d12" text-anchor="middle" >N</text>
+</svg></div>
+<p class="lede" style="font-size:14px">Auf dem Handy seitlich wischen. Die drei violetten Kreuze hat Seris selbst eingezeichnet: Dort sind die Brunnen schlecht geworden. Eins davon ist Bergenlowe.</p>
+</div>
+<div class="kt-pane" data-k="nessa" hidden><h3 class="tw-h" id="nessakarte">Nessas Karte</h3>
+<p class="lede" style="margin-top:0">Gezeichnet von Nessas Vater, einem Fuhrmann. Seit Heiligabend in Maxis Tasche: „Wenn du nach Valdris gehst, brauchst du sie mehr als ich. Und dann schreibst du mir.“</p>
+<div style="max-width:900px;margin:14px 0 6px;border-radius:14px;overflow:hidden;border:1px solid var(--line)">
+<svg viewBox="0 0 900 600" role="img" aria-label="Handgezeichnete Karte von Nessa: der See Velmora mit Silberhain in der Mitte, Kaltenfurt im Nordwesten, Weidenbrück und Bergenlowe im Südwesten, die Straße nach Süden bis zur Hauptstadt Valdris, im Nordosten die Fn-Zone mit Totenkopf, im Westen nur das Wort Meer mit Fragezeichen." style="display:block;width:100%;height:auto;font-family:Cinzel,serif">
+<defs><radialGradient id="nkP" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#e9dcb8"/><stop offset=".75" stop-color="#d6c39a"/><stop offset="1" stop-color="#a98d5e"/></radialGradient>
+<pattern id="nkH" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="8" stroke="#5a2b20" stroke-width="1.6" opacity=".55"/></pattern></defs>
+<rect width="900" height="600" fill="url(#nkP)"/>
+<path d="M0,0 L900,0 L900,600 L0,600Z" fill="none" stroke="#6b5233" stroke-width="10" opacity=".35"/>
+<g fill="none" stroke="#6b5233" stroke-width="1.4" opacity=".5"><path d="M95,80 q-30,120 10,240 q30,110 -15,230"/><path d="M70,90 q-25,110 8,230 q25,110 -12,240"/></g>
+<text x="40" y="330" font-size="30" fill="#5d4a2e" opacity=".75" transform="rotate(-90 40 330)" text-anchor="middle">Meer?</text>
+<path d="M600,40 L870,40 L870,230 L640,230 Q600,140 600,40Z" fill="url(#nkH)" stroke="#5a2b20" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="735" y="120" font-size="34" fill="#5a2b20" text-anchor="middle" font-weight="700">Fn</text>
+<g transform="translate(735,170)" fill="#3b2418"><circle r="14"/><rect x="-8" y="8" width="16" height="10" rx="2"/><circle cx="-5" cy="-2" r="4" fill="#d6c39a"/><circle cx="5" cy="-2" r="4" fill="#d6c39a"/></g>
+<g fill="#6b5233" opacity=".55"><path d="M520,60 l14,-26 l14,26z"/><path d="M548,70 l12,-22 l12,22z"/><path d="M180,40 l12,-22 l12,22z"/><path d="M205,52 l10,-18 l10,18z"/></g>
+<path d="M330,170 Q300,230 345,285 Q400,330 470,305 Q540,285 545,225 Q545,160 480,140 Q400,120 330,170Z" fill="#7d9bb0" stroke="#3e5566" stroke-width="2.5"/>
+<text x="440" y="240" font-size="17" fill="#22394a" text-anchor="middle" font-style="italic">See Velmora</text>
+<g><rect x="428" y="196" width="22" height="16" fill="#3b2a1a"/><path d="M425,196 l14,-14 l14,14z" fill="#3b2a1a"/><rect x="434" y="178" width="6" height="10" fill="#3b2a1a"/></g>
+<text x="440" y="166" font-size="18" fill="#2a1d12" text-anchor="middle" font-weight="700">Silberhain</text>
+<g stroke="#5a3f22" stroke-width="2.4" fill="none" stroke-dasharray="9 6"><path d="M345,200 Q260,140 175,110"/><path d="M350,280 Q280,350 215,395"/><path d="M215,395 Q200,430 170,455"/><path d="M455,310 Q470,400 455,470 Q445,520 470,555"/></g>
+<circle cx="170" cy="105" r="7" fill="#2a1d12"/><text x="170" y="88" font-size="17" fill="#2a1d12" text-anchor="middle">Kaltenfurt</text>
+<circle cx="215" cy="395" r="7" fill="#2a1d12"/><text x="232" y="390" font-size="17" fill="#2a1d12">Weidenbrück</text>
+<circle cx="168" cy="458" r="6" fill="#2a1d12"/><text x="168" y="484" font-size="15" fill="#2a1d12" text-anchor="middle">Bergenlowe</text>
+<g transform="translate(470,560)"><rect x="-18" y="-14" width="36" height="20" fill="#3b2a1a"/><path d="M-22,-14 l22,-16 l22,16z" fill="#3b2a1a"/></g>
+<text x="520" y="566" font-size="22" fill="#2a1d12" font-weight="700">Valdris</text>
+<text x="520" y="586" font-size="12" fill="#4a3a26">Hauptstadt · „6 Tage mit dem Wagen“</text>
+<g transform="translate(800,500)" fill="#3b2a1a"><circle r="34" fill="none" stroke="#3b2a1a" stroke-width="2"/><path d="M0,-40 L7,0 L0,40 L-7,0Z"/><text y="-46" font-size="16" text-anchor="middle">N</text></g>
+<text x="560" y="455" font-size="13" fill="#4a3a26" font-style="italic" transform="rotate(-6 560 455)">Straße nach Süden, gut im Sommer, Schlamm im Frühjahr</text>
+</svg></div>
+<p class="lede" style="font-size:14px">Alles westlich vom See ist leer gelassen. Im Nordosten hat Nessas Vater nur „Fn“ und einen Totenkopf eingezeichnet.</p>
+</div>
 </div></section>
 
 <style>
@@ -1202,183 +1383,6 @@ footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1p
 <div class="tw-scene" id="twScene"></div>
 <div class="tw-names" id="twNames"></div>
 <div class="towers" id="towers"></div>
-<h3 class="tw-h" id="nessakarte">Nessas Karte</h3>
-<p class="lede" style="margin-top:0">Gezeichnet von Nessas Vater, einem Fuhrmann. Seit Heiligabend in Maxis Tasche: „Wenn du nach Valdris gehst, brauchst du sie mehr als ich. Und dann schreibst du mir.“</p>
-<div style="max-width:900px;margin:14px 0 6px;border-radius:14px;overflow:hidden;border:1px solid var(--line)">
-<svg viewBox="0 0 900 600" role="img" aria-label="Handgezeichnete Karte von Nessa: der See Velmora mit Silberhain in der Mitte, Kaltenfurt im Nordwesten, Weidenbrück und Bergenlowe im Südwesten, die Straße nach Süden bis zur Hauptstadt Valdris, im Nordosten die Fn-Zone mit Totenkopf, im Westen nur das Wort Meer mit Fragezeichen." style="display:block;width:100%;height:auto;font-family:Cinzel,serif">
-<defs><radialGradient id="nkP" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#e9dcb8"/><stop offset=".75" stop-color="#d6c39a"/><stop offset="1" stop-color="#a98d5e"/></radialGradient>
-<pattern id="nkH" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="8" stroke="#5a2b20" stroke-width="1.6" opacity=".55"/></pattern></defs>
-<rect width="900" height="600" fill="url(#nkP)"/>
-<path d="M0,0 L900,0 L900,600 L0,600Z" fill="none" stroke="#6b5233" stroke-width="10" opacity=".35"/>
-<g fill="none" stroke="#6b5233" stroke-width="1.4" opacity=".5"><path d="M95,80 q-30,120 10,240 q30,110 -15,230"/><path d="M70,90 q-25,110 8,230 q25,110 -12,240"/></g>
-<text x="40" y="330" font-size="30" fill="#5d4a2e" opacity=".75" transform="rotate(-90 40 330)" text-anchor="middle">Meer?</text>
-<path d="M600,40 L870,40 L870,230 L640,230 Q600,140 600,40Z" fill="url(#nkH)" stroke="#5a2b20" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="735" y="120" font-size="34" fill="#5a2b20" text-anchor="middle" font-weight="700">Fn</text>
-<g transform="translate(735,170)" fill="#3b2418"><circle r="14"/><rect x="-8" y="8" width="16" height="10" rx="2"/><circle cx="-5" cy="-2" r="4" fill="#d6c39a"/><circle cx="5" cy="-2" r="4" fill="#d6c39a"/></g>
-<g fill="#6b5233" opacity=".55"><path d="M520,60 l14,-26 l14,26z"/><path d="M548,70 l12,-22 l12,22z"/><path d="M180,40 l12,-22 l12,22z"/><path d="M205,52 l10,-18 l10,18z"/></g>
-<path d="M330,170 Q300,230 345,285 Q400,330 470,305 Q540,285 545,225 Q545,160 480,140 Q400,120 330,170Z" fill="#7d9bb0" stroke="#3e5566" stroke-width="2.5"/>
-<text x="440" y="240" font-size="17" fill="#22394a" text-anchor="middle" font-style="italic">See Velmora</text>
-<g><rect x="428" y="196" width="22" height="16" fill="#3b2a1a"/><path d="M425,196 l14,-14 l14,14z" fill="#3b2a1a"/><rect x="434" y="178" width="6" height="10" fill="#3b2a1a"/></g>
-<text x="440" y="166" font-size="18" fill="#2a1d12" text-anchor="middle" font-weight="700">Silberhain</text>
-<g stroke="#5a3f22" stroke-width="2.4" fill="none" stroke-dasharray="9 6"><path d="M345,200 Q260,140 175,110"/><path d="M350,280 Q280,350 215,395"/><path d="M215,395 Q200,430 170,455"/><path d="M455,310 Q470,400 455,470 Q445,520 470,555"/></g>
-<circle cx="170" cy="105" r="7" fill="#2a1d12"/><text x="170" y="88" font-size="17" fill="#2a1d12" text-anchor="middle">Kaltenfurt</text>
-<circle cx="215" cy="395" r="7" fill="#2a1d12"/><text x="232" y="390" font-size="17" fill="#2a1d12">Weidenbrück</text>
-<circle cx="168" cy="458" r="6" fill="#2a1d12"/><text x="168" y="484" font-size="15" fill="#2a1d12" text-anchor="middle">Bergenlowe</text>
-<g transform="translate(470,560)"><rect x="-18" y="-14" width="36" height="20" fill="#3b2a1a"/><path d="M-22,-14 l22,-16 l22,16z" fill="#3b2a1a"/></g>
-<text x="520" y="566" font-size="22" fill="#2a1d12" font-weight="700">Valdris</text>
-<text x="520" y="586" font-size="12" fill="#4a3a26">Hauptstadt · „6 Tage mit dem Wagen“</text>
-<g transform="translate(800,500)" fill="#3b2a1a"><circle r="34" fill="none" stroke="#3b2a1a" stroke-width="2"/><path d="M0,-40 L7,0 L0,40 L-7,0Z"/><text y="-46" font-size="16" text-anchor="middle">N</text></g>
-<text x="560" y="455" font-size="13" fill="#4a3a26" font-style="italic" transform="rotate(-6 560 455)">Straße nach Süden, gut im Sommer, Schlamm im Frühjahr</text>
-</svg></div>
-<p class="lede" style="font-size:14px">Alles westlich vom See ist leer gelassen. Im Nordosten hat Nessas Vater nur „Fn“ und einen Totenkopf eingezeichnet.</p>
-<h3 class="tw-h" id="seriskarte">Seris’ Landkarte</h3>
-<p class="lede" style="margin-top:0">Am 28.12. für 15 Gold gekauft. Genauer als Nessas Karte, mit Furten und den Pfaden, über die man nicht redet.</p>
-<div tabindex="0" role="region" aria-label="Seris’ Landkarte, seitlich verschiebbar" style="max-width:1100px;margin:14px 0 6px;border-radius:14px;overflow-x:auto;border:1px solid var(--line)">
-<svg viewBox="0 0 1000 720" role="img" aria-label="Landkarte: Silberhain im Silbersee in der Mitte. Kaltenfurt mit Fähre und Burg Varnhold im Nordwesten, Weidenbrück, Moorhof, die Furt und Bergenlowe im Südwesten, Rasthof Dreieichen und die Hauptstadt Valdris im Süden, Aschermoos und der Schweigewald im Südosten, Grenzfeste Harrn im Osten, die Fn-Zone im Nordosten, das Meer im Westen. Violette Kreuze für schlechte Brunnen bei Bergenlowe, Dreieichen und Harrn." style="display:block;width:100%;min-width:820px;height:auto;font-family:Cinzel,serif">
-<defs><radialGradient id="skP" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#e9dcb8"/><stop offset=".75" stop-color="#dccba2"/><stop offset="1" stop-color="#b79c6c"/></radialGradient>
-<pattern id="skH" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="8" stroke="#5a2b20" stroke-width="1.4" opacity=".3"/></pattern></defs>
-<rect width="1000" height="720" fill="url(#skP)"/>
-<rect x="14" y="14" width="972" height="692" fill="none" stroke="#6b5233" stroke-width="2"/><rect x="21" y="21" width="958" height="678" fill="none" stroke="#6b5233" stroke-width="1"/>
-<path d="M22,22 L96,22 Q70,110 104,190 Q128,270 84,350 Q58,430 100,520 Q126,610 88,698 L22,698Z" fill="#7d9bb0" opacity=".55"/><path d="M96,22 Q70,110 104,190 Q128,270 84,350 Q58,430 100,520 Q126,610 88,698" fill="none" stroke="#3e5566" stroke-width="2.4"/>
-<text x="55" y="370" font-size="22" fill="#22394a" text-anchor="middle" transform="rotate(-90 55 370)" font-style="italic">Das Meer</text>
-<path d="M716,22 L978,22 L978,268 L800,268 Q726,160 716,22Z" fill="url(#skH)" stroke="#5a2b20" stroke-width="2.2" stroke-dasharray="7 5"/>
-<text x="858" y="118" font-size="34" fill="#5a2b20" text-anchor="middle" font-weight="700">Fn-Zone</text>
-<text x="858" y="144" font-size="14" fill="#5a2b20" text-anchor="middle" font-style="italic">Wer hingeht, nimmt etwas mit zurück.</text>
-<path d="M278,82 L300,45 L322,82" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M300,45 l6,18 l-4,11" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M318,92 L336,61 L354,92" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M336,61 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M348,76 L372,35 L396,76" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M372,35 l6,19 l-5,12" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M394,90 L412,59 L430,90" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M412,59 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M538,80 L560,43 L582,80" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M560,43 l6,18 l-4,11" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M572,94 L598,50 L624,94" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M598,50 l6,21 l-5,13" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M620,82 L640,48 L660,82" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M640,48 l5,16 l-4,10" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M658,100 L676,69 L694,100" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M676,69 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M670,372 L690,338 L710,372" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M690,338 l5,16 l-4,10" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M701,392 L726,350 L751,392" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M726,350 l6,20 l-5,12" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M748,376 L768,342 L788,376" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M768,342 l5,16 l-4,10" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M788,390 L806,359 L824,390" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M806,359 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M132,470 L150,439 L168,470" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M150,439 l4,14 l-4,9" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M160,486 L182,449 L204,486" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M182,449 l6,18 l-4,11" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M134,512 L150,485 L166,512" fill="#cdb98c" stroke="#6b5233" stroke-width="1.8"/><path d="M150,485 l4,13 l-3,8" fill="none" stroke="#6b5233" stroke-width="1.2"/>
-<path d="M674,468 L680,453 L686,468Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M657,522 L663,507 L669,522Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M694,491 L700,476 L706,491Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M663,441 L669,426 L675,441Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M652,432 L658,417 L664,432Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M695,500 L701,485 L707,500Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M681,532 L687,517 L693,532Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M651,458 L657,443 L663,458Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M710,498 L716,483 L722,498Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M690,465 L696,450 L702,465Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M666,535 L672,520 L678,535Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M657,463 L663,448 L669,463Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M671,433 L677,418 L683,433Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M677,532 L683,517 L689,532Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M678,454 L684,439 L690,454Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M665,469 L671,454 L677,469Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M681,510 L687,495 L693,510Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M691,441 L697,426 L703,441Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M687,515 L693,500 L699,515Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M693,494 L699,479 L705,494Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M675,452 L681,437 L687,452Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M675,490 L681,475 L687,490Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M679,441 L685,426 L691,441Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M682,430 L688,415 L694,430Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M681,503 L687,488 L693,503Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M683,538 L689,523 L695,538Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M709,454 L715,439 L721,454Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M696,484 L702,469 L708,484Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M680,485 L686,470 L692,485Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M701,450 L707,435 L713,450Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M673,469 L679,454 L685,469Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M677,534 L683,519 L689,534Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M649,440 L655,425 L661,440Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M649,489 L655,474 L661,489Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M296,285 L302,270 L308,285Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M289,318 L295,303 L301,318Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M297,310 L303,295 L309,310Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M300,293 L306,278 L312,293Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M265,275 L271,260 L277,275Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M260,302 L266,287 L272,302Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M268,330 L274,315 L280,330Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M284,285 L290,270 L296,285Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M267,295 L273,280 L279,295Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M283,325 L289,310 L295,325Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M276,321 L282,306 L288,321Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M268,291 L274,276 L280,291Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M262,257 L268,242 L274,257Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M301,279 L307,264 L313,279Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M273,324 L279,309 L285,324Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M295,280 L301,265 L307,280Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M263,292 L269,277 L275,292Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M267,287 L273,272 L279,287Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M285,253 L291,238 L297,253Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M258,295 L264,280 L270,295Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M174,606 L180,591 L186,606Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M205,572 L211,557 L217,572Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M205,606 L211,591 L217,606Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M205,589 L211,574 L217,589Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M216,579 L222,564 L228,579Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M201,594 L207,579 L213,594Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M220,607 L226,592 L232,607Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M181,602 L187,587 L193,602Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M212,590 L218,575 L224,590Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M206,571 L212,556 L218,571Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M210,575 L216,560 L222,575Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M222,591 L228,576 L234,591Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M210,616 L216,601 L222,616Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<path d="M201,582 L207,567 L213,582Z" fill="#7c8452" stroke="#4c5230" stroke-width="1"/>
-<g fill="none" stroke-linecap="round"><path d="M372,50 Q330,110 268,140 Q232,160 190,158 Q140,170 108,200" stroke="#3e5566" stroke-width="9"/><path d="M372,50 Q330,110 268,140 Q232,160 190,158 Q140,170 108,200" stroke="#7d9bb0" stroke-width="6"/><path d="M268,140 Q330,160 396,200" stroke="#3e5566" stroke-width="7"/><path d="M268,140 Q330,160 396,200" stroke="#7d9bb0" stroke-width="4.5"/><path d="M420,330 Q400,390 340,412 Q270,424 230,440 Q160,430 94,424" stroke="#3e5566" stroke-width="9"/><path d="M420,330 Q400,390 340,412 Q270,424 230,440 Q160,430 94,424" stroke="#7d9bb0" stroke-width="6"/></g>
-<path d="M390,190 Q360,250 400,308 Q450,350 520,326 Q588,306 594,244 Q592,182 530,162 Q450,142 390,190Z" fill="#7d9bb0" stroke="#3e5566" stroke-width="2.6"/>
-<text x="490" y="296" font-size="17" fill="#22394a" text-anchor="middle" font-style="italic">Silbersee</text>
-<ellipse cx="490" cy="246" rx="30" ry="15" fill="#d6c39a" stroke="#3e5566" stroke-width="1.6"/><g fill="#2a1d12"><path d="M470,248 v-16 l5,-9 l5,9 v16Z M484,248 v-24 l6,-11 l6,11 v24Z M500,248 v-16 l5,-9 l5,9 v16Z"/></g>
-<text x="490" y="204" font-size="19" fill="#2a1d12" text-anchor="middle" font-weight="700">Silberhain</text>
-<path d="M478,172 l0,-10 l6,0 l0,10 M490,170 l0,-16 l6,0 l0,16" fill="none" stroke="#2a1d12" stroke-width="2.6"/>
-<text x="502" y="150" font-size="12.5" fill="#2a1d12" text-anchor="start" >Ruine am Nordufer</text>
-<g fill="none" stroke="#5a3f22" stroke-width="3" stroke-dasharray="10 6"><path d="M387,212 Q320,200 258,160"/><path d="M410,318 Q372,360 330,384"/><path d="M330,384 Q318,420 296,440 Q276,470 252,486"/><path d="M478,336 Q498,420 482,500 Q470,570 500,634"/><path d="M590,262 Q680,284 766,282"/><path d="M482,500 Q580,560 690,580"/></g>
-<g fill="none" stroke="#8a2d1c" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"><path d="M258,166 Q262,230 200,300 Q176,390 246,478"/><path d="M252,496 Q300,575 392,580 Q440,600 476,640"/><path d="M596,240 Q660,200 690,140"/></g>
-<text x="176" y="352" font-size="12.5" fill="#8a2d1c" text-anchor="middle" font-style="italic" transform="rotate(-86 176 352)">Krähenstieg</text>
-<text x="352" y="598" font-size="12.5" fill="#8a2d1c" text-anchor="middle" font-style="italic">Salzpfad</text>
-<circle cx="258" cy="160" r="6" fill="#2a1d12"/><circle cx="258" cy="160" r="10" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
-<text x="246" y="190" font-size="18" fill="#2a1d12" text-anchor="end" font-weight="700">Kaltenfurt</text>
-<text x="246" y="206" font-size="12.5" fill="#2a1d12" text-anchor="end" >Fähre und Fährhaus</text>
-<path d="M158,109 v-18 h5 v5 h4 v-5 h6 v5 h4 v-5 h5 v18Z" fill="#2a1d12"/>
-<text x="170" y="130" font-size="16" fill="#2a1d12" text-anchor="middle" >Burg Varnhold</text>
-<circle cx="330" cy="384" r="6" fill="#2a1d12"/><circle cx="330" cy="384" r="10" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
-<text x="316" y="386" font-size="18" fill="#2a1d12" text-anchor="end" font-weight="700">Weidenbrück</text>
-<circle cx="352" cy="352" r="4" fill="#2a1d12"/>
-<text x="344" y="342" font-size="13" fill="#2a1d12" text-anchor="end" >Moorhof</text>
-<g stroke="#2a1d12" stroke-width="2.4"><path d="M288,420 l16,0 M288,426 l16,0 M288,432 l16,0"/></g>
-<text x="312" y="446" font-size="13.5" fill="#2a1d12" text-anchor="start" >Furt</text>
-<circle cx="252" cy="486" r="6" fill="#2a1d12"/><circle cx="252" cy="486" r="10" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
-<text x="268" y="492" font-size="18" fill="#2a1d12" text-anchor="start" font-weight="700">Bergenlowe</text>
-<text x="268" y="508" font-size="12.5" fill="#2a1d12" text-anchor="start" >ein Tagesritt von Silberhain</text>
-<circle cx="482" cy="500" r="5" fill="#2a1d12"/><circle cx="482" cy="500" r="9" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
-<text x="498" y="492" font-size="15" fill="#2a1d12" text-anchor="start" >Rasthof Dreieichen</text>
-<path d="M766,291 v-18 h5 v5 h4 v-5 h6 v5 h4 v-5 h5 v18Z" fill="#2a1d12"/>
-<text x="778" y="312" font-size="15" fill="#2a1d12" text-anchor="middle" >Grenzfeste Harrn</text>
-<circle cx="700" cy="582" r="5" fill="#2a1d12"/><circle cx="700" cy="582" r="9" fill="none" stroke="#2a1d12" stroke-width="1.4"/>
-<text x="716" y="588" font-size="15" fill="#2a1d12" text-anchor="start" >Aschermoos</text>
-<text x="716" y="604" font-size="12.5" fill="#2a1d12" text-anchor="start" >Köhler, Holz, wenig Fragen</text>
-<g fill="#2a1d12"><rect x="478" y="640" width="46" height="22"/><path d="M474,640 l12,-18 l12,18Z M504,640 l12,-18 l12,18Z M488,640 l13,-30 l13,30Z"/></g>
-<text x="540" y="650" font-size="26" fill="#2a1d12" text-anchor="start" font-weight="700">Valdris</text>
-<text x="540" y="670" font-size="13" fill="#2a1d12" text-anchor="start" >Hauptstadt · sechs Tage mit dem Wagen</text>
-<text x="684" y="506" font-size="14" fill="#2f3419" text-anchor="middle" font-style="italic" font-weight="700" stroke="#dccba2" stroke-width="4" paint-order="stroke">Schweigewald</text>
-<text x="752" y="422" font-size="14" fill="#6b5233" text-anchor="middle" font-style="italic">Krähenpass-Berge</text>
-<g stroke="#6d3fa8" stroke-width="3" fill="none"><circle cx="228" cy="484" r="11"/><path d="M223,479 l10,10 M233,479 l-10,10"/></g>
-<g stroke="#6d3fa8" stroke-width="3" fill="none"><circle cx="458" cy="498" r="11"/><path d="M453,493 l10,10 M463,493 l-10,10"/></g>
-<g stroke="#6d3fa8" stroke-width="3" fill="none"><circle cx="812" cy="278" r="11"/><path d="M807,273 l10,10 M817,273 l-10,10"/></g>
-<rect x="742" y="440" width="222" height="112" rx="4" fill="#e9dcb8" stroke="#6b5233" stroke-width="1.6"/>
-<g fill="none"><path d="M756,464 h34" stroke="#5a3f22" stroke-width="3" stroke-dasharray="10 6"/><path d="M756,488 h34" stroke="#8a2d1c" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/></g>
-<text x="802" y="469" font-size="14" fill="#2a1d12" text-anchor="start" >Straße</text>
-<text x="802" y="493" font-size="14" fill="#2a1d12" text-anchor="start" >Schmugglerpfad</text>
-<g stroke="#2a1d12" stroke-width="2.4"><path d="M765,506 l16,0 M765,512 l16,0 M765,518 l16,0"/></g>
-<text x="802" y="517" font-size="14" fill="#2a1d12" text-anchor="start" >Furt</text>
-<g stroke="#6d3fa8" stroke-width="2.4" fill="none"><circle cx="773" cy="536" r="8"/><path d="M769,532 l8,8 M777,532 l-8,8"/></g>
-<text x="802" y="541" font-size="14" fill="#6d3fa8" text-anchor="start" >Brunnen schlecht</text>
-<g transform="translate(908,640)" fill="#2a1d12"><circle r="30" fill="none" stroke="#2a1d12" stroke-width="1.8"/><path d="M0,-36 L6,0 L0,36 L-6,0Z"/><path d="M-36,0 L0,-5 L36,0 L0,5Z" opacity=".45"/></g>
-<text x="908" y="598" font-size="16" fill="#2a1d12" text-anchor="middle" >N</text>
-</svg></div>
-<p class="lede" style="font-size:14px">Auf dem Handy seitlich wischen. Die drei violetten Kreuze hat Seris selbst eingezeichnet: Dort sind die Brunnen schlecht geworden. Eins davon ist Bergenlowe.</p>
 </div></section>
 
 <footer><div class="wrap">Chronik der Kampagne „Akademie von Silberhain“ · Stand Session 20, 28.12. im Spiel (15.12.2026) · Nur Wissen, das die Gang selbst erlebt hat, keine Spielleiter-Geheimnisse.</div></footer>
@@ -4676,5 +4680,13 @@ requestAnimationFrame(loop);
 </script>
 <script>
 document.querySelectorAll('#stats table,#storystats table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());if((h[0]==='#'&&h.includes('Schaden'))||h.includes('Gerettet / befreit'))t.classList.add('crown')});
+</script>
+<script>
+{const bs=[...document.querySelectorAll('.kt-b')],ps=[...document.querySelectorAll('.kt-pane')];
+ const show=k=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));ps.forEach(p=>p.hidden=p.dataset.k!==k)};
+ bs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+ const fromHash=()=>{const h=location.hash;if(h==='#nessakarte')show('nessa');else if(h==='#seriskarte')show('seris')};
+ addEventListener('hashchange',fromHash);fromHash();
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#nessakarte"],a[href="#seriskarte"]');if(a)setTimeout(fromHash,0)});}
 </script>
 </body>
