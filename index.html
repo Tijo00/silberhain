@@ -1051,15 +1051,20 @@ table.crown tbody tr:first-child td:first-child::before{content:"👑";margin-ri
 </div></section>
 <section class="band" id="vorleser"><div class="wrap">
 <h2>🎙️ Vorleser</h2>
-<p class="lede">Füg einen Text aus dem Spiel ein, und er wird vorgelesen. Erzählung, wörtliche Rede und geflüsterte oder geschriene Stellen klingen dabei unterschiedlich, und jede Person bekommt ihre eigene Stimmlage. Am besten klingt es im Edge-Browser oder in Chrome, weil die dort die schönsten deutschen Stimmen haben.</p>
+<p class="lede">Füg einen Text aus dem Spiel ein, und er wird wie ein Hörspiel vorgelesen. Ein alter Erzähler liest die Erzählung, und jede Figur bekommt ihre eigene Stimme: Timo, Marc und Maxi genauso wie Ithriel, Halvard, Nessa und alle anderen. Wer spricht, erkennt der Vorleser an „Name:“ vor der Rede oder an Sätzen wie „…“, sagt Ithriel. Wut, Angst, Trauer, Flüstern und Schreie klingen unterschiedlich. Am besten klingt es mit guten Stimmen auf dem Gerät (siehe Tipp unten).</p>
 <div class="vl">
- <textarea id="vlText" rows="9" placeholder="Hier den Text aus dem Spiel-Chat einfügen …&#10;&#10;Beispiel: Halvard legt den Stift hin. **Halvard:** „…Dad. Du hast mich noch nie so genannt.“"></textarea>
+ <textarea id="vlText" rows="9" placeholder="Hier den Text aus dem Spiel-Chat einfügen …&#10;&#10;Beispiel: Ithriel legt die Feder hin. „Ihr wart wieder im Westflügel.“&#10;**Timo:** „Wir? Nie.“&#10;Maxi flüstert: „Sie weiß es.“"></textarea>
  <div class="vl-tools">
   <button class="pill vl-play" id="vlPlay">▶ Vorlesen</button><button class="pill" id="vlPause" disabled>⏸ Pause</button><button class="pill" id="vlStop" disabled>⏹ Stopp</button>
-  <label>Erzähler <select id="vlVoiceN"></select></label><label>Stimmen <select id="vlVoiceD"></select></label>
   <label>Tempo <input type="range" id="vlRate" min="0.7" max="1.3" step="0.05" value="0.95"></label>
   <label class="vl-ck"><input type="checkbox" id="vlEmo" checked> Gefühl</label>
-  <button class="pill" id="vlLast" title="Fügt den Anfang des aktuellen Buch-Kapitels ein">📖 Beispiel aus dem Buch</button>
+  <button class="pill" id="vlRoles" aria-expanded="false">🎭 Stimmen der Figuren</button>
+  <button class="pill" id="vlLast">📖 Beispiel aus dem Buch</button>
+ </div>
+ <div class="vl-roles" id="vlRolePanel" hidden>
+  <p class="vl-note">Hier stellst du ein, wie jede Figur klingt. „Höhe“ macht die Stimme tiefer oder höher, „Tempo“ langsamer oder schneller. Mit ▶ hörst du eine Probe. Deine Einstellungen werden auf diesem Gerät gespeichert.</p>
+  <div class="vl-rl" id="vlRoleList"></div>
+  <div class="vl-rtools"><select id="vlAdd"><option value="">+ weitere Figur hinzufügen …</option></select><button class="pill" id="vlReset">Alles zurücksetzen</button></div>
  </div>
  <div class="vl-read" id="vlRead" aria-live="off"></div>
  <p class="vl-note" id="vlNote"></p>
@@ -1070,70 +1075,156 @@ table.crown tbody tr:first-child td:first-child::before{content:"👑";margin-ri
 .vl textarea:focus{outline:none;border-color:#b88cff;box-shadow:0 0 18px #b88cff44}
 .vl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
 .vl-tools label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute)}
-.vl-tools select{max-width:200px;background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
+.vl select{max-width:210px;background:var(--bg3);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}
 .vl-play{background:linear-gradient(135deg,#6a3fc0,#4fb3ff)!important;color:#fff!important;font-weight:700}
-.vl-read{background:radial-gradient(120% 100% at 0 0,#6a3fc022,transparent 60%),var(--bg3);border:1px solid var(--line);border-radius:14px;padding:16px 18px;line-height:1.75;font-size:16px;max-height:360px;overflow:auto}
+.vl-roles{background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.vl-rl{display:grid;gap:6px;max-height:420px;overflow:auto;margin:8px 0}
+.vl-r{display:grid;grid-template-columns:minmax(110px,1.1fr) minmax(120px,1.4fr) 1fr 1fr 36px;gap:8px;align-items:center;font-size:13px;padding:6px 8px;border-radius:10px;background:#ffffff08}
+.vl-r b{display:flex;align-items:center;gap:6px}.vl-r b i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--rc,#888);box-shadow:0 0 8px var(--rc,#888)}
+.vl-r label{display:flex;flex-direction:column;font-size:11px;color:var(--mute)}.vl-r input[type=range]{width:100%}
+.vl-r select{max-width:none;width:100%}
+.vl-r .vl-t{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg2,#151b2b);color:var(--ink);cursor:pointer}
+.vl-r.hl{outline:1px solid #b88cff66}
+.vl-rtools{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:640px){.vl-r{grid-template-columns:1fr 1fr 36px}.vl-r b{grid-column:1/-1}.vl-r .vl-vs{grid-column:1/-1}}
+.vl-read{background:radial-gradient(120% 100% at 0 0,#6a3fc022,transparent 60%),var(--bg3);border:1px solid var(--line);border-radius:14px;padding:16px 18px;line-height:1.8;font-size:16px;max-height:380px;overflow:auto}
 .vl-read:empty{display:none}
-.vl-read span{transition:background .2s,color .2s;border-radius:5px;padding:1px 2px}
-.vl-read span.q{color:#e8dcff}.vl-read span.w{font-style:italic;opacity:.85}.vl-read span.l{font-weight:700}
+.vl-read span{transition:background .2s,color .2s;border-radius:5px;padding:1px 2px;cursor:pointer}
+.vl-read span.q{color:var(--rc,#e8dcff)}.vl-read span.w{font-style:italic;opacity:.85}
+.vl-read span.l{font-weight:700;color:var(--rc,#fff);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .vl-read span.on{background:#b88cff40;color:#fff;box-shadow:0 0 12px #b88cff55}
 .vl-note{font-size:13px;color:var(--mute)}
 </style>
 <script>
-{const S=window.speechSynthesis,ta=document.getElementById('vlText'),rd=document.getElementById('vlRead'),note=document.getElementById('vlNote');
- const bP=document.getElementById('vlPlay'),bPa=document.getElementById('vlPause'),bS=document.getElementById('vlStop'),sN=document.getElementById('vlVoiceN'),sD=document.getElementById('vlVoiceD'),rate=document.getElementById('vlRate'),emo=document.getElementById('vlEmo');
+{const S=window.speechSynthesis,$=id=>document.getElementById(id),ta=$('vlText'),rd=$('vlRead'),note=$('vlNote');
+ const bP=$('vlPlay'),bPa=$('vlPause'),bS=$('vlStop'),rate=$('vlRate'),emo=$('vlEmo');
+ const VP={"Berrin Einarm":["m",0.82,0.9,["Berrin Einarm","Berrin","Einarm"]],"Ilse vom Moorhof":["f",1.07,1.02,["Ilse vom Moorhof","Ilse","Moorhof"]],"Köhler Rautner":["m",0.97,0.97,["Köhler Rautner","Rautner"]],"Alter Ebbe":["m",1.0,0.96,["Alter Ebbe","Ebbe"]],"Torvi":["m",0.84,0.99,["Torvi","Torvi"]],"Hedda Bergenlowe":["f",0.99,0.93,["Hedda Bergenlowe","Hedda"]],"Doran Asch":["m",0.99,0.96,["Doran Asch","Doran","Asch"]],"Merrit Tellwyn":["f",1.0,0.91,["Merrit Tellwyn","Merrit","Tellwyn"]],"Wendel":["m",1.01,0.96,["Wendel","Wendel"]],"Grieß":["m",0.96,1.01,["Grieß","Grieß"]],"Der Vogt von Bergenlowe":["m",1.03,1.03,["Der Vogt von Bergenlowe","Vogt"]],"Timos Mutter":["f",1.09,1.01,["Timos Mutter"]],"Jonte":["m",1.03,0.98,["Jonte","Jonte"]],"Witwe Marthe":["f",1.17,1.02,["Witwe Marthe","Marthe"]],"Bastian":["m",1.04,0.97,["Bastian","Bastian"]],"Sefton":["m",0.85,0.92,["Sefton","Sefton"]],"Ilka":["f",1.13,1.03,["Ilka","Ilka"]],"Pflaume":["m",1.19,1.07,["Pflaume","Pflaume"]],"Timos Schwester":["f",1.3,1.05,["Timos Schwester","Schwester"]],"Henrike Moorwald":["f",1.12,0.96,["Henrike Moorwald","Henrike","Moorwald"]],"Gunda":["f",1.08,0.99,["Gunda","Gunda"]],"Asger":["m",1.06,0.99,["Asger","Asger"]],"Benno Strick":["m",0.87,0.89,["Benno Strick","Benno","Strick"]],"Sayuna":["f",1.09,1.04,["Sayuna","Sayuna"]],"Die Frau unter dem Westflügel":["f",1.15,1.0,["Die Frau unter dem Westflügel","Frau","Westflügel"]],"Marc Eggerhard":["m",0.9,0.9,["Marc Eggerhard","Marc"]],"Maxi Sternweber":["m",1.14,1.07,["Maxi Sternweber","Maxi"]],"Timo Joel Bergenlowe":["m",0.8,0.97,["Timo Joel Bergenlowe","Timo"]],"Louiss":["m",0.86,0.95,["Louiss"]],"Oliwier":["m",0.96,1.02,["Oliwier"]],"Ithriel Mondwacht":["f",0.86,0.84,["Ithriel Mondwacht","Ithriel","Ihtriel","Mondwacht","Rektorin"]],"Halvard Sternweber":["m",0.84,0.9,["Halvard Sternweber","Halvard"]],"Brenna Eisenarm":["f",0.94,0.94,["Brenna Eisenarm","Brenna","Eisenarm"]],"Fennick":["f",1.13,0.98,["Fennick","Fennick"]],"Ondine":["f",1.1,0.99,["Ondine","Ondine"]],"Orvin Nachtschatt":["m",1.05,0.96,["Orvin Nachtschatt","Orvin","Nachtschatt"]],"Pelk":["m",1.0,1.04,["Pelk","Pelk"]],"Thessal":["m",1.04,1.0,["Thessal","Thessal"]],"Magistra Eichel":["f",1.17,0.98,["Magistra Eichel","Eichel"]],"Hilde Ambossfaust":["f",0.96,0.94,["Hilde Ambossfaust","Hilde","Ambossfaust"]],"Bragi Eisenfaust":["m",0.86,0.96,["Bragi Eisenfaust","Bragi","Eisenfaust"]],"Ruta":["f",1.11,1.0,["Ruta","Ruta"]],"Aurelian Dusk":["m",1.03,1.01,["Aurelian Dusk","Aurelian","Dusk"]],"Sylwen Vael":["f",1.08,1.02,["Sylwen Vael","Sylwen"]],"Varrok Glutschuppe":["m",0.82,0.86,["Varrok Glutschuppe","Varrok","Glutschuppe"]],"Seris":["f",1.07,0.97,["Seris","Seris"]],"Kestra":["f",1.11,1.12,["Kestra","Kestra"]],"Kael Varnhold":["m",0.96,0.97,["Kael Varnhold","Kael"]],"Mirelle Tauwind":["f",1.17,0.93,["Mirelle Tauwind","Mirelle","Tauwind"]],"Hrodna":["f",0.94,1.06,["Hrodna","Hrodna"]],"Ulvar":["m",0.93,0.98,["Ulvar","Ulvar"]],"Fip Ackerlee":["m",1.05,1.04,["Fip Ackerlee","Fip","Ackerlee"]],"Pell Grauweiler":["m",1.23,1.01,["Pell Grauweiler","Pell","Grauweiler"]],"Lomm":["m",1.02,0.99,["Lomm","Lomm"]],"Kip":["m",1.14,1.02,["Kip","Kip"]],"Fenrel":["m",1.01,1.03,["Fenrel","Fenrel"]],"Mossa":["f",1.13,0.97,["Mossa","Mossa"]],"Jaro":["m",0.94,1.12,["Jaro","Jaro"]],"Brisa":["f",1.17,1.02,["Brisa","Brisa"]],"Ysolde":["f",1.16,0.99,["Ysolde","Ysolde"]],"Ssera Grünhort":["f",1.07,1.04,["Ssera Grünhort","Ssera"]],"Thessi Grünhort":["f",1.13,1.03,["Thessi Grünhort","Thessi"]],"Lina Ruhm":["f",1.16,0.98,["Lina Ruhm","Lina"]],"Oskar Ruhm":["m",1.04,0.99,["Oskar Ruhm","Oskar"]],"Saphine Vey":["f",1.11,0.96,["Saphine Vey","Saphine","Vey"]],"Rena Holm":["f",1.17,1.0,["Rena Holm","Rena","Holm"]],"Dario":["m",1.02,1.03,["Dario","Dario"]],"Nessa":["f",1.18,0.98,["Nessa","Nessa"]],"Pim":["m",1.15,1.02,["Pim","Pim"]],"Dorn":["m",0.83,0.97,["Dorn","Dorn"]],"Benedikt Sohl":["m",0.98,1.03,["Benedikt Sohl","Benedikt","Sohl"]],"Borak Eisenzahn":["m",0.85,0.93,["Borak Eisenzahn","Borak","Eisenzahn"]],"Thalia Nachtfeder":["f",1.1,1.03,["Thalia Nachtfeder","Thalia","Nachtfeder"]],"Selene Quell":["f",1.14,0.97,["Selene Quell","Selene","Quell"]],"Harun Kohlweiß":["m",0.92,0.94,["Harun Kohlweiß","Harun","Kohlweiß"]],"Sten Hollerbach":["m",1.01,0.98,["Sten Hollerbach","Sten","Hollerbach"]],"Ruben Fass":["m",0.95,0.98,["Ruben Fass","Ruben","Fass"]],"Meisterin Runa Esse":["f",1.01,0.97,["Meisterin Runa Esse","Esse"]],"Die Kapuzengestalt":["m",1.02,1.02,["Die Kapuzengestalt","Kapuzengestalt"]],"Runa Eis":["f",1.07,1.0,["Runa Eis","Eis"]],"Hagen Rost":["m",1.05,0.99,["Hagen Rost","Hagen","Rost"]],"Udo Rabenstein":["m",0.99,1.03,["Udo Rabenstein","Udo","Rabenstein"]],"Brann":["m",1.01,0.97,["Brann","Brann"]],"Thorne":["m",1.0,0.99,["Thorne","Thorne"]],"Lady Isolde Varnhold":["f",1.08,1.01,["Lady Isolde Varnhold","Isolde"]],"Gerrit Kalk":["m",1.03,1.01,["Gerrit Kalk","Gerrit","Kalk"]],"Garrow":["m",1.02,1.01,["Garrow","Garrow"]],"Corvin Aschental":["m",0.85,0.97,["Corvin Aschental","Corvin","Aschental"]],"Lord Varnhold":["m",1.05,0.99,["Lord Varnhold"]],"Liora":["f",1.07,0.97,["Liora","Liora"]],"Caelan Vael":["m",0.96,1.04,["Caelan Vael","Caelan"]],"Nayra":["f",1.01,0.93,["Nayra","Nayra"]],"Elin Haverbrook":["f",1.11,0.97,["Elin Haverbrook","Elin","Haverbrook"]],"Tomas Brink":["m",0.99,1.01,["Tomas Brink","Tomas","Brink"]],"Joran Feld":["m",0.96,1.03,["Joran Feld","Joran","Feld"]],"Aldric Eggerhard":["m",1.04,1.0,["Aldric Eggerhard","Aldric"]],"Wenna Rauch":["f",1.08,1.04,["Wenna Rauch","Wenna","Rauch"]],"Lissa Krähenfeld":["f",1.14,1.0,["Lissa Krähenfeld","Lissa","Krähenfeld"]],"Magister Tharon Glutfaust":["m",0.9,0.87,["Magister Tharon Glutfaust","Tharon","Glutfaust"]],"Mutter Brigga":["f",1.0,0.9,["Mutter Brigga","Brigga"]],"Magistra Veyla Dunkelglas":["f",1.06,0.99,["Magistra Veyla Dunkelglas","Veyla","Dunkelglas"]],"Odo Hartwig":["m",1.04,1.0,["Odo Hartwig","Odo","Hartwig"]],"Gerold Eggerhard":["m",0.9,0.92,["Gerold Eggerhard","Gerold"]],"Solvarys":["m",0.86,0.9,["Solvarys","Solvarys"]],"Kharas Messingherz":["m",0.82,0.89,["Kharas Messingherz","Kharas","Messingherz"]],"Der Namenlose":["m",0.83,0.99,["Der Namenlose","Namenlose"]],"Tobias":["m",0.96,0.97,["Tobias","Tobias"]],"Die Beraterin im grauen Schleier":["f",1.03,0.9,["Die Beraterin im grauen Schleier","Beraterin"]],"Velis":["f",1.06,0.98,["Velis","Velis"]]};
+ VP['Erzähler']=['m',.74,.86,['Erzähler']];
+ const MAIN=['Erzähler','Timo Joel Bergenlowe','Marc Eggerhard','Maxi Sternweber','Louiss','Oliwier','Ithriel Mondwacht'];
+ const SHORT=n=>({'Timo Joel Bergenlowe':'Timo','Marc Eggerhard':'Marc','Maxi Sternweber':'Maxi','Ithriel Mondwacht':'Ithriel'}[n]||n);
+ const RC={'Erzähler':'#e7c26a','Timo Joel Bergenlowe':'#b88cff','Marc Eggerhard':'#9fd8ff','Maxi Sternweber':'#ffa04a','Louiss':'#6fd18a','Oliwier':'#e0b860','Ithriel Mondwacht':'#dfe6ff'};
+ const NOALIAS=new Set(['Moorhof','Bergenlowe','Dreieichen','Varnhold','Rasthof','Kaltenfurt','Weidenbrück','Valdris','Silberhain']);
+ const AL=[];for(const [n,v] of Object.entries(VP))for(const a of v[3])if(!NOALIAS.has(a)||a===n)AL.push([a,n]);
+ AL.sort((x,y)=>y[0].length-x[0].length);
+ const esc2=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const ALRE=new RegExp('(^|[^\\wÄÖÜäöüß])('+AL.map(a=>esc2(a[0])).join('|')+')(?![\\wÄÖÜäöüß])','g');
+ const AMAP=Object.fromEntries(AL);
+ let US={};try{US=JSON.parse(localStorage.getItem('vlVoices')||'{}')}catch(_){}
+ const save=()=>{try{localStorage.setItem('vlVoices',JSON.stringify(US))}catch(_){}};
  try{ta.value=localStorage.getItem('vlText')||''}catch(_){}
  ta.addEventListener('input',()=>{try{localStorage.setItem('vlText',ta.value)}catch(_){}});
- if(!S){note.textContent='Dein Browser kann leider nicht vorlesen. Probier Chrome oder Edge.';bP.disabled=true;}
- let V=[];
- const score=v=>(/natural|neural|online/i.test(v.name)?10:0)+(/google/i.test(v.name)?5:0)+(v.lang==='de-DE'?2:0);
- const fill=()=>{V=S.getVoices().filter(v=>/^de/i.test(v.lang)).sort((a,b)=>score(b)-score(a));if(!V.length)V=S.getVoices();
-  const opts=V.map((v,i)=>`<option value="${i}">${v.name.replace(/Microsoft |Google |\(.*?\)|- German.*$/g,'').trim()||v.name}</option>`).join('');
-  sN.innerHTML=opts;sD.innerHTML=opts;sD.value=V.length>1?1:0;
-  note.textContent=V.length?(V.some(v=>/natural|online/i.test(v.name))?'Tipp: Die Stimmen mit „Natural“ klingen am lebendigsten.':'Tipp: In Edge gibt es „Natural“-Stimmen, die klingen viel lebendiger.'):'Keine deutsche Stimme gefunden, es wird die Standardstimme des Browsers benutzt.'};
- if(S){fill();S.onvoiceschanged=fill;}
- const clean=t=>t.replace(/<[^>]+>/g,' ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/^#+\s*/gm,'').replace(/^>\s*/gm,'').replace(/^\s*[-•]\s+/gm,'').replace(/\|/g,' ').replace(/---+/g,' ').replace(/\*\*/g,'').replace(/__/g,'').replace(/→/g,', ').replace(/W(\d+)/g,'W $1').replace(/[ \t]+/g,' ').trim();
- // Teile: wörtliche Rede, Sternchen-Aktionen, Erzählung
- const parse=raw=>{const out=[];let who=null;const lines=raw.split(/\n+/);
-  for(let line of lines){line=line.trim();if(!line)continue;
-   const m=line.match(/^\*{0,2}([A-ZÄÖÜ][\wÄÖÜäöüß .’'-]{1,28}?)\*{0,2}\s*(?:\([^)]*\))?\s*:\s*(.*)$/);if(m&&/[„"«]/.test(m[2])){who=m[1].trim();out.push({t:who+':',k:'l',who:null});line=m[2]}
-   const re=/(„[^“]*“|"[^"]*"|«[^»]*»|\*[^*]+\*)/g;let last=0,x;
-   while((x=re.exec(line))){if(x.index>last)out.push({t:line.slice(last,x.index),k:'n'});const tok=x[0];if(tok[0]==='*')out.push({t:tok.slice(1,-1),k:'w'});else out.push({t:tok,k:'q',who});last=re.lastIndex}
-   if(last<line.length)out.push({t:line.slice(last),k:'n'});out.push({t:'',k:'br'});who=null}
-  const seg=[];for(const p of out){if(p.k==='br'){seg.push(p);continue}
-   const parts=p.t.match(/[^.!?…]+[.!?…]+["“»]?|[^.!?…]+$/g)||[];for(const s of parts){const c=clean(s);if(c&&/[\wÄÖÜäöüß]/.test(c))seg.push({t:s,c,k:p.k,who:p.who})}}
+ if(!S){note.textContent='Dein Browser kann leider nicht vorlesen. Probier Safari, Chrome oder Edge.';bP.disabled=true}
+ // ---- Stimmen sortieren und Geschlecht erkennen ----
+ const FEM=/katja|amala|seraphina|hedda|ingrid|leni|anna|helena|petra|sandy|shelley|flo\b|grandma|marlene|vicki|elke|louisa|google deutsch|female|frau/i;
+ const MAL=/conrad|killian|florian|stefan|jonas|jan\b|markus|yannick|viktor|martin|eddy|reed|rocko|grandpa|hans|male|mann/i;
+ const JUNK=/bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|kathy|ralph/i;
+ let V=[],VM=[],VF=[];
+ const q=v=>(/natural|neural|online/i.test(v.name)?20:0)+(/premium/i.test(v.name)?16:0)+(/enhanced|erweitert/i.test(v.name)?12:0)+(/google/i.test(v.name)?4:0)+(v.lang==='de-DE'?3:0)+(v.localService?0:1)-(/grandma|grandpa|eddy|reed|rocko|sandy|shelley|flo\b/i.test(v.name)?10:0);
+ const gender=v=>FEM.test(v.name)?'f':MAL.test(v.name)?'m':'?';
+ const vname=v=>v.name.replace(/Microsoft |Google |\(.*?\)|- German.*$|Online|Multilingual/g,'').replace(/\s+/g,' ').trim()||v.name;
+ const fill=()=>{V=S.getVoices().filter(v=>/^de/i.test(v.lang)&&!JUNK.test(v.name)).sort((a,b)=>q(b)-q(a));if(!V.length)V=S.getVoices().filter(v=>!JUNK.test(v.name));
+  VM=V.filter(v=>gender(v)==='m');VF=V.filter(v=>gender(v)==='f');
+  const nat=V.some(v=>/natural|online|premium|enhanced/i.test(v.name));
+  note.innerHTML=(V.length?`${V.length} deutsche Stimme${V.length>1?'n':''} gefunden (${VM.length} männlich, ${VF.length} weiblich). `:'Keine deutsche Stimme gefunden. ')+(nat?'Gute Stimmen sind dabei.':'<b>Tipp:</b> Auf dem iPhone unter Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch eine „Premium“-Stimme laden (Markus, Yannick, Anna), auf dem PC den Edge-Browser nehmen. Je mehr Stimmen, desto unterschiedlicher klingen die Figuren.');
+  renderRoles()};
+ // Stimme für eine Figur: eigene Wahl, sonst automatisch nach Geschlecht verteilt
+ const hash=s=>{let h=7;for(const ch of s||'')h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
+ const autoVoice=n=>{const p=VP[n]||['m',1,1];const pool=(p[0]==='f'?VF:VM).length?(p[0]==='f'?VF:VM):V;if(!pool.length)return null;
+  if(n==='Erzähler')return pool[0];
+  const mi=MAIN.indexOf(n);if(mi>0){const alt=pool.length>1?pool.slice(1).concat(pool[0]):pool;return alt[(mi-1)%alt.length]}
+  return pool[hash(n)%pool.length]};
+ const prof=n=>{const p=VP[n]||['m',1,1];const u=US[n]||{};const vv=u.v!=null?V.find(v=>v.name===u.v):null;
+  let pitch=u.p!=null?u.p:p[1],rt=u.r!=null?u.r:p[2];const voice=vv||autoVoice(n);
+  // ohne passende Stimme das Geschlecht über die Höhe andeuten
+  if(u.p==null&&voice&&gender(voice)!=='?'&&gender(voice)!==p[0])pitch+=p[0]==='f'?.25:-.22;
+  return{voice,pitch,rate:rt}};
+ // ---- Rollen-Liste ----
+ let shown=new Set(MAIN),inText=new Set();
+ const opt=(sel)=>`<option value="">automatisch</option>`+V.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${v.name===sel?' selected':''}>${vname(v)}${gender(v)!=='?'?(gender(v)==='f'?' ♀':' ♂'):''}</option>`).join('');
+ const renderRoles=()=>{const L=$('vlRoleList');if(!L)return;const names=[...new Set([...MAIN,...[...inText].filter(n=>!MAIN.includes(n)),...shown])];
+  L.innerHTML=names.map(n=>{const p=prof(n),u=US[n]||{};return `<div class="vl-r${inText.has(n)?' hl':''}" data-n="${n}" style="--rc:${RC[n]||'#9aa6c2'}"><b><i></i>${SHORT(n)}${n==='Erzähler'?' (alt)':''}</b><span class="vl-vs"><select data-k="v">${opt(u.v)}</select></span><label>Höhe ${p.pitch.toFixed(2)}<input type="range" data-k="p" min="0.5" max="1.6" step="0.02" value="${p.pitch.toFixed(2)}"></label><label>Tempo ${p.rate.toFixed(2)}<input type="range" data-k="r" min="0.6" max="1.4" step="0.02" value="${p.rate.toFixed(2)}"></label><button class="vl-t" data-k="t" title="Probe">▶</button></div>`}).join('');
+  const A=$('vlAdd');A.innerHTML='<option value="">+ weitere Figur hinzufügen …</option>'+Object.keys(VP).filter(n=>!names.includes(n)).sort((a,b)=>a.localeCompare(b,'de')).map(n=>`<option>${n}</option>`).join('')};
+ const SAMPLE={'Erzähler':'Es war einmal, auf einer Insel im Silbersee, eine Akademie voller Geheimnisse …','Timo Joel Bergenlowe':'Die Schatten gehören mir. Bleib hinter mir.','Marc Eggerhard':'Achtzig Jahre, und ihr überrascht mich immer noch.','Maxi Sternweber':'Raum ist nur eine Frage der Perspektive! Los, komm!','Ithriel Mondwacht':'Ich habe zwölfhundert Jahre gewartet. Ein paar Minuten mehr schaden nicht.'};
+ $('vlRoleList').addEventListener('input',e=>{const r=e.target.closest('.vl-r');if(!r)return;const n=r.dataset.n,k=e.target.dataset.k;US[n]=US[n]||{};
+  if(k==='v'){US[n].v=e.target.value||null;if(!e.target.value)delete US[n].v}else{US[n][k]=+e.target.value;e.target.parentNode.firstChild.textContent=(k==='p'?'Höhe ':'Tempo ')+(+e.target.value).toFixed(2)}save()});
+ $('vlRoleList').addEventListener('change',e=>{if(e.target.dataset.k==='v')renderRoles()});
+ $('vlRoleList').addEventListener('click',e=>{const b=e.target.closest('[data-k="t"]');if(!b)return;const n=b.closest('.vl-r').dataset.n;stop();const p=prof(n);
+  const u=new SpeechSynthesisUtterance(SAMPLE[n]||`Ich bin ${SHORT(n)}. So klinge ich.`);if(p.voice){u.voice=p.voice;u.lang=p.voice.lang}else u.lang='de-DE';u.pitch=p.pitch;u.rate=p.rate*+rate.value;S.speak(u)});
+ $('vlAdd').addEventListener('change',e=>{if(e.target.value){shown.add(e.target.value);renderRoles()}});
+ $('vlReset').addEventListener('click',()=>{US={};save();renderRoles()});
+ $('vlRoles').addEventListener('click',()=>{const P=$('vlRolePanel'),o=P.hidden;P.hidden=!o;$('vlRoles').setAttribute('aria-expanded',o);if(o)renderRoles()});
+ if(S){fill();S.onvoiceschanged=fill}
+ // ---- Text vorbereiten ----
+ const clean=t=>t.replace(/<[^>]+>/g,' ').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/^#+\s*/gm,'').replace(/^>\s*/gm,'').replace(/^\s*[-•]\s+/gm,'').replace(/\|/g,' ').replace(/---+/g,' ').replace(/\*\*/g,'').replace(/__/g,'').replace(/→/g,', ')
+  .replace(/(\d*)W(\d+)/g,(m,a,b)=>(a?a+' ':'')+'W '+b).replace(/\bTP\b/g,'Trefferpunkte').replace(/\bRK\b/g,'Rüstungsklasse').replace(/\bSG\b/g,'Schwierigkeitsgrad').replace(/\bGM\b/g,'Goldmünzen').replace(/\bSL\b/g,'Spielleiter').replace(/[ \t]+/g,' ').trim();
+ const findName=t=>{let last=null,m;ALRE.lastIndex=0;while((m=ALRE.exec(t)))last=AMAP[m[2]];return last};
+ const SAY=/^\s*[,–—-]?\s*(?:sagt|flüstert|ruft|brüllt|schreit|murmelt|fragt|antwortet|knurrt|zischt|lacht|meint|erwidert|haucht|faucht|seufzt|singt|stöhnt|keucht|wispert|grinst|stammelt|befiehlt|donnert)\s+([A-ZÄÖÜ][\wÄÖÜäöüß’'-]+(?:\s+[A-ZÄÖÜ][\wÄÖÜäöüß’'-]+)?)/;
+ const parse=raw=>{const out=[];
+  for(let line of raw.split(/\n+/)){line=line.trim();if(!line)continue;let who=null;
+   const m=line.match(/^\*{0,2}([A-ZÄÖÜ][\wÄÖÜäöüß .’'-]{1,30}?)\*{0,2}\s*(?:\([^)]*\))?\s*:\s*\*{0,2}\s*(.*)$/);
+   if(m&&!/(^|\s)[a-zäöüß]/.test(m[1].replace(/\b(von|vom|der|dem|unter|im)\b/g,''))&&(/[„"«]/.test(m[2])||findName(m[1]))){const nm=findName(m[1])||m[1].trim();who=AMAP[nm]?AMAP[nm]:nm;out.push({t:m[1].trim(),k:'l',who});line=m[2];if(!/[„"«*]/.test(line))line='„'+line+'“'}
+   const re=/(„[^“]*“|"[^"]*"|«[^»]*»|\*[^*]+\*)/g;let last=0,x,pend='';
+   while((x=re.exec(line))){const pre=line.slice(last,x.index);if(pre.trim())out.push({t:pre,k:'n'});const tok=x[0];
+    if(tok[0]==='*'){out.push({t:tok.slice(1,-1),k:'w'})}
+    else{let sp=null;const after=line.slice(re.lastIndex),sm=after.match(SAY);if(sm)sp=findName(sm[1]);
+     if(!sp){const before=line.slice(0,x.index);sp=findName(before)}
+     out.push({t:tok,k:'q',who:sp||who||null,pre});if(sp)who=sp}
+    last=re.lastIndex}
+   if(last<line.length&&line.slice(last).trim())out.push({t:line.slice(last),k:'n'});
+   out.push({t:'',k:'br'})}
+  const seg=[];let prevN=null;for(const p of out){if(p.k==='br'){seg.push(p);continue}
+   const parts=p.t.match(/[^.!?…]+[.!?…]+["“»]?|[^.!?…]+$/g)||[];for(const s of parts){const c=clean(s);if(c&&/[\wÄÖÜäöüß]/.test(c))seg.push({t:s,c,k:p.k,who:p.who||null,ctx:p.k==='q'?(p.pre||prevN||''):''})}
+   if(p.k==='n')prevN=p.t}
   return seg};
- const hash=s=>{let h=0;for(const ch of s||'')h=(h*31+ch.charCodeAt(0))|0;return Math.abs(h)};
- const style=(s,pv)=>{let r=+rate.value,p=1,v=1,pause=260;const t=s.c;
-  if(!emo.checked)return{r,p,v,pause:180};
-  if(s.k==='q'){p=1.08;r*=1.04;if(s.who){p=0.82+(hash(s.who)%9)*0.05;r*=0.96+(hash(s.who+'r')%5)*0.02}}
-  if(s.k==='w'){r*=0.88;p*=0.92;v=0.8;pause=420}
-  if(/!/.test(t)){r*=1.08;p*=1.12;v=1}
-  if(s.k==='q'&&pv&&pv.k==='n'){if(/flüster|haucht|murmel|leise/i.test(pv.c)){r*=0.84;v=0.55;p*=0.9}else if(/schrei|brüll|ruft|kreisch/i.test(pv.c)){r*=1.1;p*=1.15}}
-  if(/\?/.test(t))p*=1.1;
-  if(/…|\.\.\./.test(s.t)){r*=0.86;pause=650}
-  if(/flüster|leise|still|haucht|murmel/i.test(t)){r*=0.84;v=0.55;p*=0.9}
-  if(/schrei|brüll|ruft|kreisch|explodier|KRACH|KNALL/i.test(t)||/\b[A-ZÄÖÜ]{4,}\b/.test(t)){r*=1.12;p*=1.15;v=1}
-  if(/tot|blut|schatten|kalt|dunkel|gruft|leiche|grab|angst/i.test(t)){r*=0.92;p*=0.9}
-  if(/lacht|grinst|witz|kichert/i.test(t))p*=1.08;
-  if(/[.!?]["“»]?$/.test(s.t.trim()))pause+=120;
-  return{r:Math.max(.5,Math.min(1.6,r)),p:Math.max(.5,Math.min(1.8,p)),v,pause}};
+ // ---- Gefühl ----
+ const MOOD=[['wut',/wütend|zorn|brüll|knurr|fauch|schrei|verdammt|raus hier|halt die|hass|wag es|zisch|donnert|befiehlt/i],
+  ['angst',/angst|zitter|panik|flieh|lauf!|hilfe|nein,? nein|bitte nicht|keuch|stammel/i],
+  ['trauer',/trauer|traurig|wein|tränen|vermiss|verloren|allein|tut mir leid|seufz|gestorben|grab|nie wieder|leise/i],
+  ['freude',/lacht|grinst|freut|juhu|haha|super|geil|endlich|jubel|kicher|stolz/i],
+  ['geheim',/flüster|wisper|haucht|murmel|kaum hörbar|leiser/i],
+  ['düster',/schatten|dunkel|tot\b|toten|blut|gruft|kälte|kalt|uralt|siegel|dämon|stille|nebel|mond|westflügel|fn\b/i]];
+ const moodOf=t=>{for(const [k,r] of MOOD)if(r.test(t))return k;return null};
+ const style=(s,pv)=>{const base=+rate.value;let p=1,r=1,v=1,pause=280;const t=s.c;
+  if(!emo.checked)return{p,r:base,v,pause:200};
+  const own=moodOf(t),ctx=s.k==='q'?moodOf(s.ctx||''):null,m=ctx||own;
+  if(m==='wut'){r*=1.12;p*=1.08;v=1}
+  if(m==='angst'){r*=1.15;p*=1.14;v=.9}
+  if(m==='trauer'){r*=.84;p*=.9;v=.8;pause=520}
+  if(m==='freude'){r*=1.07;p*=1.1}
+  if(m==='geheim'){r*=.86;p*=.92;v=.5;pause=420}
+  if(m==='düster'&&s.k!=='q'){r*=.9;p*=.93;pause=460}
+  if(/!/.test(t)){r*=1.06;p*=1.08;v=1}
+  if(/\?!|!\?/.test(t)){p*=1.08}
+  else if(/\?$/.test(t.trim()))p*=1.07;
+  if(/\b[A-ZÄÖÜ]{4,}\b/.test(t)){r*=1.08;p*=1.12;v=1}
+  if(/…|\.\.\./.test(s.t)){r*=.88;pause=720}
+  const words=t.split(/\s+/).length;if(s.k==='n'&&words<=5)pause+=260;
+  if(s.k==='w'){r*=.88;p*=.94;v=.8;pause=420}
+  return{p,r:base*r,v,pause}};
+ // ---- Abspielen ----
  let Q=[],qi=0,run=false,tm=null;
- const render=seg=>{rd.innerHTML=seg.map((s,i)=>s.k==='br'?'<br>':`<span data-i="${i}" class="${s.k}">${s.t.replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;').replace(/\*\*/g,'')}</span> `).join('')};
+ const who2=s=>s.k==='q'?(s.who||'?'):s.k==='l'?(s.who||'Erzähler'):'Erzähler';
+ const render=seg=>{rd.innerHTML=seg.map((s,i)=>s.k==='br'?'<br>':`<span data-i="${i}" class="${s.k}" style="--rc:${RC[s.who]||(s.who?'#c9d2ea':'')}">${(s.k==='l'?SHORT(s.who||s.t):s.t).replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;').replace(/\*\*/g,'')}${s.k==='l'?':':''}</span> `).join('');
+  inText=new Set(seg.filter(s=>s.who&&VP[s.who]).map(s=>s.who));if(!$('vlRolePanel').hidden)renderRoles()};
  const mark=i=>{rd.querySelectorAll('span.on').forEach(e=>e.classList.remove('on'));const el=rd.querySelector(`span[data-i="${i}"]`);if(el){el.classList.add('on');el.scrollIntoView({block:'nearest',behavior:'smooth'})}};
  const stop=()=>{run=false;clearTimeout(tm);S&&S.cancel();bPa.disabled=bS.disabled=true;bPa.textContent='⏸ Pause';bP.textContent='▶ Vorlesen';rd.querySelectorAll('span.on').forEach(e=>e.classList.remove('on'))};
- const next=()=>{if(!run)return;while(qi<Q.length&&Q[qi].k==='br')qi++;if(qi>=Q.length){stop();return}
-  const s=Q[qi],st=style(s,Q[qi-1]),u=new SpeechSynthesisUtterance(s.c);const vn=V[+sN.value],vd=V[+sD.value]||vn;
-  u.voice=(s.k==='q'||s.k==='l')&&vd?vd:vn;u.lang=(u.voice&&u.voice.lang)||'de-DE';u.rate=st.r;u.pitch=st.p;u.volume=st.v;
-  if(s.k==='l'){u.rate=st.r*1.05;u.pitch=1;u.volume=.8}
-  const i=qi;u.onstart=()=>mark(i);u.onend=()=>{qi++;tm=setTimeout(next,st.pause)};u.onerror=()=>{qi++;tm=setTimeout(next,50)};S.speak(u)};
+ const unknown=n=>{const g=/a$|e$|ia$|in$/i.test(n)?'f':'m';return{voice:(g==='f'?VF:VM)[hash(n)%Math.max(1,(g==='f'?VF:VM).length)]||V[0]||null,pitch:(g==='f'?1.1:.98)+((hash(n)%9)-4)*.03,rate:1}};
+ const next=()=>{if(!run)return;while(qi<Q.length&&(Q[qi].k==='br'||Q[qi].k==='l'))qi++;if(qi>=Q.length){stop();return}
+  const s=Q[qi],st=style(s,Q[qi-1]);let n=who2(s);let p;
+  if(n==='?')p=prof('Erzähler'),p={...p,pitch:p.pitch*1.12,rate:p.rate*1.04};else p=VP[n]?prof(n):unknown(n);
+  const u=new SpeechSynthesisUtterance(s.c);if(p.voice){u.voice=p.voice;u.lang=p.voice.lang}else u.lang='de-DE';
+  u.rate=Math.max(.5,Math.min(1.8,p.rate*st.r));u.pitch=Math.max(.1,Math.min(2,p.pitch*st.p));u.volume=st.v;
+  const i=qi;u.onstart=()=>mark(i);u.onend=()=>{qi++;const nx=Q[qi];const chg=nx&&who2(nx)!==n?160:0;tm=setTimeout(next,st.pause+chg)};u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return;qi++;tm=setTimeout(next,50)};S.speak(u)};
  bP.addEventListener('click',()=>{if(!S)return;const txt=ta.value.trim();if(!txt){ta.focus();return}stop();Q=parse(txt);render(Q);qi=0;run=true;bPa.disabled=bS.disabled=false;bP.textContent='↻ Neu starten';next()});
  bPa.addEventListener('click',()=>{if(S.paused){S.resume();bPa.textContent='⏸ Pause'}else{S.pause();bPa.textContent='▶ Weiter'}});
  bS.addEventListener('click',stop);
  rd.addEventListener('click',e=>{const sp=e.target.closest('span[data-i]');if(!sp||!Q.length)return;stop();qi=+sp.dataset.i;run=true;bPa.disabled=bS.disabled=false;bP.textContent='↻ Neu starten';next()});
- document.getElementById('vlLast').addEventListener('click',()=>{try{const pg=(window.__BOOK||[]).filter(b=>b.t&&b.ch!=='Fortsetzung folgt …');const b=pg[pg.length-2]||pg[0];ta.value=(b.ch?b.ch+'\n\n':'')+b.t.join('\n\n');ta.dispatchEvent(new Event('input'))}catch(_){}});
+ $('vlLast').addEventListener('click',()=>{try{const pg=(window.__BOOK||[]).filter(b=>b.t&&b.ch!=='Fortsetzung folgt …');const b=pg[pg.length-2]||pg[0];ta.value=(b.ch?b.ch+'\n\n':'')+b.t.join('\n\n');ta.dispatchEvent(new Event('input'))}catch(_){}});
+ ta.addEventListener('change',()=>{if(!run)render(parse(ta.value))});
+ window.__vlParse=parse;
  addEventListener('pagehide',()=>S&&S.cancel());}
 </script>
+
 
 
 <style>
