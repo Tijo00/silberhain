@@ -5037,4 +5037,33 @@ document.querySelectorAll('#stats table,#storystats table').forEach(t=>{const h=
  addEventListener('hashchange',fromHash);fromHash();
  document.addEventListener('click',e=>{const a=e.target.closest('a[href="#nessakarte"],a[href="#seriskarte"]');if(a)setTimeout(fromHash,0)});}
 </script>
+<style>
+.lim-h{display:none!important}
+#kaempfe,#stats,#wuerfel,#storystats,#gang,#charaktere,#momente,#welt,#akademie{content-visibility:auto;contain-intrinsic-size:auto 3000px}
+.lim-btn{display:flex;margin:12px auto;justify-content:center}
+</style>
+<script>
+{// Lange Listen kürzen: nur die neuesten Einträge zeigen, Rest per Knopf
+ const LIM=[['#tDice tbody',40,'Würfe'],['#dmgList',24,'Schadenswürfe'],['#fightList .fights',18,'Einträge']];
+ const open=new Set();
+ const apply=(sel,n,word)=>{const box=document.querySelector(sel);if(!box)return;const kids=[...box.children].filter(k=>!k.classList.contains('lim-btn'));
+  let cut=Math.max(0,kids.length-n);if(sel.includes('fights'))while(cut>0&&!kids[cut].classList.contains('sess'))cut--;
+  const all=open.has(sel)||cut===0;kids.forEach((k,i)=>k.classList.toggle('lim-h',!all&&i<cut));
+  const host=sel.includes('tbody')?box.closest('.scroll'):box;let b=host.parentNode.querySelector(':scope > .lim-btn[data-sel="'+sel+'"]');
+  if(cut===0){b&&b.remove();return}
+  if(!b){b=document.createElement('button');b.className='pill lim-btn';b.dataset.sel=sel;host.before(b);b.addEventListener('click',()=>{open.has(sel)?open.delete(sel):open.add(sel);apply(sel,n,word)})}
+  b.textContent=all?'Nur die neuesten zeigen':`⬆ Ältere ${word} zeigen (${cut} weitere)`};
+ const run=()=>LIM.forEach(l=>apply(...l));
+ LIM.forEach(([sel])=>{const box=document.querySelector(sel);if(box){let t;new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&!n.classList.contains('lim-btn')))){clearTimeout(t);t=setTimeout(run,0)}}).observe(box,{childList:true})}});
+ run();
+ // Menü-Sprünge: auf dem Handy direkt springen statt ewig weich zu scrollen
+ document.documentElement.style.scrollBehavior='auto';
+ const go=(id,smooth)=>{const el=document.getElementById(id);if(!el)return;const top=()=>el.getBoundingClientRect().top+scrollY-72;
+  const far=Math.abs(top()-scrollY)>2500;scrollTo({top:top(),behavior:smooth&&!far?'smooth':'auto'});
+  [150,500,1100].forEach(d=>setTimeout(()=>{const y=top();if(Math.abs(y-scrollY)>40&&!far)return;if(Math.abs(y-scrollY)>4)scrollTo({top:y,behavior:'auto'})},d))};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;const id=a.getAttribute('href').slice(1);
+  if(!id||!document.getElementById(id))return;e.preventDefault();history.pushState(null,'','#'+id);go(id,true)});
+}
+</script>
+
 </body>
