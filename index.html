@@ -2798,7 +2798,7 @@ const SPELLS={
   ['Klingenmagie (6/10)',AU,'Training bei Brenna: 1× pro Tag +2 auf einen Angriff, wenn du im selben Zug einen Zaubertrick wirkst. Bei 10 Trainingstagen: Abzeichen der Messingwacht.']]
 };
 const ARTEN=[ZT,S1,S2,FA,AU];
-const SPICO=[[/schatten|mantel|dunkel|zweite|mitläufer|nacht|verborgen|tanz/i,'🌑'],[/feuer|glut|flamm|seng|brenn|hexenfeuer|rüge|höll/i,'🔥'],[/blitz|donner|pfeil|schock|strahl/i,'⚡'],[/raum|falte|riss|anker|schluck|gestaucht|nebelschritt|naht|schlund|portal/i,'🌀'],[/zeit|sekunde|stunde/i,'⏳'],[/eis|frost|kalt|kälte|reif/i,'❄️'],[/gift|säure|krankheit|spore/i,'☠️'],[/heil|wunden|linderung|leben|wind|erholung|beere/i,'✚'],[/schild|wall|rüstung|wacht|abwehr|fang/i,'🛡️'],[/lied|sing|echo|ruf|kampflied|mond/i,'🎵'],[/klinge|schwert|eidbrecher|speer|dolch|drehung|schnitt|meister/i,'🗡️'],[/blick|sehen|lesen|licht|magie entdecken|spür/i,'👁️'],[/dorn|ranke|verstrick|wurzel|tier|wolf|spinnen|natur/i,'🌿'],[/unsichtbar|illusion|bild|maske|spiegel|verkleid/i,'🎭'],[/geschoss|kugel|chromat/i,'💥'],[/griff|hand|halt|fessel|schlaf|furcht|fluch/i,'✋']];
+const SPICO=[[/schatten|mantel|dunkel|zweite|mitläufer|nacht|verborgen|tanz/i,'🌘'],[/feuer|glut|flamm|seng|brenn|hexenfeuer|rüge|höll/i,'🔥'],[/blitz|donner|pfeil|schock|strahl/i,'⚡'],[/raum|falte|riss|anker|schluck|gestaucht|nebelschritt|naht|schlund|portal/i,'🌀'],[/zeit|sekunde|stunde/i,'⏳'],[/eis|frost|kalt|kälte|reif/i,'❄️'],[/gift|säure|krankheit|spore/i,'☠️'],[/heil|wunden|linderung|leben|wind|erholung|beere/i,'✚'],[/schild|wall|rüstung|wacht|abwehr|fang/i,'🛡️'],[/lied|sing|echo|ruf|kampflied|mond/i,'🎵'],[/klinge|schwert|eidbrecher|speer|dolch|drehung|schnitt|meister/i,'🗡️'],[/blick|sehen|lesen|licht|magie entdecken|spür/i,'👁️'],[/dorn|ranke|verstrick|wurzel|tier|wolf|spinnen|natur/i,'🌿'],[/unsichtbar|illusion|bild|maske|spiegel|verkleid/i,'🎭'],[/geschoss|kugel|chromat/i,'💥'],[/griff|hand|halt|fessel|schlaf|furcht|fluch/i,'✋']];
 const spIcon=(n,a)=>{for(const[r,i]of SPICO)if(r.test(n))return i;return a===ZT?'✨':a===FA?'⭐':'🔮'};
 const spCls=a=>a===ZT?'zt':a===S1?'g1':a===S2?'g2':a===FA?'fa':'au';
 const spPips=a=>a===S1?'<i class="pip"></i>':a===S2?'<i class="pip"></i><i class="pip"></i>':'';
@@ -4003,7 +4003,7 @@ function renderMoments(){
 }
 renderMoments();
 document.getElementById('momFilter').onclick=e=>{const b=e.target.closest('.mf2');if(b){momF=b.dataset.f;renderMoments()}};
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){const el=document.getElementById('moments');el.dataset.seen=1;el.classList.add('in');o.disconnect()}},{threshold:.1}).observe(document.getElementById('moments'));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){const el=document.getElementById('moments');el.dataset.seen=1;el.classList.add('in');o.disconnect()}},{threshold:0}).observe(document.getElementById('moments'));
 // 3D-Kippen
 const momEl=document.getElementById('moments');
 momEl.addEventListener('pointermove',e=>{const c=e.target.closest('.mo');if(!c||e.pointerType!=='mouse')return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transitionDelay='0s';c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-4px)`});
@@ -4944,7 +4944,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  let batch=[],tm=null;
  const flush=()=>{batch.sort((a,b)=>a.compareDocumentPosition(b)&4?-1:1).forEach((el,i)=>{el.style.setProperty('--k',Math.min(i,14));el.classList.add('in');
    if(el.tagName==='TR')el.querySelectorAll('td.n').forEach(td=>{const m=td.textContent.match(/^(\d+)$/);if(m&&+m[1]>1){const to=+m[1],t0=performance.now()+Math.min(i,14)*45;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/700));td.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}})});batch=[]};
- const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){batch.push(e.target);io.unobserve(e.target)}});clearTimeout(tm);tm=setTimeout(flush,20)},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){batch.push(e.target);io.unobserve(e.target)}});clearTimeout(tm);tm=setTimeout(flush,20)},{threshold:0,rootMargin:'0px 0px -30px 0px'});
  const scan=root=>root.querySelectorAll(SEL).forEach(el=>{if(!el.classList.contains('ai')){el.classList.add('ai');io.observe(el)}});
  SECS.forEach(s=>{scan(s);new MutationObserver(()=>scan(s)).observe(s,{childList:true,subtree:true})});
 }
@@ -4955,7 +4955,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  document.documentElement.classList.add('js-anim');
  const els=[...document.querySelectorAll('section.band > .wrap > *')].filter(e=>e.offsetHeight>0);
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -40px 0px'});
  els.forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight)return;e.classList.add('reveal');io.observe(e)});
 })();
 </script>
