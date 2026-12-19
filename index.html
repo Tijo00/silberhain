@@ -94,7 +94,7 @@ h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px}
 .cn-timo .cn-name b::after{color:var(--c);animation:cnGl2 .22s steps(2) 6 .25s both}
 .stg-fig.cn-punch{animation:abShake .45s,cnPunch .8s .18s cubic-bezier(.2,.9,.3,1) both}
 .stg-fig.cn-punch3{animation:abShake .45s,cnPunch3 1.2s .18s cubic-bezier(.2,.9,.3,1) both}
-#stgSvg.cn-split{animation:cnSplit .45s .2s steps(3) both}
+
 @keyframes cnDark{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
 @keyframes cnPulse{to{opacity:.4}}
 @keyframes cnLines{0%{opacity:0;scale:1.3}15%{opacity:.6;scale:1}60%{opacity:.35}100%{opacity:0;scale:.95}}
@@ -3864,7 +3864,7 @@ addEventListener('pointerup',()=>{if(!drag)return;drag=null;fig.classList.remove
    if(id==='timo'){
     fx+=flames(34,5,'#05030a',t.c,.05,388,70)+flames(156,5,'#05030a',t.c,.1,388,70)
      +[0,.18,.36,.6].map(dl=>draw(glow(bolt(dl*10%2?R(30,60):R(180,210),-10,dl*10%2?R(30,70):R(170,210),380,9,14),t.c,2.2,.35),.16,dl)).join('')
-     +eyesFx()+smoke(120,380,14,.2,'#05030a',1.8)
+     +(['tm-step','tm-sink','tm-ghost'].includes(a.cls)?'':eyesFx())+smoke(120,380,14,.2,'#05030a',1.8)
      +Array.from({length:8},(_,i)=>A(`<text x="${R(50,190).toFixed(0)}" y="${R(200,360).toFixed(0)}" font-size="${R(12,20).toFixed(0)}" fill="${t.c}" font-family="serif">${'ᚦᛟᛉᚾᛏᛗᚹᛞ'[i]}</text>`,`sc-to 1.6s ease-out ${(.3+i*.08).toFixed(2)}s both`,{ty:'-140px',to:'0'})).join('')
      +A(`<path d="M120,386 l-30,-6 l-24,8 M120,386 l34,-4 l26,10 M120,386 l-6,14 M120,386 l14,12" stroke="${t.c}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,'sc-from .2s .25s both, sc-out .6s 2.2s forwards',{fs:'0'},'50% 100%');
    }
@@ -3880,7 +3880,7 @@ addEventListener('pointerup',()=>{if(!drag)return;drag=null;fig.classList.remove
    fxEl._t=setTimeout(()=>{fxEl.innerHTML='';const s2=document.getElementById('stgSvg');s2&&s2.classList.remove(...CLS,'cn-split');stg.classList.remove('ab-shake','ab-dim');cap.classList.remove('on')},dur*1000);
    cn._t=setTimeout(()=>{cn.className='';cn.innerHTML='';fg.classList.remove('cn-punch','cn-punch3')},dur*1000)};
  }
- fig.addEventListener('click',()=>{if(!moved){lastU=performance.now();abPlay()}});
+ fig.addEventListener('click',()=>{if(!moved){lastU=performance.now();stg.classList.remove('offscreen');const sc=stg.closest('section');sc&&sc.classList.remove('offscreen');abPlay()}});
  setInterval(()=>{if(document.hidden||RMx||!AB[cur])return;const st=document.querySelector('.stage');if(!st||st.classList.contains('offscreen'))return;if(performance.now()-lastU<7000||drag)return;abPlay(true)},cur==='timo'?7000:9000);
 }
 tabs.addEventListener('click',()=>{const t=document.getElementById('tmFx');if(t)t.innerHTML=''});
@@ -5570,7 +5570,7 @@ document.querySelectorAll('#stats table,#storystats table').forEach(t=>{const h=
 .lim-h{display:none!important}
 #karte,#story,#spielzeit,#vorleser{content-visibility:auto;contain-intrinsic-size:auto 1500px}
 @media(max-width:700px){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
-#kaempfe,#stats,#wuerfel,#storystats,#gang,#charaktere,#momente,#welt,#akademie{content-visibility:auto;contain-intrinsic-size:auto 3000px}
+#kaempfe,#stats,#wuerfel,#storystats,#charaktere,#momente,#welt,#akademie{content-visibility:auto;contain-intrinsic-size:auto 3000px}
 .lim-btn{display:flex;margin:12px auto;justify-content:center}
 </style>
 <script>
