@@ -75,6 +75,7 @@ details.up{font-size:13px;color:var(--silver)}details.up summary{cursor:pointer;
  <div class="row" id="fSt"><span class="lb">Status</span></div>
  <div class="row" id="fWho"><span class="lb">Wer</span></div>
  <div class="row" id="fTyp"><span class="lb">Kostet</span></div>
+ <div class="row" id="fCat"><span class="lb">Wofür</span></div>
  <div class="row" id="fArt"><span class="lb">Art</span></div>
  <div class="row"><span class="lb">Merkliste</span><button class="chip" id="fFav" aria-pressed="false">Nur gemerkte zeigen <em id="favN">0</em></button><span class="count" id="cnt"></span></div>
 </div>
@@ -94,13 +95,25 @@ const TY=['Aktion','Bonusaktion','Reaktion','Passiv'];
 const ARTS=['Zaubertrick','Grad 1','Grad 2','Grad 3','Fähigkeit','Training','Technik','Lied','Gegner & Welt'];
 const artGroup=a=>ARTS.slice(0,8).includes(a)?a:'Gegner & Welt';
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem('zbFav')||'[]'))}catch(_){}
-const F={st:'',who:'',typ:'',art:'',q:'',fav:false};
+const F={st:'',who:'',typ:'',art:'',cat:'',q:'',fav:false};
+const CATS=[['angriff','Angriff','#ff6a5a'],['heil','Heilung','#5fd08a'],['schutz','Schutz','#4fb3ff'],['beweg','Bewegung','#f2c14e'],['kontrolle','Kontrolle','#b48cff'],['trick','Tricks & Erkunden','#9fd8ff']];
+const CATF=(n,st,t,art)=>{st=st||[];const W=(st.length?st[2]:t)+' '+n,T=(st.length?st.join(' '):t)+' '+n,c=[];
+ const heilNot=/keine Heilung|nicht heil|nicht geheilt|heilen nicht|heilt nicht/i.test(T);
+ if(/\d*W\d+(\+\d+)?[^.;]{0,30}(Feuer|Kälte|Blitz|psychisch|nekrotisch|Gift|Energie|Schall|Stich|Hieb|Wucht|Säure|gleißend|Donner|Kraft|Schaden)|Angriff W20|Zauberangriff|Schadenswürfel/i.test(T)&&!/^(Arkane Erholung|Natürliche Erholung|Zweiter Wind|Falsches Leben|Wunden heilen|Lied der Linderung|Barfuß heilen|Gutbeeren)/.test(n)||/Peitsche|Fäuste|Sichel|Schattenbiss|Odem|Feuerball|Feuerpfeil|Kälte-Kugel|Brennende Hände/.test(n))c.push('angriff');
+ if(!heilNot&&/heil(t|en|ung)?\b|Heilung|Extra-TP|TP zurück|1W10\+1 TP|Lebenspunkte/i.test(W))c.push('heil');
+ if(/\bRK\b|Schild|halbiert|Resistenz|Schaden −|−\(|weniger Schaden|automatisch geschafft|[Aa]usweich|mit 1 TP|Steinhaut|Wasserwand|Wasserschild/i.test(W))c.push('schutz');
+ if(/teleport|[Ff]alte\b|Raumfalte|Weite Falte|Schritt|Sprung|springen|Fliegen|Flug|Flügel|Schweben|Federfall|Flucht|Versetzen|Seiltrick|warpen|Anker|Klettern|Tempo|weiter weg/i.test(W))c.push('beweg');
+ if(/festgehalten|festhalten|Festnageln|gefesselt|Fessel|Schlaf|schläf|verängstigt|Furcht|blind|am Boden|umgeworfen|gezogen|3 m weg|aus dem Raum|Nachteil auf|−1W4|verstrickt|Ranken|Wurzeln|Nebel/i.test(W))c.push('kontrolle');
+ if(/hör|sieh|sehen|spür|Illusion|unsichtbar|Unsichtbar|Licht|Verkleid|Bild|Blick|Thaumaturgie|Magierhand|Ausbessern|reparier|Maske|Dunkelsicht|Wahrnehmung|Klarheit|Stille|Stimme|Zeit|Moment|Buch/i.test(W))c.push('trick');
+ return c};
+const catOf=d=>d._c||(d._c=CATF(d.n,d.st,d.txt+" "+(d.src||""),d.art));
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const chips=(el,key,opts)=>{const box=document.getElementById(el);box.insertAdjacentHTML('beforeend',[['','Alle','']].concat(opts).map(([v,n,c])=>`<button class="chip" data-k="${key}" data-v="${esc(v)}" ${c?`style="--cc:${c}"`:''} aria-pressed="${v===''}">${c?'<i></i>':''}${esc(n)} <em>${v===''?D.length:D.filter(d=>match(d,key,v)).length}</em></button>`).join(''))};
-const match=(d,k,v)=>k==='st'?(v==='gehört'?(d.status==='gehört'||d.status==='gelesen'):d.status===v):k==='who'?(d.who.includes(v)||(d.fit||'').split(',').includes(v)&&d.status!=='gelernt'):k==='typ'?d.typ===v:k==='art'?artGroup(d.art)===v:true;
+const match=(d,k,v)=>k==='cat'?catOf(d).includes(v):k==='st'?(v==='gehört'?(d.status==='gehört'||d.status==='gelesen'):d.status===v):k==='who'?(d.who.includes(v)||(d.fit||'').split(',').includes(v)&&d.status!=='gelernt'):k==='typ'?d.typ===v:k==='art'?artGroup(d.art)===v:true;
 chips('fSt','st',[['gelernt',S.gelernt[0],S.gelernt[1]],['training',S.training[0],S.training[1]],['lernbar',S.lernbar[0],S.lernbar[1]],['gesehen',S.gesehen[0],S.gesehen[1]],['gehört','Gehört & gelesen',S.gehört[1]],['verboten',S.verboten[0],S.verboten[1]]]);
 chips('fWho','who',Object.entries(P).map(([k,v])=>[k,v[0],v[1]]));
 chips('fTyp','typ',TY.map(t=>[t,t,'']));
+chips('fCat','cat',CATS);
 chips('fArt','art',ARTS.map(a=>[a,a,'']));
 const keyOf=d=>d.n+'|'+d.status;
 const card=d=>{const s=S[d.status]||['?','#888'];const st=d.st;const fk=keyOf(d);
@@ -114,7 +127,7 @@ const card=d=>{const s=S[d.status]||['?','#888'];const st=d.st;const fk=keyOf(d)
  </article>`};
 const ORD={gelernt:0,training:1,lernbar:2,gesehen:3,gehört:4,gelesen:5,verboten:6,verloren:7};
 const render=()=>{const q=F.q.toLowerCase().trim();
- const L=D.filter(d=>(!F.st||match(d,'st',F.st))&&(!F.who||match(d,'who',F.who))&&(!F.typ||match(d,'typ',F.typ))&&(!F.art||match(d,'art',F.art))&&(!F.fav||fav.has(keyOf(d)))&&(!q||(d.n+' '+d.txt+' '+(d.st||[]).join(' ')+' '+d.art+' '+d.typ+' '+d.src).toLowerCase().includes(q)))
+ const L=D.filter(d=>(!F.st||match(d,'st',F.st))&&(!F.who||match(d,'who',F.who))&&(!F.typ||match(d,'typ',F.typ))&&(!F.art||match(d,'art',F.art))&&(!F.cat||match(d,'cat',F.cat))&&(!F.fav||fav.has(keyOf(d)))&&(!q||(d.n+' '+d.txt+' '+(d.st||[]).join(' ')+' '+d.art+' '+d.typ+' '+d.src).toLowerCase().includes(q)))
   .sort((a,b)=>(ORD[a.status]-ORD[b.status])||a.n.localeCompare(b.n,'de'));
  document.getElementById('grid').innerHTML=L.length?L.map(card).join(''):'<p class="empty">Nichts gefunden. Probier einen anderen Filter.</p>';
  document.getElementById('cnt').textContent=`${L.length} von ${D.length}`;document.getElementById('favN').textContent=fav.size};
