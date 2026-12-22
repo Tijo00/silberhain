@@ -154,6 +154,14 @@ html.lite .figsvg [filter]{filter:none}
 .lite-toast{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:50;background:#16202f;border:1px solid #5fd08a;color:#e8f2ea;padding:10px 14px;border-radius:12px;font-size:14px;box-shadow:0 8px 30px #0008;max-width:92vw;transition:opacity .4s}
 </style>
 <style id="themes">
+.tbl-grid{display:grid;gap:14px}
+.tbl-col .hbar{grid-template-columns:80px minmax(0,1fr) 54px}
+.tbl-col h4{margin:0 0 8px;font-size:14px;color:var(--silver)}
+.tbl-col .hbar em{font-style:normal;font-size:12.5px;color:var(--mute);min-width:56px;text-align:right}
+.tbl-crown{color:var(--gold)}
+.tbl-empty{color:var(--mute);font-style:italic;margin:6px 0}
+.tbl-sub{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+
 ul.thr{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
 ul.thr li{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:start;padding:7px 10px;border-radius:10px;background:#ffffff06;border-left:3px solid var(--tc,#9aa6ba);font-size:14.5px;line-height:1.45}
 ul.thr li b{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tc,#9aa6ba);padding-top:3px}
@@ -540,6 +548,7 @@ details.more summary{cursor:pointer;color:var(--silver);font-size:14px;min-heigh
 <div class="statbox"><h3>Knappe Momente & K.O.s</h3><div class="scroll"><table class="stack" id="tClose"><thead><tr><th>Session</th><th>Spieler</th><th>Was passiert ist</th><th class="n">TP</th></tr></thead><tbody></tbody></table></div></div>
 <div class="statbox"><h3>Ärger & Strafen</h3><div class="scroll"><table class="stack" id="tPun"><thead><tr><th>Spieler</th><th>Strafe</th><th>Wofür</th></tr></thead><tbody></tbody></table></div></div>
 <div class="statbox"><h3>Wie euch die anderen nennen</h3><div class="scroll"><table class="stack" id="tNick"><thead><tr><th>Spieler</th><th>Spitznamen</th></tr></thead><tbody></tbody></table></div></div>
+<div class="statbox tbl-box"><h3>Am Spieltisch</h3><div id="tableStats"></div><p class="note">Gezählt aus euren Nachrichten im Spiel-Chat, pro Charakter. <b>Fragt Claude:</b> Fragen an den Spielleiter, z. B. „Claude, warum …?“ oder Fragen in Klammern. <b>Verlangt:</b> Regel-Wünsche („mach die Nat-20 krasser“, Zauber umbenennen) und Korrekturen an Claude („das war falsch“, „verändere nichts“). <b>Schreibt:</b> Wörter in den Nachrichten.</p></div>
 <div class="statbox"><h3>Offene Fäden & Geheimnisse</h3><div id="threadBars"></div><p class="note">Offene Quests und Fäden laut Kampagnenbuch. Wer viele hat, steckt tief in der Geschichte.</p></div>
 <div class="statbox"><h3>Beste Sprüche</h3><div class="scroll"><table class="stack" id="tQuote"><thead><tr><th>Spieler</th><th>Spruch</th><th>Zu wem</th></tr></thead><tbody></tbody></table></div></div>
 </div>
@@ -6086,5 +6095,16 @@ document.querySelectorAll('#stats table,#storystats table').forEach(t=>{const h=
  document.addEventListener('click',e=>{if(!P.hidden&&!P.contains(e.target)&&e.target!==B){P.hidden=true;B.setAttribute('aria-expanded',false)}});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!P.hidden){P.hidden=true;B.setAttribute('aria-expanded',false);B.focus()}});
 }
+</script>
+<script>
+// Am Spieltisch: [Session, Charakter, Fragen an Claude, Verlangt (Regel-Wünsche + Korrekturen), Wörter]
+// Der Spielleiter-Chat trägt das am Ende jeder Session ein, siehe kampagne/00-spielleiter-stil.md
+const tableStats=[];
+{const el=document.getElementById('tableStats');const NM={marc:['Marc','#ff6a3d'],maxi:['Maxi','#4fb3ff'],timo:['Timo','#b48cff'],louis:['Louiss','#5fd08a']};
+ if(el){if(!tableStats.length){el.innerHTML='<p class="tbl-empty">Die Zählung läuft ab Session 30. Nach der nächsten Session stehen hier die ersten Zahlen.</p>'}
+ else{const sum={};for(const [se,p,a,d,w] of tableStats){sum[p]=sum[p]||[0,0,0,new Set()];sum[p][0]+=a;sum[p][1]+=d;sum[p][2]+=w;sum[p][3].add(se)}
+  const ses=new Set(tableStats.map(x=>x[0]));
+  const col=(i,t,u)=>{const ps=Object.keys(sum).sort((a,b)=>sum[b][i]-sum[a][i]),mx=Math.max(1,...ps.map(p=>sum[p][i]));return `<div class="tbl-col"><h4>${t}</h4>${ps.map((p,k)=>`<div class="hbar"><span>${k===0?'<b class="tbl-crown">1.</b> ':''}${NM[p]?NM[p][0]:p}</span><div class="t"><i style="width:${sum[p][i]/mx*100}%;background:${NM[p]?NM[p][1]:'#9aa6ba'}"></i></div><em>${sum[p][i].toLocaleString('de-DE')}${u}</em></div>`).join('')}</div>`};
+  el.innerHTML=`<div class="tbl-grid">${col(0,'Fragt Claude am meisten','')}${col(1,'Verlangt am meisten','')}${col(2,'Schreibt am meisten (Wörter)','')}</div><p class="tbl-sub">Ausgezählt: ${ses.size} Session${ses.size>1?'s':''} (${[...ses].sort((a,b)=>a-b).join(', ')})</p>`}}}
 </script>
 </body>
