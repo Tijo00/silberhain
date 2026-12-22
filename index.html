@@ -199,6 +199,28 @@ nav.top .navthm i{width:12px;height:12px;border-radius:50%;background:var(--gold
 .thm-o b{display:block;font-size:15px}.thm-o small{color:var(--mute);font-size:12.5px}
 </style>
 <script>try{const t=localStorage.getItem('siteTheme');if(t)document.documentElement.dataset.theme=t}catch(_){}</script>
+<style id="groups">
+.grp-off{display:none!important}
+nav.top .gbtn{flex:none;padding:8px 14px;border-radius:999px;border:1px solid transparent;background:none;color:var(--silver);font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+nav.top .gbtn:hover{background:var(--bg3)}
+nav.top .gbtn[aria-current="true"]{background:var(--bg3);border-color:var(--gold);color:var(--ink);font-weight:600}
+nav.top .nsp{flex:1 1 auto;min-width:8px}
+nav.top .subnav{display:flex;gap:6px;overflow-x:auto;padding:6px max(5vw,16px) 8px;border-top:1px solid var(--line);scrollbar-width:none}
+nav.top .subnav[hidden]{display:none}
+nav.top .subnav button{flex:none;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:13.5px;cursor:pointer;white-space:nowrap}
+nav.top .subnav button:hover,nav.top .subnav button.on{color:var(--ink);border-color:var(--gold)}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.hubt{display:grid;grid-template-columns:52px 1fr;grid-template-rows:auto auto auto;column-gap:14px;row-gap:4px;text-align:left;padding:16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--hc) 14%,var(--bg2)),var(--bg2) 70%);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.hubt:hover,.hubt:focus-visible{transform:translateY(-2px);border-color:var(--hc);box-shadow:0 10px 30px color-mix(in srgb,var(--hc) 22%,transparent)}
+.hubi{grid-row:1/4;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--hc) 22%,var(--bg3));color:var(--hc)}
+.hubi .ic{width:28px;height:28px}
+.hubt b{font-family:Cinzel,serif;font-size:19px}
+.hubt small{color:var(--silver);font-size:14px;line-height:1.45}
+.hubt em{font-style:normal;color:var(--mute);font-size:12.5px}
+.grp-next{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px max(5vw,16px) 40px}
+.grp-next button{padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit;cursor:pointer}
+.grp-next button:hover{border-color:var(--gold)}
+</style>
 </head>
 <body>
 <div id="themeBg" aria-hidden="true"></div>
@@ -224,8 +246,8 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 <div class="sprog" id="sprog" aria-hidden="true"></div>
 <nav class="top"><div class="scroll">
 <a class="brand" href="#start">Silberhain</a>
-<a href="#bestenliste">Bestenliste</a><a href="#verlauf">Verlauf</a><a href="#spielzeit">Spielzeit</a><a href="#kaempfe">Kampfarchiv</a><a href="#stats">Statistiken</a><a href="#wuerfel">Würfel</a><a href="#storystats">Story-Stats</a><a href="#gang">Die Gang</a><a href="#story">Storyline</a><a href="#vorleser">Vorleser</a><a href="#karte">Karte</a><a href="#akademie">Akademie-Ränge</a><a href="#charaktere">Alle Charaktere</a><a href="#momente">Legendäre Momente</a><a href="#welt">Welt</a><button type="button" id="liteBtn" class="navlite" aria-pressed="false" title="Schaltet Dauer-Animationen ab, damit die Seite auf schwachen Handys flüssig läuft">Flüssig-Modus</button><button type="button" id="thmBtn" class="navthm" aria-expanded="false" aria-controls="thmPop"><i></i>Theme</button>
-</div></nav><div class="thm-pop" id="thmPop" hidden role="dialog" aria-label="Theme wählen"></div>
+<button type="button" class="gbtn" data-g="start">Start</button><button type="button" class="gbtn" data-g="gang">Die Gang</button><button type="button" class="gbtn" data-g="story">Geschichte</button><button type="button" class="gbtn" data-g="kampf">Kämpfe</button><button type="button" class="gbtn" data-g="zahlen">Statistiken</button><button type="button" class="gbtn" data-g="welt">Welt & Karten</button><span class="nsp"></span><button type="button" id="liteBtn" class="navlite" aria-pressed="false" title="Schaltet Dauer-Animationen ab, damit die Seite auf schwachen Handys flüssig läuft">Flüssig-Modus</button><button type="button" id="thmBtn" class="navthm" aria-expanded="false" aria-controls="thmPop"><i></i>Theme</button>
+</div><div class="subnav" id="subnav" hidden></div></nav><div class="thm-pop" id="thmPop" hidden role="dialog" aria-label="Theme wählen"></div>
 
 <style>
 .hero{overflow:hidden;position:relative;background:linear-gradient(180deg,#070a12 0%,#0c1424 55%,#0c111c 100%);padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
@@ -284,6 +306,7 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 <rect class="au-pil" x="728" y="-40" width="10" height="258" fill="url(#auPil0)" style="--k:0.0s"/><linearGradient id="auPil0" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".9"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></linearGradient><rect class="au-pil" x="813" y="-40" width="10" height="318" fill="url(#auPil1)" style="--k:0.7s"/><linearGradient id="auPil1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5fd08a" stop-opacity=".9"/><stop offset="1" stop-color="#5fd08a" stop-opacity="0"/></linearGradient><rect class="au-pil" x="1095" y="-40" width="10" height="235" fill="url(#auPil2)" style="--k:1.4s"/><linearGradient id="auPil2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b48cff" stop-opacity=".9"/><stop offset="1" stop-color="#b48cff" stop-opacity="0"/></linearGradient><rect class="au-pil" x="1155" y="-40" width="10" height="223" fill="url(#auPil3)" style="--k:2.0999999999999996s"/><linearGradient id="auPil3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4fb3ff" stop-opacity=".9"/><stop offset="1" stop-color="#4fb3ff" stop-opacity="0"/></linearGradient><g id="auFl"></g><g id="auPt"></g><g id="auPop"></g>
 </svg></div><div class="h3-tw" aria-hidden="true"></div><span class="h3-tag">2D × 3D · Blender + gezeichnete Aura</span><span class="h3-hint">Tippe aufs Bild für Aura ✦</span></div>
 </div></header>
+<section class="band" id="hub"><div class="wrap"><h2>Wohin willst du?</h2><p class="lede">Die Seite ist in fünf Bereiche aufgeteilt. Tipp auf einen, oben im Menü kommst du jederzeit zurück.</p><div class="hub"><button type="button" class="hubt" data-g="gang" style="--hc:#b48cff"><span class="hubi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3a9 9 0 1 0 6 12A7 7 0 0 1 15 3z"/><path d="M3 20c2-1 3 0 5-1s3 0 5-1"/></svg></span><b>Die Gang</b><small>Timo, Maxi, Marc, Louiss und Oliwier: Fähigkeiten, Werte, offene Fäden. Dazu alle Figuren der Welt.</small><em>Die Gang · Alle Charaktere</em></button><button type="button" class="hubt" data-g="story" style="--hc:#f2c14e"><span class="hubi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg></span><b>Geschichte</b><small>Die ganze Geschichte als Buch, die legendären Momente und der Vorleser.</small><em>Das Buch · Vorleser · Legendäre Momente</em></button><button type="button" class="hubt" data-g="kampf" style="--hc:#ff6a3d"><span class="hubi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 9 15M20 4h-4.5M20 4v4.5M7 13l4 4M8.5 15.5 4 20"/></svg></span><b>Kämpfe</b><small>Wer vorne liegt, jeder Kampf in der Grube, Würfelglück und Würfelpech.</small><em>Bestenliste · Verlauf · Kampfarchiv · Mehr Bestenlisten · Würfel</em></button><button type="button" class="hubt" data-g="zahlen" style="--hc:#4fb3ff"><span class="hubi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 2 7 12h10zM7 12l-4 5M17 12l4 5M7 12l5 10 5-10"/></svg></span><b>Statistiken</b><small>Wer mit wem redet, wie lange ihr spielt und die Ränge der Akademie.</small><em>Spielzeit · Story-Stats · Akademie-Ränge</em></button><button type="button" class="hubt" data-g="welt" style="--hc:#5fd08a"><span class="hubi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>Welt & Karten</b><small>Alle Karten, die Orte von Velmora und was man über die Welt weiß.</small><em>Karten · Die Welt</em></button></div></div></section>
 
 <style>
 .board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
@@ -6106,5 +6129,35 @@ const tableStats=[];
   const ses=new Set(tableStats.map(x=>x[0]));
   const col=(i,t,u)=>{const ps=Object.keys(sum).sort((a,b)=>sum[b][i]-sum[a][i]),mx=Math.max(1,...ps.map(p=>sum[p][i]));return `<div class="tbl-col"><h4>${t}</h4>${ps.map((p,k)=>`<div class="hbar"><span>${k===0?'<b class="tbl-crown">1.</b> ':''}${NM[p]?NM[p][0]:p}</span><div class="t"><i style="width:${sum[p][i]/mx*100}%;background:${NM[p]?NM[p][1]:'#9aa6ba'}"></i></div><em>${sum[p][i].toLocaleString('de-DE')}${u}</em></div>`).join('')}</div>`};
   el.innerHTML=`<div class="tbl-grid">${col(0,'Fragt Claude am meisten','')}${col(1,'Verlangt am meisten','')}${col(2,'Schreibt am meisten (Wörter)','')}</div><p class="tbl-sub">Ausgezählt: ${ses.size} Session${ses.size>1?'s':''} (${[...ses].sort((a,b)=>a-b).join(', ')})</p>`}}}
+</script>
+<script>
+{const GR=[{"k": "gang", "n": "Die Gang", "s": ["gang", "charaktere"], "d": "Timo, Maxi, Marc, Louiss und Oliwier: Fähigkeiten, Werte, offene Fäden. Dazu alle Figuren der Welt.", "ic": "shadow", "c": "#b48cff", "sub": [["gang", "Die Gang"], ["charaktere", "Alle Charaktere"]]}, {"k": "story", "n": "Geschichte", "s": ["story", "vorleser", "momente"], "d": "Die ganze Geschichte als Buch, die legendären Momente und der Vorleser.", "ic": "book", "c": "#f2c14e", "sub": [["story", "Das Buch"], ["vorleser", "Vorleser"], ["momente", "Legendäre Momente"]]}, {"k": "kampf", "n": "Kämpfe", "s": ["bestenliste", "verlauf", "kaempfe", "stats", "wuerfel"], "d": "Wer vorne liegt, jeder Kampf in der Grube, Würfelglück und Würfelpech.", "ic": "sword", "c": "#ff6a3d", "sub": [["bestenliste", "Bestenliste"], ["verlauf", "Verlauf"], ["kaempfe", "Kampfarchiv"], ["stats", "Mehr Bestenlisten"], ["wuerfel", "Würfel"]]}, {"k": "zahlen", "n": "Statistiken", "s": ["spielzeit", "storystats", "akademie"], "d": "Wer mit wem redet, wie lange ihr spielt und die Ränge der Akademie.", "ic": "d20", "c": "#4fb3ff", "sub": [["spielzeit", "Spielzeit"], ["storystats", "Story-Stats"], ["akademie", "Akademie-Ränge"]]}, {"k": "welt", "n": "Welt & Karten", "s": ["karte", "welt"], "d": "Alle Karten, die Orte von Velmora und was man über die Welt weiß.", "ic": "eye", "c": "#5fd08a", "sub": [["karte", "Karten"], ["welt", "Die Welt"]]}];const ALL=GR.flatMap(g=>g.s);const nav=document.querySelector('nav.top'),sub=document.getElementById('subnav');
+ const els=()=>[document.getElementById('start'),document.getElementById('hub'),...ALL.map(id=>document.getElementById(id))].filter(Boolean);
+ const grpOf=id=>{const g=GR.find(g=>g.s.includes(id));return g?g.k:'start'};
+ let cur=null;
+ const nextBar=document.createElement('div');nextBar.className='grp-next';
+ const show=(k,scrollId,instant)=>{const g=GR.find(g=>g.k===k);cur=k;
+  for(const el of els()){const inG=g?g.s.includes(el.id):(el.id==='start'||el.id==='hub');el.classList.toggle('grp-off',!inG)}
+  nav.querySelectorAll('.gbtn').forEach(b=>b.setAttribute('aria-current',b.dataset.g===k));
+  if(g){sub.hidden=false;sub.innerHTML=g.sub.map(([id,n])=>`<button type="button" data-s="${id}">${n}</button>`).join('');
+   const i=GR.indexOf(g),nx=GR[(i+1)%GR.length];nextBar.innerHTML=`<button type="button" data-g="start">Zurück zum Start</button><button type="button" data-g="${nx.k}">Weiter: ${nx.n} →</button>`;
+   const last=document.getElementById(g.s[g.s.length-1]);last.after(nextBar)}
+  else{sub.hidden=true;nextBar.remove()}
+  const t=scrollId?document.getElementById(scrollId):null;
+  if(t){requestAnimationFrame(()=>{const y=t.getBoundingClientRect().top+scrollY-(nav.offsetHeight+6);scrollTo({top:y,behavior:'auto'})})}
+  else scrollTo({top:0,behavior:'auto'});
+  const h=scrollId&&scrollId!=='start'?'#'+scrollId:(g?'#'+g.s[0]:location.pathname+location.search);history.replaceState(null,'',h);
+  dispatchEvent(new Event('resize'));try{localStorage.setItem('lastGroup',k)}catch(_){}};
+ window.showGroup=show;
+ nav.addEventListener('click',e=>{const b=e.target.closest('.gbtn');if(b){show(b.dataset.g);return}const c=e.target.closest('.subnav button');if(c){sub.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===c));const t=document.getElementById(c.dataset.s);const y=t.getBoundingClientRect().top+scrollY-(nav.offsetHeight+6);scrollTo({top:y,behavior:'smooth'})}});
+ document.addEventListener('click',e=>{const t=e.target.closest('.hubt,.grp-next button');if(t){show(t.dataset.g);return}
+  const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id==='start'){e.preventDefault();e.stopPropagation();show('start');return}
+  const el=id&&document.getElementById(id);if(!el)return;const sec=el.closest('.grp-off');if(sec){show(grpOf(sec.id))}},true);
+ // aktiven Unterpunkt beim Scrollen markieren
+ let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;if(sub.hidden)return;const y=nav.offsetHeight+40;let on=null;for(const b of sub.querySelectorAll('button')){const el=document.getElementById(b.dataset.s);if(el&&el.getBoundingClientRect().top<y)on=b}sub.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===on))})},{passive:true});
+ // Start: Link mit #, sonst Startseite
+ const h=location.hash.slice(1),el=h&&document.getElementById(h);
+ if(el){const sec=el.closest('section.band,header');show(grpOf(sec?sec.id:h),h)}else show('start');
+}
 </script>
 </body>
