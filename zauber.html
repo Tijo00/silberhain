@@ -138,6 +138,7 @@ document.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.clo
 document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const k=b.dataset.f;fav.has(k)?fav.delete(k):fav.add(k);b.setAttribute('aria-pressed',fav.has(k));try{localStorage.setItem('zbFav',JSON.stringify([...fav]))}catch(_){}document.getElementById('favN').textContent=fav.size;if(F.fav)render()});
 let tq;document.getElementById('q').addEventListener('input',e=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=e.target.value;render()},120)});
 const u=new URLSearchParams(location.search);if(u.get('wer')&&P[u.get('wer')]){F.who=u.get('wer');document.querySelectorAll('#fWho .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===F.who))}
+if(u.get('q')){F.q=u.get('q');document.getElementById('q').value=F.q}
 render();
 </script>
 </body>

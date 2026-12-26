@@ -154,6 +154,33 @@ html.lite .figsvg [filter]{filter:none}
 .lite-toast{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:50;background:#16202f;border:1px solid #5fd08a;color:#e8f2ea;padding:10px 14px;border-radius:12px;font-size:14px;box-shadow:0 8px 30px #0008;max-width:92vw;transition:opacity .4s}
 </style>
 <style id="themes">
+mark.qm{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.navsrch{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.navsrch svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.navsrch:hover{border-color:var(--gold)}
+.srch{position:fixed;inset:0;z-index:9999;background:#000a;display:flex;justify-content:center;align-items:flex-start;padding:min(10vh,70px) 12px 12px}
+.srch[hidden]{display:none}
+.srch-box{width:min(720px,100%);max-height:calc(100vh - 90px);display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px #000c;overflow:hidden}
+.srch-top{display:flex;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.srch-top input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:17px;padding:11px 14px}
+.srch-top input:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.srch-top button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
+.srch-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line)}
+.srch-chips button{background:var(--bg3);border:1px solid var(--line);color:var(--silver);border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.srch-chips button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);background:color-mix(in srgb,var(--gold) 18%,var(--bg3))}
+.srch-res{overflow:auto;padding:6px;overscroll-behavior:contain}
+.srch-res .hint2{color:var(--mute);padding:18px 12px;font-size:14px;line-height:1.5}
+.srch-it{display:block;width:100%;text-align:left;background:none;border:0;border-radius:12px;color:var(--ink);font:inherit;padding:10px 12px;cursor:pointer}
+.srch-it:hover,.srch-it.on{background:var(--bg3)}
+.srch-it .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);opacity:.9}
+.srch-it .t{font-weight:700;font-size:15.5px;margin:2px 0}
+.srch-it .x{font-size:13.5px;color:var(--mute);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.srch-hit{animation:srchFlash 2.2s ease-out}
+@keyframes srchFlash{0%,35%{box-shadow:0 0 0 3px var(--gold);background-color:color-mix(in srgb,var(--gold) 14%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.srch-fab{display:none}
+@media (max-width:900px){.srch-fab{display:grid;place-items:center;position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9000;width:54px;height:54px;border-radius:50%;background:var(--bg3);border:1px solid var(--gold);color:var(--gold);box-shadow:0 10px 30px #000a;cursor:pointer}.srch-fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round}}
+@media (max-width:640px){.navsrch{padding:6px 9px}.srch{padding-top:12px}.srch-box{max-height:calc(100vh - 24px)}}
+
 .cityart{margin:18px 0 24px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);box-shadow:0 20px 60px #0008}
 .cityart img{display:block;width:100%;height:auto}
 .cityart figcaption{padding:12px 16px;font-size:14px;color:var(--silver);line-height:1.5}
@@ -268,7 +295,7 @@ nav.top .brand{font-family:Cinzel,serif;font-weight:700;color:var(--ink);margin-
 <div class="sprog" id="sprog" aria-hidden="true"></div>
 <nav class="top"><div class="scroll">
 <a class="brand" href="#start">Silberhain</a>
-<button type="button" class="gbtn" data-g="start">Start</button><button type="button" class="gbtn" data-g="gang">Die Gang</button><button type="button" class="gbtn" data-g="story">Geschichte</button><button type="button" class="gbtn" data-g="kampf">Kämpfe</button><button type="button" class="gbtn" data-g="zahlen">Statistiken</button><button type="button" class="gbtn" data-g="welt">Welt & Karten</button><a class="gbtn zb" href="zauber.html">Zauberbuch</a><span class="nsp"></span><button type="button" id="liteBtn" class="navlite" aria-pressed="false" title="Schaltet Dauer-Animationen ab, damit die Seite auf schwachen Handys flüssig läuft">Flüssig-Modus</button><button type="button" id="thmBtn" class="navthm" aria-expanded="false" aria-controls="thmPop"><i></i>Theme</button>
+<button type="button" class="gbtn" data-g="start">Start</button><button type="button" class="gbtn" data-g="gang">Die Gang</button><button type="button" class="gbtn" data-g="story">Geschichte</button><button type="button" class="gbtn" data-g="kampf">Kämpfe</button><button type="button" class="gbtn" data-g="zahlen">Statistiken</button><button type="button" class="gbtn" data-g="welt">Welt & Karten</button><a class="gbtn zb" href="zauber.html">Zauberbuch</a><span class="nsp"></span><button type="button" id="srchBtn" class="navsrch" aria-haspopup="dialog" title="Die ganze Seite durchsuchen (Taste /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Suche</button><button type="button" id="liteBtn" class="navlite" aria-pressed="false" title="Schaltet Dauer-Animationen ab, damit die Seite auf schwachen Handys flüssig läuft">Flüssig-Modus</button><button type="button" id="thmBtn" class="navthm" aria-expanded="false" aria-controls="thmPop"><i></i>Theme</button>
 </div><div class="subnav" id="subnav" hidden></div></nav><div class="thm-pop" id="thmPop" hidden role="dialog" aria-label="Theme wählen"></div>
 
 <style>
@@ -2203,9 +2230,9 @@ table.crown tbody tr:first-child td:first-child::before{content:"👑";margin-ri
 </style>
 <section class="band" id="charaktere"><div class="wrap">
 <h2>Alle Charaktere</h2>
-<p class="lede">Jede Figur, der die Gang bisher begegnet ist: von der Rektorin bis zum Wettbüro-Halbling. Filtere nach Gruppe oder such nach einem Namen.</p>
+<p class="lede">Jede Figur, der die Gang bisher begegnet ist: von der Rektorin bis zum Wettbüro-Halbling. Filtere nach Gruppe oder tipp ein paar Buchstaben: Es bleiben nur die Namen übrig, in denen sie vorkommen.</p>
 <div class="filters" id="cGroup"></div>
-<div class="csearch"><input id="cSearch" type="search" placeholder="Name, Volk oder Turm suchen …" aria-label="Charakter suchen"></div>
+<div class="csearch"><input id="cSearch" type="search" placeholder="Namen suchen, z. B. Ith …" aria-label="Charakter nach Namen suchen" autocomplete="off"></div>
 <div class="fcount" id="cCount"></div>
 <div class="cgrid" id="cList"></div>
 <p class="formula">Nur was eure Charaktere selbst erlebt oder erfahren haben. Stand: Session 32 (4.2.).</p>
@@ -3861,6 +3888,7 @@ const SPELLS={
   ['Glutwacht',FA,'Reaktion, 1× pro kurzer Rast: +3 RK gegen einen Nahkampfangriff. Verfehlt er, bekommt der Angreifer 1W6 Feuer.'],
   ['Klingenmagie (6/10)',AU,'Training bei Brenna: 1× pro Tag +2 auf einen Angriff, wenn du im selben Zug einen Zaubertrick wirkst. Bei 10 Trainingstagen: Abzeichen der Messingwacht.']]
 };
+window.__SPELLS=SPELLS;
 const SFILT=[['','Alle'],['angriff','Angriff'],['heil','Heilung'],['schutz','Schutz'],['hilfe','Verstärken & Helfen'],['beweg','Bewegung'],['kontrolle','Kontrolle'],['trick','Tricks & Erkunden'],['bonus','Bonusaktion'],['reak','Reaktion'],['passiv','Passiv']];
 const CATF=(n,st,t,art)=>{st=st||[];const W=(st.length?st[2]:t)+' '+n,T=(st.length?st.join(' '):t)+' '+n,c=[];
  const heilNot=/keine Heilung|nicht heil|nicht geheilt|heilen nicht|heilt nicht/i.test(T);
@@ -5105,14 +5133,17 @@ const CHARS=[
  ['Tobias','Mächte & Außenwelt','Louiss’ Bruder','','','Verbündet','Krank durch Infiniti-Strahlung','Der Grund, warum Louiss an der Akademie ist.',5],
  ['Velis','Verschwunden & Tote','Mondsängerin, eine der ersten Sieben','','','Verbündet','Seit der Neumond-Nacht frei','Eine der Freiwilligen, die die Ketten tragen. Stirbt einer, muss ein neuer kommen. War bei der ersten Abstimmung dabei.',7]
 ].map(([n,g,v,t,r,rel,st,d,s])=>({n,g,v,t,r,rel,st,d,s}));
+window.__CHARS=CHARS;
 const GROUPS=['Alle','Die Gang','Lehrer & Akademie','Schüler','Feinde','Verschwunden & Tote','Mächte & Außenwelt'];
 {
  let cg='Alle';const CG=document.getElementById('cGroup'),CS=document.getElementById('cSearch');
  CG.innerHTML=GROUPS.map(g=>`<button data-v="${g}" aria-pressed="${g===cg}">${g} <span class="hint">${g==='Alle'?CHARS.length:CHARS.filter(c=>c.g===g).length}</span></button>`).join('');
  const rc=()=>{for(const b of CG.children)b.setAttribute('aria-pressed',b.dataset.v===cg);const q=CS.value.trim().toLowerCase();
-  const l=CHARS.filter(c=>(cg==='Alle'||c.g===cg)&&(!q||[c.n,c.v,c.t,c.d,c.st].join(' ').toLowerCase().includes(q)));
+  const l=CHARS.filter(c=>(cg==='Alle'||c.g===cg)&&(!q||c.n.toLowerCase().includes(q)));
+  if(q){const rk=c=>{const n=c.n.toLowerCase();return n.startsWith(q)?0:n.split(/[\s\-’']+/).some(w=>w.startsWith(q))?1:2};l.sort((a,b)=>rk(a)-rk(b)||a.n.localeCompare(b.n,'de'))}
+  const hn=n=>{if(!q)return esc(n);const i=n.toLowerCase().indexOf(q);return i<0?esc(n):esc(n.slice(0,i))+'<mark class="qm">'+esc(n.slice(i,i+q.length))+'</mark>'+esc(n.slice(i+q.length))};
   document.getElementById('cCount').textContent=l.length?`${l.length} ${l.length===1?'Charakter':'Charaktere'}`:'Niemand gefunden.';
-  document.getElementById('cList').innerHTML=l.map(c=>`<article class="ch" style="--rc:${REL[c.rel]}"><div class="top"><b>${esc(c.n)}</b>${c.r?`<span class="rk2">${esc(c.r)}</span>`:''}</div><div class="meta2">${esc(c.v)}${c.t?' · Turm '+esc(c.t==='Glut'?'der Glut':c.t==='Strömung'?'der Strömung':c.t==='Wurzel'?'der Wurzel':'des Schleiers'):''}</div><span class="rel">${esc(c.rel==='Gang'?'Die Gang':c.rel)}</span>${c.s?`<span class="tag">ab Session ${c.s}</span>`:''}<p>${esc(c.d)}</p>${c.st?`<div class="st2">Status: ${esc(c.st)}</div>`:''}</article>`).join('');};
+  document.getElementById('cList').innerHTML=l.map(c=>`<article class="ch" style="--rc:${REL[c.rel]}"><div class="top"><b>${hn(c.n)}</b>${c.r?`<span class="rk2">${esc(c.r)}</span>`:''}</div><div class="meta2">${esc(c.v)}${c.t?' · Turm '+esc(c.t==='Glut'?'der Glut':c.t==='Strömung'?'der Strömung':c.t==='Wurzel'?'der Wurzel':'des Schleiers'):''}</div><span class="rel">${esc(c.rel==='Gang'?'Die Gang':c.rel)}</span>${c.s?`<span class="tag">ab Session ${c.s}</span>`:''}<p>${esc(c.d)}</p>${c.st?`<div class="st2">Status: ${esc(c.st)}</div>`:''}</article>`).join('');};
  CG.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cg=b.dataset.v;rc()});
  CS.addEventListener('input',rc);rc();
 }
@@ -6563,7 +6594,7 @@ const tableStats=[[30,'marc',1,2,640],[30,'maxi',8,12,3016],[30,'timo',0,1,1922]
   else scrollTo({top:0,behavior:'auto'});
   const h=scrollId&&scrollId!=='start'?'#'+scrollId:(g?'#'+g.s[0]:location.pathname+location.search);history.replaceState(null,'',h);
   dispatchEvent(new Event('resize'));try{localStorage.setItem('lastGroup',k)}catch(_){}};
- window.showGroup=show;
+ window.showGroup=show;window.__grpOf=grpOf;
  nav.addEventListener('click',e=>{const b=e.target.closest('.gbtn');if(b&&b.dataset.g){show(b.dataset.g);return}const c=e.target.closest('.subnav button');if(c){sub.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===c));const t=document.getElementById(c.dataset.s);const y=t.getBoundingClientRect().top+scrollY-(nav.offsetHeight+6);scrollTo({top:y,behavior:'smooth'})}});
  document.addEventListener('click',e=>{const t=e.target.closest('.hubt,.grp-next button');if(t){show(t.dataset.g);return}
   const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id==='start'){e.preventDefault();e.stopPropagation();show('start');return}
@@ -6594,5 +6625,55 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sfilt .sf');if(
   scrollTo({top:el.getBoundingClientRect().top+scrollY-(document.querySelector('nav.top').offsetHeight+16),behavior:'auto'})};
  document.querySelector('.mk-links').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(a.getAttribute('href').slice(1))}});
  if(location.hash.startsWith('#ort-'))setTimeout(()=>go(location.hash.slice(1)),300);}
+</script>
+<button type="button" class="srch-fab" id="srchFab" aria-label="Seite durchsuchen"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+<div class="srch" id="srch" hidden role="dialog" aria-modal="true" aria-label="Seite durchsuchen"><div class="srch-box">
+<div class="srch-top"><input id="srchQ" type="search" placeholder="Alles durchsuchen: Name, Zauber, Ort, Kampf …" autocomplete="off" aria-label="Suchbegriff"><button type="button" id="srchX">Schließen</button></div>
+<div class="srch-chips" id="srchF"></div>
+<div class="srch-res" id="srchR" role="listbox"></div></div></div>
+<script>
+{
+const box=document.getElementById('srch'),Q=document.getElementById('srchQ'),R=document.getElementById('srchR'),FB=document.getElementById('srchF');
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const KIND=[['all','Alles'],['char','Charaktere'],['spell','Zauber & Fähigkeiten'],['text','Seite']];let kf='all',IDX=null,res=[],sel=0;
+const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss');
+const cl=t=>(t||'').replace(/\s+/g,' ').trim();
+const tx2=el=>{let o=[];const w=n=>{for(const c of n.childNodes){if(c.nodeType===3)o.push(c.nodeValue);else if(c.nodeType===1&&!/^(SCRIPT|STYLE|svg)$/i.test(c.nodeName)){o.push(' ');w(c);o.push(' ')}}};w(el);return cl(o.join('')).replace(/ ([,.;:!?)“”])/g,'$1').replace(/([(„]) /g,'$1')};
+const SEC={};document.querySelectorAll('section.band[id]').forEach(sc=>{const h=sc.querySelector('h2');SEC[sc.id]=h?cl(h.textContent):sc.id});
+const build=()=>{const I=[];
+ const CHARS=window.__CHARS||[],SPELLS=window.__SPELLS||{},SHORT=n=>({'Timo Joel Bergenlowe':'Timo','Marc Eggerhard':'Marc','Maxi Sternweber':'Maxi','Ithriel Mondwacht':'Ithriel'}[n]||n);
+ try{for(const c of CHARS)I.push({k:'char',t:c.n,x:[c.v,c.rel==='Gang'?'Die Gang':c.rel,c.d].filter(Boolean).join(' · '),s:norm(c.n),b:norm([c.v,c.t,c.d,c.st].join(' ')),go:()=>{showGroup('gang','charaktere');const cs=document.getElementById('cSearch');cs.value=c.n;cs.dispatchEvent(new Event('input'));setTimeout(()=>{const a=document.querySelector('#cList .ch');if(a){a.scrollIntoView({block:'center'});flash(a)}},60)}})}catch(_){}
+ try{const own={};for(const [who,l] of Object.entries(SPELLS))for(const sp of l){if(typeof sp[0]!=='string')continue;const n=sp[0];(own[n]=own[n]||{n,w:[],d:sp[2]||''}).w.push(SHORT(who))}
+  for(const o of Object.values(own))I.push({k:'spell',t:o.n,x:o.w.join(', ')+' · '+o.d,s:norm(o.n),b:norm(o.d+' '+o.w.join(' ')),go:()=>{const w=Object.keys(SPELLS).find(k=>(SPELLS[k]||[]).some(x=>x[0]===o.n));showGroup('gang','gang');setTimeout(()=>{const b=[...document.querySelectorAll('#cards button.sp')].find(b=>b.textContent.trim().startsWith(o.n)&&(!w||b.dataset.s===w))||[...document.querySelectorAll('#cards button.sp')].find(b=>b.textContent.includes(o.n));if(b){b.scrollIntoView({block:'center'});if(b.getAttribute('aria-expanded')!=='true')b.click();flash(b)}},80)}})}catch(_){}
+ const seen=new Set();
+ document.querySelectorAll('section.band[id]').forEach(sc=>{if(sc.id==='hub'||sc.id==='charaktere')return;
+  sc.querySelectorAll('h2,h3,h4,article,li,tr,figcaption,summary,blockquote,dt,dd,.card,p').forEach(el=>{
+   if(el.closest('script,style,svg,.srch,#cList'))return;
+   if(el.matches('p,li')&&el.closest('article,.card,tr'))return;
+   let tx=tx2(el);if(tx.length<3||tx.length>1600||seen.has(tx))return;seen.add(tx);
+   const hq=el.querySelector('h3,h4,summary,b,strong,.t,.top');const h=el.matches('h2,h3,h4,summary')?tx:(hq?tx2(hq):'');const dk=sc.id+'|'+h;if(h&&el.matches('h3,h4,summary')&&seen.has('H'+dk))return;if(h)seen.add('H'+dk);
+   const tt=(h&&h.length<90?h:tx.slice(0,70));I.push({k:'text',sec:sc.id,t:tt,x:tx.startsWith(tt)&&tx.length>tt.length+2?tx.slice(tt.length).trim():tx,s:norm(h),b:norm(tx),el,go:()=>jump(sc.id,el)})})});
+ return I};
+const flash=el=>{el.classList.remove('srch-hit');void el.offsetWidth;el.classList.add('srch-hit')};
+const jump=(id,el)=>{const g=[...document.querySelectorAll('.gbtn[data-g]')];const grp=(window.__grpOf||(x=>null))(id);
+ showGroup(grp||'start',id);let d=el.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}
+ setTimeout(()=>{if(el.offsetParent!==null||el.getClientRects().length){el.scrollIntoView({block:'center'});flash(el)}else{document.getElementById(id).scrollIntoView()}},60)};
+const mk=(t,ws)=>{let h=esc(t);for(const w of ws){if(!w)continue;const re=new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig');h=h.replace(re,'<mark class="qm">$1</mark>')}return h};
+const snip=(t,w)=>{const i=norm(t).indexOf(w);if(i<70)return t.slice(0,190);let a=t.lastIndexOf(' ',i-40);a=a<0?i-40:a+1;return '… '+t.slice(a,a+190)};
+const run=()=>{const q=norm(Q.value.trim());FB.innerHTML=KIND.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===kf}">${n}</button>`).join('');
+ if(q.length<2){R.innerHTML=`<div class="hint2">Tipp mindestens zwei Buchstaben. Gesucht wird überall: Charaktere, Zauber und Fähigkeiten, die Geschichte, Kämpfe, Orte und Statistiken.<br>Tipp: Mit <b>/</b> öffnest du die Suche, mit <b>Esc</b> schließt du sie.</div>`;res=[];return}
+ if(!IDX)IDX=build();run.d=new Set();const ws=q.split(/\s+/).filter(Boolean);
+ res=IDX.filter(e=>(kf==='all'||e.k===kf)&&ws.every(w=>e.s.includes(w)||e.b.includes(w))).map(e=>{let sc=0;for(const w of ws){if(e.s.startsWith(w))sc+=40;else if(e.s.split(/[\s\-’']+/).some(x=>x.startsWith(w)))sc+=28;else if(e.s.includes(w))sc+=18;else sc+=2}sc+=e.k==='char'?6:e.k==='spell'?5:0;return [sc,e]}).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter((e,_,__,k=e.k+'|'+(e.sec||'')+'|'+e.t)=>!run.d.has(k)&&run.d.add(k)).slice(0,60);run.d=new Set();
+ sel=0;const lab=e=>e.k==='char'?'Charakter':e.k==='spell'?'Zauber & Fähigkeit':(SEC[e.sec]||'');
+ R.innerHTML=res.length?res.map((e,i)=>`<button type="button" class="srch-it${i?'':' on'}" role="option" data-i="${i}"><div class="k">${esc(lab(e))}</div><div class="t">${mk(e.t,ws)}</div>${e.x&&e.x!==e.t?`<div class="x">${mk(e.k==='text'?snip(e.x,ws[0]):e.x,ws)}</div>`:''}</button>`).join(''):`<div class="hint2">Nichts gefunden für „${esc(Q.value.trim())}“. Versuch es mit einem kürzeren Wort.</div>`};
+const open=()=>{box.hidden=false;document.body.style.overflow='hidden';Q.focus();Q.select();run()};
+const close=()=>{box.hidden=true;document.body.style.overflow=''};
+const pick=i=>{const e=res[i];if(!e)return;close();e.go()};
+document.getElementById('srchBtn').addEventListener('click',open);document.getElementById('srchFab').addEventListener('click',open);
+document.getElementById('srchX').addEventListener('click',close);
+box.addEventListener('click',e=>{if(e.target===box){close();return}const b=e.target.closest('.srch-it');if(b)pick(+b.dataset.i);const f=e.target.closest('.srch-chips button');if(f){kf=f.dataset.k;run();Q.focus()}});
+let tq;Q.addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(run,90)});
+Q.addEventListener('keydown',e=>{const its=R.querySelectorAll('.srch-it');if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!its.length)return;sel=(sel+(e.key==='ArrowDown'?1:its.length-1))%its.length;its.forEach((x,i)=>x.classList.toggle('on',i===sel));its[sel].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){e.preventDefault();pick(sel)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden){close();return}if(e.key==='/'&&box.hidden&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!document.activeElement.isContentEditable){e.preventDefault();open()}});
+}
 </script>
 </body>
